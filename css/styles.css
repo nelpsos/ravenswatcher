@@ -144,7 +144,8 @@ body {
 }
 
 .tooltip {
-  position: absolute;
+  position: fixed;
+  pointer-events: none;
   background-color: var(--tooltip-background);
   color: var(--tooltip-text);
   padding: 7px;
@@ -791,7 +792,7 @@ textarea:focus {
 }
 #public-build-dialog::backdrop { background: rgb(0 0 0 / 60%); }
 #public-build-dialog form { gap: 1rem; }
-#public-build-dialog input, #public-build-dialog textarea, #public-build-order {
+#public-build-dialog input, #public-build-dialog textarea, #public-build-order, #edit-build-name, #edit-build-memo {
   padding: .45rem .6rem; border: 1px solid var(--border-color);
   background: var(--background-color); color: var(--text-color);
   font: inherit; border-radius: 5px;
@@ -801,5 +802,27 @@ textarea:focus {
 .build-preview { padding: .75rem; background: var(--emphasize-background-color); border-radius: 5px; }
 #preview-items { list-style: none; padding: 0; display: flex; gap: .5rem; flex-wrap: wrap; max-height: 28vh; overflow: auto; }
 #preview-items li { display: flex; gap: .3rem; align-items: center; font-size: .88rem; }
-#preview-items img { width: 2rem; height: 2rem; }
-#delete-public-build { margin-right: auto; }
+#preview-items .item, #preview-items img { width: 2.5rem; height: 2.5rem; }
+.item-icon, .placeholder, #character-image, .github-icon, .character-portrait {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.item[data-rarity]::after { border-radius: 4px; }
+:root[color-theme="light"] .item[data-rarity="COMMON"]::after { border-color: #151515; }
+:root[color-theme="light"] .item[data-rarity="LEGENDARY"]::after { border-color: #c47b00; }
+.builder-help { position: relative; place-self: center; }
+.builder-help button {
+  cursor: help; width: 2rem; height: 2rem; border: 1px solid var(--border-color);
+  border-radius: 50%; color: var(--text-color); background: var(--emphasize-background-color);
+  font: inherit; font-weight: bold;
+}
+#builder-help-text {
+  display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  width: min(16rem, 52vw); padding: .65rem; border-radius: 7px; z-index: 2;
+  background: var(--tooltip-background); color: var(--tooltip-text);
+}
+.builder-help:hover #builder-help-text, .builder-help:focus-within #builder-help-text { display: block; }
+.build-title-row { display: flex; align-items: center; gap: .85rem; flex-wrap: wrap; }
+#edit-build-memo { width: min(100%, 40rem); margin-top: .5rem; resize: vertical; }
+#detail-build-vote fancy-button[inert], #public-build-list fancy-button[inert] { opacity: .65; }
+.footer { flex-wrap: wrap; }

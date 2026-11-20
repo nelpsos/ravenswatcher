@@ -12,6 +12,9 @@ const publicMemo = document.getElementById("public-build-memo");
 const buildTitle = document.getElementById("detail-build-title");
 const deleteBuild = document.getElementById("delete-public-build");
 const submitBuild = document.getElementById("submit-public-build");
+const editName = document.getElementById("edit-build-name");
+const editMemo = document.getElementById("edit-build-memo");
+const detailVote = document.getElementById("detail-build-vote");
 let openedBuild = null;
 let listVersion = 0;
 let publishing = false;
@@ -64,21 +67,12 @@ async function refreshPublicBuilds() {
       const character = characters.find(({ id }) => id === build.characterId);
       link.href = publicBuildLink(build.id, build.characterId);
       link.textContent = `${build.name} · ${character ? getLocalizedName(character) : build.characterId}`;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = `추천 ${build.votes}`;
-      button.disabled = build.voted;
-      button.addEventListener("click", async () => {
-        button.disabled = true;
-        try {
-          await publicBuildRequest(`/api/builds/${build.id}/vote`, {});
-          await refreshPublicBuilds();
-        } catch (error) {
-          listStatus.textContent = publicBuildError(error);
-          button.disabled = error.message === "already_voted";
-        }
+      link.addEventListener("click", (event) => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigateTo(link.pathname + link.search);
       });
-      row.append(link, button);
+      row.append(link, createVoteButton(build, listStatus));
       publicList.append(row);
     }
   } catch (error) {
@@ -86,8 +80,44 @@ async function refreshPublicBuilds() {
   }
 }
 
+function createVoteButton(build, status) {
+  const button = document.createElement("fancy-button");
+  const label = document.createElement("span");
+  label.slot = "text";
+  button.append(label);
+  const update = () => {
+    label.textContent = `추천 ${build.votes}`;
+    button.inert = Boolean(build.voted);
+    button.setAttribute("aria-disabled", String(button.inert));
+  };
+  update();
+  button.addEventListener("click", async () => {
+    if (button.inert) return;
+    button.inert = true;
+    try {
+      const result = await publicBuildRequest(`/api/builds/${build.id}/vote`, {});
+      build.votes = result.votes;
+      build.voted = true;
+      if (location.pathname === "/" && buildOrder.value === "popular") await refreshPublicBuilds();
+    } catch (error) {
+      build.voted = error.message === "already_voted";
+      if (button.isConnected) status.textContent = publicBuildError(error);
+    } finally {
+      update();
+    }
+  });
+  return button;
+}
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && location.pathname === "/") refreshPublicBuilds();
+});
+
 function resetPublicBuildDetail() {
   openedBuild = null;
+  detailVote.replaceChildren();
+  editName.hidden = editMemo.hidden = deleteBuild.hidden = true;
+  publishButton.querySelector("span").textContent = "빌드 저장";
   buildTitle.hidden = true;
   detailReady = false;
   publishButton.inert = true;
@@ -108,28 +138,37 @@ function showPublicBuildStatus(message) {
 
 function displayPublicBuild(build) {
   openedBuild = build;
-  buildTitle.hidden = false;
+  editName.hidden = editMemo.hidden = deleteBuild.hidden = !build.owned;
+  editName.value = build.name;
+  editMemo.value = build.memo;
+  publishButton.querySelector("span").textContent = build.owned ? "빌드 수정" : "빌드 저장";
+  detailVote.replaceChildren(createVoteButton(build, detailStatus));
+  buildTitle.hidden = build.owned;
   buildTitle.textContent = build.name;
   const memo = build.memo;
   publicMemo.textContent = memo;
-  publicMemo.hidden = !memo;
+  publicMemo.hidden = build.owned || !memo;
 }
 
 buildOrder.addEventListener("change", refreshPublicBuilds);
 publishButton.addEventListener("click", () => {
   if (!detailReady || publishing) return;
+  if (openedBuild?.owned) {
+    if (editName.reportValidity() && editMemo.reportValidity()) saveBuildChanges();
+    return;
+  }
   publicName.value = openedBuild?.name ?? "";
-  deleteBuild.hidden = !openedBuild?.owned;
-  document.getElementById("build-dialog-title").textContent = openedBuild?.owned ? "빌드 수정" : "빌드 저장";
-  document.getElementById("preview-character").textContent = getLocalizedName(selectedCharacter);
   const preview = document.getElementById("preview-items");
   preview.replaceChildren();
-  for (const icon of document.querySelectorAll("#character-table .right-col .item img")) {
+  for (const selected of document.querySelectorAll("#character-table .right-col .item")) {
     const item = document.createElement("li");
-    const image = icon.cloneNode();
-    image.alt = "";
-    const count = icon.closest(".item-block").querySelector(".item-count")?.textContent;
-    item.append(image, count && count !== "1" ? icon.alt + " ×" + count : icon.alt);
+    const icon = selected.cloneNode(true);
+    icon.tabIndex = 0;
+    icon.addEventListener("mouseenter", showTooltip);
+    icon.addEventListener("focus", showTooltip);
+    icon.addEventListener("mouseleave", hideTooltip);
+    icon.addEventListener("blur", hideTooltip);
+    item.append(icon);
     preview.append(item);
   }
   if (!preview.childElementCount) preview.textContent = "아직 선택한 항목이 없습니다.";
@@ -138,6 +177,7 @@ publishButton.addEventListener("click", () => {
   publicDialog.showModal();
 });
 document.getElementById("cancel-public-build").addEventListener("click", () => publicDialog.close());
+publicDialog.addEventListener("close", hideTooltip);
 publicDialog.addEventListener("cancel", (event) => {
   if (publishing) event.preventDefault();
 });
@@ -152,7 +192,7 @@ deleteBuild.addEventListener("click", async () => {
     await publicBuildRequest('/api/builds/' + openedBuild.id + '/delete', {});
     if (version === routeVersion) navigateTo("/");
   } catch (error) {
-    formStatus.textContent = publicBuildError(error);
+    if (version === routeVersion) detailStatus.textContent = publicBuildError(error);
   } finally {
     publishing = false;
     publicForm.inert = false;
@@ -162,29 +202,38 @@ deleteBuild.addEventListener("click", async () => {
 
 publicForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  saveBuildChanges();
+});
+
+async function saveBuildChanges() {
   if (publishing) return;
   const version = routeVersion;
   const { characterId } = selectedTalents;
   publishing = true;
   publicForm.inert = true;
-  formStatus.textContent = "저장 중입니다.";
+  const editing = Boolean(openedBuild?.owned);
+  const status = editing ? detailStatus : formStatus;
+  const name = (editing ? editName : publicName).value.trim();
+  const memo = (editing ? editMemo : publicNote).value.trim();
+  editName.readOnly = editMemo.readOnly = true;
+  status.textContent = "저장 중입니다.";
   try {
     const endpoint = openedBuild?.owned ? "/api/builds/" + openedBuild.id + "/edit" : "/api/builds";
     const build = await publicBuildRequest(endpoint, {
-      name: publicName.value,
-      memo: publicNote.value,
+      name, memo,
       data: selectedTalents,
     });
     if (version !== routeVersion) return;
     publicDialog.close();
     history.replaceState(null, "", publicBuildLink(build.id, characterId));
-    displayPublicBuild({ id: build.id, owned: true, name: publicName.value.trim(), memo: publicNote.value.trim() });
+    displayPublicBuild({ id: build.id, owned: true, name, memo, votes: editing ? openedBuild.votes : 0, voted: editing && openedBuild.voted });
     detailStatus.textContent = "빌드를 저장했습니다.";
   } catch (error) {
-    if (version === routeVersion) formStatus.textContent = publicBuildError(error);
+    if (version === routeVersion) status.textContent = publicBuildError(error);
   } finally {
     publishing = false;
+    editName.readOnly = editMemo.readOnly = false;
     publicForm.inert = false;
     publishButton.inert = !detailReady;
   }
-});
+}

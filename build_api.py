@@ -282,7 +282,10 @@ def serve_api(handler, catalog):
                 result = listing(conn, sort, day, identify(handler, conn))
             else:
                 row = conn.execute(
-                    "SELECT id, name, memo, data, votes, owner = ? AS owned FROM builds WHERE id = ?", (owner, int(match[1]))
+                    """SELECT id, name, memo, data, votes, owner = ? AS owned,
+                              EXISTS(SELECT 1 FROM votes WHERE build_id = builds.id AND day = ? AND ip = ?) AS voted
+                       FROM builds WHERE id = ?""",
+                    (owner, day, identify(handler, conn), int(match[1]))
                 ).fetchone()
                 if not row:
                     raise APIError(404, "not_found")

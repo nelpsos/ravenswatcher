@@ -75,9 +75,13 @@
       </header>
 
       <div id="main-page">
-        <div id="character-buttons"></div>
-        <p class="builder-intro">캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들어 보세요.
+        <div id="character-buttons">
+          <div class="builder-help">
+            <button type="button" aria-label="빌더 사용법" aria-describedby="builder-help-text">?</button>
+            <p id="builder-help-text" role="tooltip">캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들어 보세요.
           완성한 빌드는 메모와 함께 저장하고 공유할 수 있습니다.</p>
+          </div>
+        </div>
         <section class="public-builds" aria-label="빌드 목록">
           <div class="public-builds-header">
 
@@ -121,14 +125,18 @@
               <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" id="ability-btn-trait">고유 능력</button>
               <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" id="ability-btn-dash">돌진</button>
               <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" id="ability-btn-ultimate">궁극기</button>
-              <button type="button" class="filter-btn ability-clear-btn" id="ability-btn-clear" style="display: none;">해제</button>
             </div>
           </div>
         </div>
 
 
         <div class="public-build-detail">
-          <h3 id="detail-build-title" hidden></h3>
+          <div class="build-title-row">
+            <h3 id="detail-build-title" hidden></h3>
+            <input id="edit-build-name" aria-label="빌드 이름" maxlength="40" required hidden />
+            <span id="detail-build-vote"></span>
+          </div>
+          <textarea id="edit-build-memo" aria-label="빌드 메모" placeholder="빌드 메모 (선택)" rows="2" maxlength="300" hidden></textarea>
           <p id="public-build-memo" hidden></p>
           <p id="public-build-detail-status" role="status"></p>
         </div>
@@ -137,7 +145,6 @@
           <form id="public-build-form">
             <h2 id="build-dialog-title">빌드 저장</h2>
             <section class="build-preview" aria-label="빌드 미리보기">
-              <strong id="preview-character"></strong>
               <ul id="preview-items"></ul>
             </section>
             <label>빌드 이름
@@ -149,11 +156,11 @@
             </label>
             <p id="public-build-form-status" role="status"></p>
             <div class="public-build-actions">
-              <fancy-button id="delete-public-build" background-color="red" hidden><span slot="text">삭제</span></fancy-button>
               <fancy-button id="cancel-public-build"><span slot="text">취소</span></fancy-button>
-              <fancy-button id="submit-public-build"><span slot="text">저장</span></fancy-button>
+              <fancy-button id="submit-public-build" background-color="blue"><span slot="text">저장</span></fancy-button>
             </div>
           </form>
+          <div class="tooltip" id="preview-tooltip" role="tooltip"></div>
         </dialog>
 
 
@@ -188,8 +195,11 @@
           <fancy-button id="back-button">
             <span id="back-button-text" slot="text">돌아가기</span>
           </fancy-button>
-          <fancy-button id="open-public-build-dialog" inert>
+          <fancy-button id="open-public-build-dialog" background-color="blue" inert>
             <span slot="text">빌드 저장</span>
+          </fancy-button>
+          <fancy-button id="delete-public-build" background-color="red" hidden>
+            <span slot="text">빌드 삭제</span>
           </fancy-button>
         </div>
       </div>

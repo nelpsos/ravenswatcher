@@ -43,7 +43,6 @@ const I18N = {
       CURSED: "저주받음",
     },
     abilityLabel: "능력 하이라이트",
-    abilityClear: "해제",
     abilities: {
       attack: "공격",
       power: "파워",
@@ -88,7 +87,6 @@ const I18N = {
       CURSED: "Cursed",
     },
     abilityLabel: "Highlight",
-    abilityClear: "Clear",
     abilities: {
       attack: "Attack",
       power: "Power",
@@ -170,7 +168,6 @@ const langToggleIcon = document.getElementById("lang-toggle-icon");
 const backButton = document.getElementById("back-button");
 const rarityFilterButtons = document.getElementById("rarity-filter-buttons");
 const abilityFilterButtons = document.getElementById("ability-filter-buttons");
-const abilityClearButton = document.getElementById("ability-btn-clear");
 
 document.addEventListener("DOMContentLoaded", DOMContentLoadedHandler);
 characters.forEach(createCharacterImage);
@@ -260,9 +257,6 @@ function applyLanguage(lang) {
     if (btn) btn.textContent = label;
   });
 
-  if (abilityClearButton) {
-    abilityClearButton.textContent = t.abilityClear;
-  }
 
   if (selectedCharacter) {
     characterName.textContent = getLocalizedName(selectedCharacter);
@@ -289,16 +283,6 @@ function rarityFilterClickHandler(event) {
 }
 
 function abilityFilterClickHandler(event) {
-  const clearBtn = event.target.closest("#ability-btn-clear");
-  if (clearBtn) {
-    selectedAbilityTags.clear();
-    abilityFilterButtons.querySelectorAll(".ability-btn").forEach((b) => {
-      b.classList.remove("active");
-    });
-    updateAbilityHighlight();
-    return;
-  }
-
   const btn = event.target.closest(".ability-btn");
   if (!btn) return;
   const tag = btn.dataset.abilityTag;
@@ -313,9 +297,6 @@ function abilityFilterClickHandler(event) {
 }
 
 function updateAbilityHighlight() {
-  if (abilityClearButton) {
-    abilityClearButton.style.display = selectedAbilityTags.size > 0 ? "inline-block" : "none";
-  }
 
   const targetItems = document.querySelectorAll(
     "#start-talents-row .item, #talents-row .item, #ultimates-row .item, #ultimate-talents-row .item, #magical-objects-row .item",
@@ -375,7 +356,7 @@ function mainPageClickHandler(event) {
 function detailPageClickHandler(event) {
   if (event.target.closest(".disabled")) return;
 
-  const item = event.target.closest(".item");
+  const item = event.target.closest("#character-table .item");
   if (!item) return;
 
   if (window.matchMedia("(max-width: 768px)").matches) {
@@ -451,9 +432,9 @@ function createCharacterImage(character) {
   img.id = character.id;
   img.classList.add("character-portrait");
   img.setAttribute("data-character", character.id);
-  img.setAttribute("src", `assets/${character.id}/portrait.webp`);
+  img.setAttribute("src", `/assets/${character.id}/portrait.webp`);
   img.setAttribute("alt", getLocalizedName(character));
-  characterButtonsContainer.appendChild(img);
+  characterButtonsContainer.insertBefore(img, characterButtonsContainer.lastElementChild);
 }
 
 function showPage(pageId, characterId) {
@@ -463,11 +444,7 @@ function showPage(pageId, characterId) {
 
     refreshPublicBuilds();
 
-    // 메인 페이지로 돌아올 때 캐릭터 이미지를 다시 로드
-    characterButtonsContainer.innerHTML = "";
-    characters.forEach((character) => {
-      createCharacterImage(character);
-    });
+
   } else if (pageId === "detail") {
     showCharacterPage(characterId, routeVersion);
     mainPage.style.display = "none";
@@ -1035,21 +1012,17 @@ function showTooltip(event) {
     ) ||
     originalMelodies.find((item) => item.id === itemId) ||
     originalMagicalObjects.find((item) => item.id === itemId);
-  const tooltip = document.getElementById("tooltip");
+  const tooltip = itemElement.closest("dialog") ? document.getElementById("preview-tooltip") : document.getElementById("tooltip");
   tooltip.innerHTML = makeTooltipInnerHTML(item);
 
   tooltip.classList.add("show"); // show 클래스 추가
   const rect = itemElement.getBoundingClientRect();
   const tooltipRect = tooltip.getBoundingClientRect();
-  const isOverflowingRight = rect.right + tooltipRect.width > window.innerWidth;
-
-  if (isOverflowingRight) {
-    tooltip.style.left = rect.left - tooltipRect.width + rect.width + "px";
-  } else {
-    tooltip.style.left = rect.left + "px";
-  }
-  tooltip.style.top = rect.bottom + 5 + window.scrollY + "px"; // 스크롤 위치 반영
-  tooltip.style.transform = "translateY(-5px)";
+  const left = Math.max(4, Math.min(rect.left, window.innerWidth - tooltipRect.width - 4));
+  const top = rect.bottom + tooltipRect.height + 5 <= window.innerHeight
+    ? rect.bottom + 5 : Math.max(4, rect.top - tooltipRect.height - 5);
+  tooltip.style.left = left + "px";
+  tooltip.style.top = top + "px";
 
   clearTimeout(tooltipTimer);
   tooltipTimer = null;
@@ -1144,9 +1117,7 @@ function makeTooltipInnerHTML(item) {
 }
 
 function hideTooltip() {
-  const tooltip = document.getElementById("tooltip");
-  tooltip.classList.remove("show");
-  tooltip.style.transform = "translateY(0)";
+  document.querySelectorAll(".tooltip.show").forEach((tooltip) => tooltip.classList.remove("show"));
 }
 
 function backButtonClickHandler() {
