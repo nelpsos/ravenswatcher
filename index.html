@@ -28,6 +28,14 @@
   </head>
   <body>
     <!-- Custom component templates -->
+    <template id="vote-control">
+      <span class="vote-control">
+        <span class="vote-count" aria-live="polite" aria-label="추천 수"></span>
+        <fancy-button variant="icon" title="추천">
+          <span slot="text" role="img" aria-label="추천">👍</span>
+        </fancy-button>
+      </span>
+    </template>
     <template id="icon-button">
       <button class="icon-button">
         <span class="icon-container">
@@ -147,7 +155,7 @@
               <ul id="preview-items"></ul>
             </section>
             <label>빌드 이름
-              <input id="public-build-name" required maxlength="40" />
+              <input id="public-build-name" autofocus required maxlength="40" />
             </label>
             <label>빌드 메모 (선택)
               <textarea id="public-build-note" maxlength="300" rows="4"

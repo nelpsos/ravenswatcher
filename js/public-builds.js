@@ -130,12 +130,12 @@ async function refreshPublicBuilds() {
 }
 
 function createVoteButton(build, status) {
-  const button = document.createElement("fancy-button");
-  const label = document.createElement("span");
-  label.slot = "text";
-  button.append(label);
+  const control = document.getElementById("vote-control").content.firstElementChild.cloneNode(true);
+  const button = control.querySelector("fancy-button");
+  const count = control.querySelector(".vote-count");
   const update = () => {
-    label.textContent = `추천 ${build.votes}`;
+    count.textContent = build.votes;
+    button.title = build.voted ? "오늘 추천한 빌드" : "추천";
     button.inert = Boolean(build.voted);
     button.setAttribute("aria-disabled", String(button.inert));
   };
@@ -155,7 +155,7 @@ function createVoteButton(build, status) {
       update();
     }
   });
-  return button;
+  return control;
 }
 
 window.addEventListener("pageshow", (event) => {
@@ -224,6 +224,7 @@ publishButton.addEventListener("click", () => {
   if (!preview.childElementCount) preview.textContent = "아직 선택한 항목이 없습니다.";
   publicNote.value = publicMemo.textContent;
   formStatus.textContent = "";
+  hideTooltip();
   publicDialog.showModal();
 });
 document.getElementById("cancel-public-build").addEventListener("click", () => publicDialog.close());

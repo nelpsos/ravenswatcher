@@ -376,6 +376,30 @@ function detailPageClickHandler(event) {
   }
 }
 
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function moveTalentWithFeedback(item, move, direction) {
+  const origin = item.parentElement;
+  if (!move(item) || reduceMotion.matches) return;
+
+  const trail = item.querySelector("img").cloneNode();
+  trail.classList.add("talent-trail");
+  trail.alt = "";
+  origin.append(trail);
+  const distance = direction * 11;
+  const leaving = trail.animate([
+    { opacity: .85, translate: "0" },
+    { opacity: 0, translate: distance + "px" },
+  ], { duration: 95, easing: "ease-out" });
+  leaving.onfinish = leaving.oncancel = () => trail.remove();
+
+  item.animate([
+    { opacity: 0, translate: -distance + "px" },
+    { opacity: 1, translate: direction * 2 + "px", offset: .78 },
+    { opacity: 1, translate: "0" },
+  ], { duration: 135, easing: "ease-out" });
+}
+
 function itemClickHandler(item) {
   const tr = item.closest("tr");
   const row = tr.dataset.row;
@@ -383,16 +407,16 @@ function itemClickHandler(item) {
 
   if (row === "4") {
     if (item.closest(".right-col")) {
-      melodyMoveRightToLeft(item);
+      moveTalentWithFeedback(item, melodyMoveRightToLeft, -1);
     } else {
-      melodyMoveLeftToRight(item);
+      moveTalentWithFeedback(item, melodyMoveLeftToRight, 1);
     }
     updateMelodyState();
   } else if (row === "5") {
     if (item.closest(".right-col")) {
       magicalObjectMoveRightToLeft(item);
     } else {
-      magicalObjectMoveLeftToRight(item);
+      magicalObjectMoveLeftToRight(item, true);
     }
   } else {
     if (item.closest(".right-col")) {
@@ -400,11 +424,11 @@ function itemClickHandler(item) {
         const ultimateTalentsItems = document.querySelectorAll(
           "#ultimate-talents-row .right-col .item",
         );
-        ultimateTalentsItems.forEach(moveRightToLeft);
+        ultimateTalentsItems.forEach((talent) => moveTalentWithFeedback(talent, moveRightToLeft, -1));
       }
-      moveRightToLeft(item);
+      moveTalentWithFeedback(item, moveRightToLeft, -1);
     } else {
-      moveLeftToRight(item);
+      moveTalentWithFeedback(item, moveLeftToRight, 1);
     }
 
     if (row === "2") {
@@ -803,7 +827,7 @@ function melodyMoveRightToLeft(item) {
   return true;
 }
 
-function magicalObjectMoveLeftToRight(item) {
+function magicalObjectMoveLeftToRight(item, animateEntry = false) {
   const itemBlock = item.parentElement;
   const itemData = originalMagicalObjects.find(
     (obj) => obj.id === itemBlock.dataset.itemId,
@@ -847,6 +871,14 @@ function magicalObjectMoveLeftToRight(item) {
     } else {
       rightCol.appendChild(newItemBlock);
       rightCol.appendChild(createPlaceholder());
+    }
+    if (animateEntry && !reduceMotion.matches) {
+      newItemBlock.animate([
+        { opacity: 0, transform: "scale(.55)" },
+        { opacity: 1, transform: "scale(1.14)", offset: .6 },
+        { transform: "scale(.98)", offset: .84 },
+        { transform: "scale(1)" },
+      ], { duration: 205, easing: "ease-out" });
     }
     newItemBlock.addEventListener("mouseover", showTooltip);
     newItemBlock.addEventListener("mouseout", hideTooltip);
