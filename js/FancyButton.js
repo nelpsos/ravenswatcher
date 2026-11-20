@@ -122,6 +122,8 @@ class FancyButton extends HTMLElement {
     if (variant === 'icon') {
       styles.push(`
         .fancy-button-front {
+          display: grid;
+          place-items: center;
           padding: 4px;
           width: 24px;
           height: 24px;

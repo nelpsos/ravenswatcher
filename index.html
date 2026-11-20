@@ -30,10 +30,10 @@
     <!-- Custom component templates -->
     <template id="vote-control">
       <span class="vote-control">
-        <span class="vote-count" aria-live="polite" aria-label="추천 수"></span>
-        <fancy-button variant="icon" title="추천">
-          <span slot="text" role="img" aria-label="추천">👍</span>
-        </fancy-button>
+        <span class="vote-count" aria-live="polite" data-msg-aria="voteCount" aria-label="추천 수"></span>
+        <button type="button" class="vote-button" data-msg-aria="vote" aria-label="추천" data-msg-title="vote" title="추천">
+          <img src="/assets/thumb-up.svg" alt="" width="18" height="18" />
+        </button>
       </span>
     </template>
     <template id="icon-button">
@@ -85,18 +85,17 @@
       <div id="main-page">
         <div id="character-buttons">
           <div class="builder-help">
-            <button type="button" aria-label="빌더 사용법" aria-describedby="builder-help-text">?</button>
-            <p id="builder-help-text" role="tooltip">캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들어 보세요.
-          완성한 빌드는 메모와 함께 저장하고 공유할 수 있습니다.</p>
+            <button type="button" data-msg-aria="help" aria-label="빌더 사용법" aria-describedby="builder-help-text">?</button>
+            <p id="builder-help-text" role="tooltip" data-msg="guide">캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들어 보세요. 완성한 빌드는 메모와 함께 저장하고 공유할 수 있습니다.</p>
           </div>
         </div>
-        <section class="public-builds" aria-label="빌드 목록">
+        <section class="public-builds" data-msg-aria="buildList" aria-label="빌드 목록">
           <div class="public-builds-header">
 
-            <div id="build-character-filters" role="group" aria-label="캐릭터 필터"></div>
-              <select id="public-build-order" aria-label="빌드 정렬">
-                <option value="recent">최신순</option>
-                <option value="popular">추천순</option>
+            <div id="build-character-filters" role="group" data-msg-aria="heroFilter" aria-label="캐릭터 필터"></div>
+              <select id="public-build-order" data-msg-aria="sort" aria-label="빌드 정렬">
+                <option value="recent" data-msg="recent">최신순</option>
+                <option value="popular" data-msg="popular">추천순</option>
               </select>
           </div>
           <p id="public-build-list-status" role="status"></p>
@@ -140,31 +139,31 @@
         <div class="public-build-detail">
           <div class="build-title-row">
             <h3 id="detail-build-title" hidden></h3>
-            <input id="edit-build-name" aria-label="빌드 이름" maxlength="40" required hidden />
+            <input id="edit-build-name" data-msg-aria="name" aria-label="빌드 이름" maxlength="40" required hidden />
             <span id="detail-build-vote"></span>
           </div>
-          <textarea id="edit-build-memo" aria-label="빌드 메모" placeholder="빌드 메모 (선택)" rows="2" maxlength="300" hidden></textarea>
+          <textarea id="edit-build-memo" data-msg-aria="memo" aria-label="빌드 메모" data-msg-placeholder="optionalMemo" placeholder="빌드 메모 (선택)" rows="2" maxlength="300" hidden></textarea>
           <p id="public-build-memo" hidden></p>
           <p id="public-build-detail-status" role="status"></p>
         </div>
 
         <dialog id="public-build-dialog" aria-labelledby="build-dialog-title">
           <form id="public-build-form">
-            <h2 id="build-dialog-title">빌드 저장</h2>
-            <section class="build-preview" aria-label="빌드 미리보기">
+            <h2 id="build-dialog-title" data-msg="saveBuild">빌드 저장</h2>
+            <section class="build-preview" data-msg-aria="preview" aria-label="빌드 미리보기">
               <ul id="preview-items"></ul>
             </section>
-            <label>빌드 이름
+            <label><span data-msg="name">빌드 이름</span>
               <input id="public-build-name" autofocus required maxlength="40" />
             </label>
-            <label>빌드 메모 (선택)
+            <label><span data-msg="optionalMemo">빌드 메모 (선택)</span>
               <textarea id="public-build-note" maxlength="300" rows="4"
-                placeholder="추천 특성이나 플레이 방법을 적어 보세요."></textarea>
+                data-msg-placeholder="noteHint" placeholder="추천 특성이나 플레이 방법을 적어 보세요."></textarea>
             </label>
             <p id="public-build-form-status" role="status"></p>
             <div class="public-build-actions">
-              <fancy-button id="cancel-public-build"><span slot="text">취소</span></fancy-button>
-              <fancy-button id="submit-public-build" background-color="blue"><span slot="text">저장</span></fancy-button>
+              <fancy-button id="cancel-public-build"><span slot="text" data-msg="cancel">취소</span></fancy-button>
+              <fancy-button id="submit-public-build" background-color="blue"><span slot="text" data-msg="save">저장</span></fancy-button>
             </div>
           </form>
           <div class="tooltip" id="preview-tooltip" role="tooltip"></div>
@@ -203,20 +202,20 @@
             <span id="back-button-text" slot="text">돌아가기</span>
           </fancy-button>
           <fancy-button id="open-public-build-dialog" background-color="blue" inert>
-            <span slot="text">빌드 저장</span>
+            <span slot="text" data-msg="saveBuild">빌드 저장</span>
           </fancy-button>
           <fancy-button id="delete-public-build" background-color="red" hidden>
-            <span slot="text">빌드 삭제</span>
+            <span slot="text" data-msg="deleteBuild">빌드 삭제</span>
           </fancy-button>
         </div>
       </div>
     </div>
     <div id="build-toast" role="status" aria-live="polite"></div>
     <dialog id="delete-build-dialog" aria-labelledby="delete-build-question">
-      <h2 id="delete-build-question">이 빌드를 삭제할까요?</h2>
+      <h2 id="delete-build-question" data-msg="confirmDelete">이 빌드를 삭제할까요?</h2>
       <div class="public-build-actions">
-        <fancy-button id="cancel-delete-build"><span slot="text">취소</span></fancy-button>
-        <fancy-button id="confirm-delete-build" background-color="red"><span slot="text">삭제</span></fancy-button>
+        <fancy-button id="cancel-delete-build"><span slot="text" data-msg="cancel">취소</span></fancy-button>
+        <fancy-button id="confirm-delete-build" background-color="red"><span slot="text" data-msg="delete">삭제</span></fancy-button>
       </div>
     </dialog>
     <div id="tooltip" class="tooltip"></div>

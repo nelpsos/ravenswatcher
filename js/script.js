@@ -228,6 +228,7 @@ function langToggleClickHandler() {
 function applyLanguage(lang) {
   const t = I18N[lang] || I18N.ko;
   document.documentElement.setAttribute("lang", lang);
+  localizeBuildUI();
   if (langToggleIcon) {
     langToggleIcon.textContent = lang.toUpperCase();
   }
@@ -624,9 +625,8 @@ function makeMelodiesContainer() {
 
 function makeMelodyItemBlock(itemObject) {
   const { id: itemId } = itemObject;
-  const itemName = getLocalizedName(itemObject);
   const itemIcon = `${itemId}.png`;
-  const itemBlock = createItemBlock(itemId, itemName, itemIcon, "melodies");
+  const itemBlock = createItemBlock(itemId, itemObject, itemIcon, "melodies");
   return itemBlock.outerHTML;
 }
 
@@ -695,10 +695,9 @@ function addTooltipEventListeners() {
 function makeCharacterItemBlock(itemObject) {
   try {
     const { id: itemId, icon: itemIcon, tags = [] } = itemObject;
-    const itemName = getLocalizedName(itemObject);
     const itemBlock = createItemBlock(
       itemId,
-      itemName,
+      itemObject,
       itemIcon,
       selectedCharacter.id,
       tags,
@@ -723,10 +722,9 @@ function makeObjectItemBlock(itemObject) {
       rarity: itemRarity,
       tags = [],
     } = itemObject;
-    const itemName = getLocalizedName(itemObject);
     const itemBlock = createItemBlock(
       itemId,
-      itemName,
+      itemObject,
       itemIcon,
       "magical_objects",
       tags,
@@ -750,7 +748,7 @@ function makeObjectItemBlock(itemObject) {
   }
 }
 
-function createItemBlock(itemId, itemName, itemIcon, characterId, tags = []) {
+function createItemBlock(itemId, itemObject, itemIcon, characterId, tags = []) {
   const itemBlock = document.createElement("div");
   const item = document.createElement("div");
   const img = document.createElement("img");
@@ -764,7 +762,7 @@ function createItemBlock(itemId, itemName, itemIcon, characterId, tags = []) {
     item.dataset.tags = tags.join(",");
   }
   img.src = `/assets/${characterId}/${itemIcon}`;
-  img.alt = itemName;
+  setImageName(img, itemObject);
   img.classList.add("item-icon");
 
   item.appendChild(img);
@@ -850,7 +848,11 @@ function magicalObjectMoveLeftToRight(item, animateEntry = false) {
 
     // 존재하지 않으면 새로운 아이템 블록 추가
     const newItemBlock = itemBlock.cloneNode(true);
-    if (itemData.rarity === "LEGENDARY") itemBlock.classList.add("legendary-selected");
+    if (["LEGENDARY", "CURSED"].includes(itemData.rarity)) {
+      itemBlock.classList.add("unique-selected");
+      itemBlock.inert = true;
+      hideTooltip();
+    }
 
     if (stackableRarities.includes(itemData?.rarity)) {
       const countSpan = newItemBlock.querySelector(".item-count");
@@ -916,8 +918,12 @@ function magicalObjectMoveRightToLeft(item) {
     }
   } else {
     // 중첩 불가능한 아이템 제거
-    if (itemData.rarity === "LEGENDARY") {
-      magicalObjects.querySelector('[data-item-id="' + itemData.id + '"]')?.classList.remove("legendary-selected");
+    if (["LEGENDARY", "CURSED"].includes(itemData.rarity)) {
+      const source = magicalObjects.querySelector('[data-item-id="' + itemData.id + '"]');
+      if (source) {
+        source.classList.remove("unique-selected");
+        source.inert = false;
+      }
     }
     itemBlock.remove();
     hideTooltip();
