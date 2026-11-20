@@ -16,6 +16,38 @@ const editName = document.getElementById("edit-build-name");
 const editMemo = document.getElementById("edit-build-memo");
 const detailVote = document.getElementById("detail-build-vote");
 let openedBuild = null;
+let selectedBuildCharacter = "";
+let toastTimer;
+const deleteDialog = document.getElementById("delete-build-dialog");
+function showBuildToast(message) {
+  const toast = document.getElementById("build-toast");
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toastTimer = setTimeout(() => { toast.textContent = ""; }, 3200);
+}
+
+function setupBuildFilters() {
+  const group = document.getElementById("build-character-filters");
+  for (const character of characters) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.title = getLocalizedName(character);
+    button.setAttribute("aria-pressed", "false");
+    const image = document.createElement("img");
+    image.src = "/assets/" + character.id + "/icon.png";
+    image.alt = button.title;
+    button.append(image);
+    button.addEventListener("click", () => {
+      selectedBuildCharacter = selectedBuildCharacter === character.id ? "" : character.id;
+      for (const other of group.children) {
+        other.setAttribute("aria-pressed", String(other === button && Boolean(selectedBuildCharacter)));
+      }
+      refreshPublicBuilds();
+    });
+    group.append(button);
+  }
+}
+document.addEventListener("DOMContentLoaded", setupBuildFilters);
 let listVersion = 0;
 let publishing = false;
 let detailReady = false;
@@ -58,7 +90,7 @@ async function refreshPublicBuilds() {
   listStatus.textContent = "공개 빌드를 불러오는 중입니다.";
   publicList.replaceChildren();
   try {
-    const builds = await publicBuildRequest(`/api/builds?sort=${buildOrder.value}`);
+    const builds = await publicBuildRequest(`/api/builds?sort=${buildOrder.value}&character=${encodeURIComponent(selectedBuildCharacter)}`);
     if (version !== listVersion) return;
     listStatus.textContent = builds.length ? "" : "아직 공개된 빌드가 없습니다.";
     for (const build of builds) {
@@ -66,7 +98,24 @@ async function refreshPublicBuilds() {
       const link = document.createElement("a");
       const character = characters.find(({ id }) => id === build.characterId);
       link.href = publicBuildLink(build.id, build.characterId);
-      link.textContent = `${build.name} · ${character ? getLocalizedName(character) : build.characterId}`;
+      const face = document.createElement("img");
+      face.className = "build-face";
+      face.src = "/assets/" + build.characterId + "/icon.png";
+      face.alt = character ? getLocalizedName(character) : build.characterId;
+      const summary = document.createElement("div");
+      const icons = document.createElement("div");
+      icons.className = "build-talent-icons";
+      for (const talent of build.talents ?? []) {
+        const image = document.createElement("img");
+        image.src = "/assets/" + build.characterId + "/" + talent.icon;
+        image.title = getLocalizedName(talent);
+        image.alt = image.title;
+        icons.append(image);
+      }
+      const title = document.createElement("strong");
+      title.textContent = build.name;
+      summary.append(icons, title);
+      link.append(face, summary);
       link.addEventListener("click", (event) => {
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
@@ -122,6 +171,7 @@ function resetPublicBuildDetail() {
   detailReady = false;
   publishButton.inert = true;
   publicDialog.close();
+  deleteDialog.close();
   publicMemo.hidden = true;
   publicMemo.textContent = "";
   detailStatus.textContent = "";
@@ -177,22 +227,30 @@ publishButton.addEventListener("click", () => {
   publicDialog.showModal();
 });
 document.getElementById("cancel-public-build").addEventListener("click", () => publicDialog.close());
-publicDialog.addEventListener("close", hideTooltip);
+publicDialog.addEventListener("close", () => hideTooltip());
 publicDialog.addEventListener("cancel", (event) => {
   if (publishing) event.preventDefault();
 });
 
 submitBuild.addEventListener("click", () => publicForm.requestSubmit());
-deleteBuild.addEventListener("click", async () => {
-  if (publishing || !openedBuild?.owned || !window.confirm("이 빌드를 삭제할까요?")) return;
+deleteBuild.addEventListener("click", () => {
+  if (!publishing && openedBuild?.owned) deleteDialog.showModal();
+});
+document.getElementById("cancel-delete-build").addEventListener("click", () => deleteDialog.close());
+document.getElementById("confirm-delete-build").addEventListener("click", async () => {
+  if (publishing || !openedBuild?.owned) return;
+  deleteDialog.close();
   publishing = true;
   publicForm.inert = true;
   const version = routeVersion;
   try {
     await publicBuildRequest('/api/builds/' + openedBuild.id + '/delete', {});
-    if (version === routeVersion) navigateTo("/");
+    if (version === routeVersion) {
+      navigateTo("/");
+      showBuildToast("빌드를 삭제했습니다.");
+    }
   } catch (error) {
-    if (version === routeVersion) detailStatus.textContent = publicBuildError(error);
+    if (version === routeVersion) showBuildToast(publicBuildError(error));
   } finally {
     publishing = false;
     publicForm.inert = false;
@@ -227,9 +285,13 @@ async function saveBuildChanges() {
     publicDialog.close();
     history.replaceState(null, "", publicBuildLink(build.id, characterId));
     displayPublicBuild({ id: build.id, owned: true, name, memo, votes: editing ? openedBuild.votes : 0, voted: editing && openedBuild.voted });
-    detailStatus.textContent = "빌드를 저장했습니다.";
+    detailStatus.textContent = "";
+    showBuildToast(editing ? "빌드를 수정했습니다." : "빌드를 저장했습니다.");
   } catch (error) {
-    if (version === routeVersion) status.textContent = publicBuildError(error);
+    if (version === routeVersion) {
+      status.textContent = publicBuildError(error);
+      if (editing) showBuildToast(status.textContent);
+    }
   } finally {
     publishing = false;
     editName.readOnly = editMemo.readOnly = false;

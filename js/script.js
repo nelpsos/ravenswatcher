@@ -826,6 +826,7 @@ function magicalObjectMoveLeftToRight(item) {
 
     // 존재하지 않으면 새로운 아이템 블록 추가
     const newItemBlock = itemBlock.cloneNode(true);
+    if (itemData.rarity === "LEGENDARY") itemBlock.classList.add("legendary-selected");
 
     if (stackableRarities.includes(itemData?.rarity)) {
       const countSpan = newItemBlock.querySelector(".item-count");
@@ -883,6 +884,9 @@ function magicalObjectMoveRightToLeft(item) {
     }
   } else {
     // 중첩 불가능한 아이템 제거
+    if (itemData.rarity === "LEGENDARY") {
+      magicalObjects.querySelector('[data-item-id="' + itemData.id + '"]')?.classList.remove("legendary-selected");
+    }
     itemBlock.remove();
     hideTooltip();
   }

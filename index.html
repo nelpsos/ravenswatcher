@@ -85,12 +85,11 @@
         <section class="public-builds" aria-label="빌드 목록">
           <div class="public-builds-header">
 
-            <label>정렬
-              <select id="public-build-order">
+            <div id="build-character-filters" role="group" aria-label="캐릭터 필터"></div>
+              <select id="public-build-order" aria-label="빌드 정렬">
                 <option value="recent">최신순</option>
                 <option value="popular">추천순</option>
               </select>
-            </label>
           </div>
           <p id="public-build-list-status" role="status"></p>
           <ul id="public-build-list"></ul>
@@ -204,6 +203,14 @@
         </div>
       </div>
     </div>
+    <div id="build-toast" role="status" aria-live="polite"></div>
+    <dialog id="delete-build-dialog" aria-labelledby="delete-build-question">
+      <h2 id="delete-build-question">이 빌드를 삭제할까요?</h2>
+      <div class="public-build-actions">
+        <fancy-button id="cancel-delete-build"><span slot="text">취소</span></fancy-button>
+        <fancy-button id="confirm-delete-build" background-color="red"><span slot="text">삭제</span></fancy-button>
+      </div>
+    </dialog>
     <div id="tooltip" class="tooltip"></div>
   </body>
 </html>

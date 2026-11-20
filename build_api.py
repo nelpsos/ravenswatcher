@@ -88,7 +88,7 @@ def load_catalog():
     for path in assets.glob("*/talents.json"):
         character = read_json(path)
         categories = {
-            key: {str(item["id"]) for item in character[key]}
+            key: {str(item["id"]): item for item in character[key]}
             for key in ("startTalents", "talents", "ultimates", "ultimateTalents")
         }
         categories["magicalObjects"] = {str(item["id"]) for item in objects}
@@ -159,18 +159,29 @@ def identify(handler, conn):
     return hmac.new(key, address.packed, hashlib.sha256).hexdigest()
 
 
-def listing(conn, sort, day, ip):
+def listing(conn, sort, day, ip, catalog, character):
     order = "b.votes DESC, b.id DESC" if sort == "popular" else "b.id DESC"
+    where = "WHERE json_extract(b.data, '$.characterId') = ?" if character else ""
+    params = (day, ip, character) if character else (day, ip)
     rows = conn.execute(f"""
         SELECT b.id, b.name, b.data, b.votes,
             EXISTS(SELECT 1 FROM votes WHERE day = ? AND build_id = b.id AND ip = ?) AS voted
-        FROM builds b ORDER BY {order} LIMIT 10
-    """, (day, ip))
-    return [{
-        "id": row["id"], "name": row["name"],
-        "characterId": json.loads(row["data"])["characterId"],
-        "votes": row["votes"], "voted": bool(row["voted"]),
-    } for row in rows]
+        FROM builds b {where} ORDER BY {order} LIMIT 10
+    """, params)
+    builds = []
+    for row in rows:
+        data = json.loads(row["data"])
+        character_id = data["characterId"]
+        assets = catalog.get(character_id, {})
+        talents = []
+        for category in ("startTalents", "talents", "ultimates", "ultimateTalents"):
+            for selection in data.get(category, []):
+                item = assets.get(category, {}).get(selection["id"])
+                if item:
+                    talents.append({key: item.get(key) for key in ("icon", "name", "name_en")})
+        builds.append({"id": row["id"], "name": row["name"], "characterId": character_id,
+                       "talents": talents, "votes": row["votes"], "voted": bool(row["voted"])})
+    return builds
 
 
 def publish(conn, ip, day, validated, owner):
@@ -278,8 +289,9 @@ def serve_api(handler, catalog):
                 else:
                     result = vote(conn, int(match[1]), ip, day)
             elif collection:
-                sort = parse_qs(url.query).get("sort", ["recent"])[0]
-                result = listing(conn, sort, day, identify(handler, conn))
+                query = parse_qs(url.query)
+                result = listing(conn, query.get("sort", ["recent"])[0], day, identify(handler, conn),
+                                 catalog, query.get("character", [""])[0])
             else:
                 row = conn.execute(
                     """SELECT id, name, memo, data, votes, owner = ? AS owned,
