@@ -145,9 +145,9 @@ let selectedTalents = {
   magicalObjects: [],
 };
 let selectedCharacter = null;
+let routeVersion = 0;
 
 let tooltipTimer = null;
-let saveNoticeTimer = null;
 
 let lastTouchedItem = null;
 
@@ -162,26 +162,12 @@ const melodies = document.getElementById("melodies");
 const magicalObjects = document.getElementById("magical-objects");
 const mainPage = document.getElementById("main-page");
 const detailPage = document.getElementById("detail-page");
-const saveButton = document.getElementById("save-button");
-const loadPopup = document.getElementById("load-popup");
-const closeButton = document.getElementById("close-button");
 const headerLogo = document.getElementById("header-logo");
 const darkModeToggle = document.getElementById("dark-mode-toggle");
 const darkModeToggleIcon = document.getElementById("dark-mode-toggle-icon");
 const langToggle = document.getElementById("lang-toggle");
 const langToggleIcon = document.getElementById("lang-toggle-icon");
-const saveNotice = document.getElementById("save-notice");
-const loadButton = document.getElementById("load-button");
 const backButton = document.getElementById("back-button");
-const loadList = document.getElementById("load-list");
-const mask = document.getElementById("mask");
-const shareButton = document.getElementById("share-button");
-const sharePopup = document.getElementById("share-popup");
-const shareText = document.getElementById("share-text");
-const copyShareTextButton = document.getElementById("copy-share-text");
-const shareUri = document.getElementById("share-uri");
-const copyShareUriButton = document.getElementById("copy-share-uri");
-const closeSharePopupButton = document.getElementById("close-share-popup");
 const rarityFilterButtons = document.getElementById("rarity-filter-buttons");
 const abilityFilterButtons = document.getElementById("ability-filter-buttons");
 const abilityClearButton = document.getElementById("ability-btn-clear");
@@ -199,18 +185,7 @@ abilityFilterButtons.addEventListener("click", abilityFilterClickHandler);
 headerLogo.addEventListener("click", headerLogoClickHandler);
 mainPage.addEventListener("click", mainPageClickHandler);
 detailPage.addEventListener("click", detailPageClickHandler);
-closeButton.addEventListener("click", hideLoadPopup);
-mask.addEventListener("click", hideLoadPopup);
-mask.addEventListener("click", hideSharePopup);
-loadButton.addEventListener("click", initializeLoadPopup);
 backButton.addEventListener("click", backButtonClickHandler);
-loadList.addEventListener("click", loadListClickHandler);
-saveButton.addEventListener("click", saveButtonClickHandler);
-shareButton.addEventListener("click", shareButtonClickHandler);
-copyShareTextButton.addEventListener("click", copyShareText);
-copyShareUriButton.addEventListener("click", copyShareUri);
-closeSharePopupButton.addEventListener("click", hideSharePopup);
-
 function getCookie(name) {
   const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
   return match ? decodeURIComponent(match[2]) : null;
@@ -260,21 +235,6 @@ function applyLanguage(lang) {
     langToggleIcon.textContent = lang.toUpperCase();
   }
 
-  const buildNameInput = document.getElementById("build-name");
-  if (buildNameInput) buildNameInput.placeholder = t.buildNamePlaceholder;
-
-  const loadTitle = document.getElementById("load-title");
-  if (loadTitle) loadTitle.textContent = t.loadTitle;
-
-  const shareTitle = document.getElementById("share-title");
-  if (shareTitle) shareTitle.textContent = t.shareTitle;
-
-  const closeBtnText = document.getElementById("close-button-text");
-  if (closeBtnText) closeBtnText.textContent = t.close;
-
-  const closeShareBtnText = document.getElementById("close-share-button-text");
-  if (closeShareBtnText) closeShareBtnText.textContent = t.close;
-
   const backBtnText = document.getElementById("back-button-text");
   if (backBtnText) backBtnText.textContent = t.back;
 
@@ -316,9 +276,7 @@ function applyLanguage(lang) {
     }
   });
 
-  if (sharePopup && sharePopup.classList.contains("show") && originalCharacterTalents) {
-    shareText.value = formatJsonToReadableText(selectedTalents);
-  }
+
 }
 
 function rarityFilterClickHandler(event) {
@@ -410,7 +368,6 @@ function mainPageClickHandler(event) {
   // 캐릭터 버튼 클릭 이벤트 처리 (navigateTo() 사용)
   if (event.target.classList.contains("character-portrait")) {
     const characterId = event.target.dataset.character;
-    showPage("detail", characterId);
     navigateTo(`/characters/${characterId}`);
   }
 }
@@ -475,131 +432,6 @@ function itemClickHandler(item) {
   }
 }
 
-function loadListClickHandler(event) {
-  const t = I18N[currentLang] || I18N.ko;
-  const deleteButton = event.target.closest(".delete-load-item");
-  if (deleteButton) {
-    const buildName = deleteButton.dataset.buildName;
-    const loadItem = deleteButton.previousElementSibling;
-    loadItem.textContent = t.confirmDelete;
-    loadItem.classList.add("deleting");
-    deleteButton.style.display = "none";
-
-    const confirmDeleteButton = document.createElement("fancy-button");
-    const checkButton = document.createElement("span");
-    checkButton.textContent = "✔";
-    checkButton.setAttribute("slot", "text");
-    confirmDeleteButton.appendChild(checkButton);
-    confirmDeleteButton.classList.add("confirm-delete-load-item");
-    confirmDeleteButton.dataset.buildName = buildName;
-    confirmDeleteButton.setAttribute("variant", "icon");
-    confirmDeleteButton.setAttribute("background-color", "red");
-
-    const cancelDeleteButton = document.createElement("fancy-button");
-    const xButton = document.createElement("span");
-    xButton.textContent = "✖";
-    xButton.setAttribute("slot", "text");
-    cancelDeleteButton.appendChild(xButton);
-    cancelDeleteButton.classList.add("cancel-delete-load-item");
-    cancelDeleteButton.setAttribute("variant", "icon");
-    cancelDeleteButton.setAttribute("background-color", "blue");
-
-    deleteButton.parentElement.appendChild(confirmDeleteButton);
-    deleteButton.parentElement.appendChild(cancelDeleteButton);
-
-    return;
-  }
-
-  const confirmDeleteLoadItem = event.target.closest(
-    ".confirm-delete-load-item",
-  );
-  if (confirmDeleteLoadItem) {
-    const buildName = confirmDeleteLoadItem.dataset.buildName;
-    let savedBuildList =
-      JSON.parse(localStorage.getItem("savedBuildList")) || [];
-    savedBuildList = savedBuildList.filter(
-      (build) =>
-        build.name !== buildName || build.character !== selectedCharacter.id,
-    );
-    localStorage.setItem("savedBuildList", JSON.stringify(savedBuildList));
-    initializeLoadPopup();
-    return;
-  }
-
-  const cancelDeleteLoadItem = event.target.closest(".cancel-delete-load-item");
-  if (cancelDeleteLoadItem) {
-    const loadItem =
-      cancelDeleteLoadItem.parentElement.querySelector(".load-item");
-    loadItem.textContent = loadItem.dataset.buildName;
-    loadItem.classList.remove("deleting");
-
-    const deleteButton =
-      cancelDeleteLoadItem.parentElement.querySelector(".delete-load-item");
-    deleteButton.style.display = "inline";
-
-    cancelDeleteLoadItem.parentElement
-      .querySelector(".confirm-delete-load-item")
-      .remove();
-    cancelDeleteLoadItem.remove();
-    return;
-  }
-
-  const loadItem = event.target.closest(".load-item");
-  if (loadItem) {
-    const buildName = event.target.textContent;
-    const savedBuildList =
-      JSON.parse(localStorage.getItem("savedBuildList")) || [];
-    const selectedBuild = savedBuildList.find(
-      (build) =>
-        build.name === buildName && build.character === selectedCharacter.id,
-    );
-
-    if (!selectedBuild) {
-      return;
-    }
-
-    selectedTalents = selectedBuild.selectedTalents;
-    applySelectedTalents();
-    hideLoadPopup();
-    showSaveNotice(t.loadComplete(buildName));
-    return;
-  }
-}
-
-function saveButtonClickHandler() {
-  const t = I18N[currentLang] || I18N.ko;
-  const buildName = document.getElementById("build-name").value.trim();
-  if (!buildName) {
-    showSaveNotice(t.enterBuildName);
-    return;
-  }
-  if (buildName.length > 20) {
-    showSaveNotice(t.buildNameMaxLength);
-    return;
-  }
-
-  let savedBuildList = JSON.parse(localStorage.getItem("savedBuildList")) || [];
-  const existingBuild = savedBuildList.find(
-    (build) =>
-      build.name === buildName && build.character === selectedCharacter.id,
-  );
-
-  if (existingBuild) {
-    if (
-      saveNotice.textContent.includes(I18N.ko.overwriteKeyword) ||
-      saveNotice.textContent.includes(I18N.en.overwriteKeyword)
-    ) {
-      showSaveNotice(t.saveComplete(buildName));
-      saveBuild(buildName, savedBuildList);
-    } else {
-      showSaveNotice(t.overwriteConfirm(buildName));
-    }
-  } else {
-    showSaveNotice(t.saveComplete(buildName));
-    saveBuild(buildName, savedBuildList);
-  }
-}
-
 function getUserColorTheme() {
   const savedColorTheme = localStorage.getItem("color-theme");
   if (savedColorTheme) return savedColorTheme;
@@ -629,13 +461,15 @@ function showPage(pageId, characterId) {
     mainPage.style.display = "block";
     detailPage.style.display = "none";
 
+    refreshPublicBuilds();
+
     // 메인 페이지로 돌아올 때 캐릭터 이미지를 다시 로드
     characterButtonsContainer.innerHTML = "";
     characters.forEach((character) => {
       createCharacterImage(character);
     });
   } else if (pageId === "detail") {
-    showCharacterPage(characterId);
+    showCharacterPage(characterId, routeVersion);
     mainPage.style.display = "none";
     detailPage.style.display = "block";
   }
@@ -643,7 +477,7 @@ function showPage(pageId, characterId) {
 
 function show404Page() {
   // 404 페이지 표시 로직
-  fetch("404.html")
+  fetch("/404.html")
     .then((response) => response.text())
     .then((html) => {
       document.getElementById("app").innerHTML = html;
@@ -651,6 +485,8 @@ function show404Page() {
 }
 
 function handleRouteChange() {
+  routeVersion += 1;
+  resetPublicBuildDetail();
   const path = window.location.pathname;
   if (path === "/") {
     showPage("main");
@@ -674,7 +510,9 @@ function navigateTo(path) {
 }
 
 // 캐릭터 페이지 표시
-async function showCharacterPage(characterId) {
+async function showCharacterPage(characterId, version) {
+  const params = new URLSearchParams(window.location.search);
+  const publicId = params.get("build");
   try {
     const [characterResponse, magicalObjectsResponse, melodiesResponse] =
       await Promise.all([
@@ -683,9 +521,9 @@ async function showCharacterPage(characterId) {
         fetch(`/assets/melodies/melodies.json`),
       ]);
 
-    originalCharacterTalents = await characterResponse.json();
-    originalMagicalObjects = await magicalObjectsResponse.json();
-    originalMelodies = await melodiesResponse.json();
+    const resources = await Promise.all([characterResponse.json(), magicalObjectsResponse.json(), melodiesResponse.json()]);
+    if (version !== routeVersion) return;
+    [originalCharacterTalents, originalMagicalObjects, originalMelodies] = resources;
 
     if (!originalCharacterTalents) {
       throw new Error("Character talents not found");
@@ -711,8 +549,7 @@ async function showCharacterPage(characterId) {
     updateMelodyState();
     updateAbilityHighlight();
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const shareData = urlParams.get("share");
+    const shareData = params.get("share");
 
     if (shareData) {
       selectedTalents = JSON.parse(decodeURIComponent(atob(shareData)));
@@ -723,8 +560,20 @@ async function showCharacterPage(characterId) {
       history.replaceState(null, "", url);
     }
 
-    const buildName = document.getElementById("build-name");
-    buildName.value = "";
+    if (publicId) {
+      try {
+        const build = await publicBuildRequest(`/api/builds/${encodeURIComponent(publicId)}`);
+        if (version !== routeVersion) return;
+        if (build.data.characterId !== characterId) throw new Error("not_found");
+        selectedTalents = { ...initialTalents, ...build.data };
+        applySelectedTalents();
+        displayPublicBuild(build);
+      } catch (error) {
+        if (version !== routeVersion) return;
+        showPublicBuildStatus(publicBuildError(error));
+      }
+    }
+    enablePublicBuildPublishing();
   } catch (error) {
     console.error("Error fetching talents:", error);
   }
@@ -1300,49 +1149,6 @@ function hideTooltip() {
   tooltip.style.transform = "translateY(0)";
 }
 
-function hideLoadPopup() {
-  loadPopup.classList.remove("show");
-  mask.classList.remove("show");
-  setTimeout(() => {
-    loadPopup.style.display = "none";
-    mask.style.display = "none";
-  }, 200); // transition duration과 동일하게 설정
-}
-
-function initializeLoadPopup() {
-  const t = I18N[currentLang] || I18N.ko;
-  loadPopup.style.display = "block";
-  mask.style.display = "block";
-
-  setTimeout(() => {
-    loadPopup.classList.add("show");
-    mask.classList.add("show");
-  }, 10);
-
-  const savedBuildList =
-    JSON.parse(localStorage.getItem("savedBuildList")) || [];
-  const filteredBuildList = savedBuildList.filter(
-    (build) => build.character === selectedCharacter.id,
-  );
-
-  if (filteredBuildList.length === 0) {
-    loadList.innerHTML = `<p style="text-align: center">${t.noSavedBuilds}</p>`;
-  } else {
-    loadList.innerHTML = filteredBuildList
-      .map(
-        (build) => `
-          <div class="load-item-container">
-            <p class="load-item" data-build-name="${build.name}">${build.name}</p>
-            <fancy-button variant="icon" background-color="red" class="delete-load-item" data-build-name="${build.name}">
-              <span slot="text"><img src="/assets/delete.svg"/></span>
-            </fancy-button>
-          </div>
-        `,
-      )
-      .join("");
-  }
-}
-
 function backButtonClickHandler() {
   detailPage.style.display = "none";
   mainPage.style.display = "block";
@@ -1367,29 +1173,6 @@ function updateUltimateTalentsState() {
       }
     }
   });
-}
-
-function showSaveNotice(message) {
-  clearTimeout(saveNoticeTimer);
-  saveNotice.textContent = message;
-  saveNotice.classList.remove("transparent");
-  saveNoticeTimer = setTimeout(() => {
-    saveNotice.classList.add("transparent");
-  }, 3000);
-}
-
-function saveBuild(buildName, savedBuildList) {
-  const newBuild = {
-    name: buildName,
-    character: selectedCharacter.id,
-    selectedTalents,
-  };
-  savedBuildList = savedBuildList.filter(
-    (build) =>
-      build.name !== buildName || build.character !== selectedCharacter.id,
-  );
-  savedBuildList.push(newBuild);
-  localStorage.setItem("savedBuildList", JSON.stringify(savedBuildList));
 }
 
 function updateMelodyState() {
@@ -1490,140 +1273,4 @@ function applySelectedTalents() {
   updateUltimateTalentsState();
   updateMelodyState();
   updateAbilityHighlight();
-}
-
-function formatJsonToReadableText(json) {
-  const t = I18N[currentLang] || I18N.ko;
-  const h = t.shareHeaders;
-
-  const talentFinder = (category) => (talent) => {
-    const origin = originalCharacterTalents[category].find(
-      (o) => o.id === talent.id,
-    );
-    return getLocalizedName(origin) || "";
-  };
-
-  const magicalObjectFinder = (object) => {
-    const result = originalMagicalObjects.find(
-      (origin) => origin.id === object.id,
-    );
-    if (!result) return "";
-    const objName = getLocalizedName(result);
-    if (object.count === 1) return objName;
-    return `${objName}(${object.count})`;
-  };
-
-  const melodyFinder = (melody) => {
-    const result = originalMelodies.find((origin) => origin.id === melody.id);
-    return result ? getLocalizedName(result) : "";
-  };
-
-  const charObj = characters.find((char) => char.id === json.characterId);
-  const characterNameText = getLocalizedName(charObj) || "Unknown Character";
-
-  const startTalents =
-    json.startTalents
-      .map(talentFinder("startTalents"))
-      .filter((item) => item !== "")
-      .join(", ") || "None";
-  const talents =
-    json.talents
-      .map(talentFinder("talents"))
-      .filter((item) => item !== "")
-      .join(", ") || "None";
-  const ultimates =
-    json.ultimates
-      .map(talentFinder("ultimates"))
-      .filter((item) => item !== "")
-      .join(", ") || "None";
-  const ultimateTalents =
-    json.ultimateTalents
-      .map(talentFinder("ultimateTalents"))
-      .filter((item) => item !== "")
-      .join(", ") || "None";
-  const melodiesText =
-    json.melodies
-      .map(melodyFinder)
-      .filter((item) => item !== "")
-      .join(", ") || "None";
-  const magicalObjects =
-    json.magicalObjects
-      .map(magicalObjectFinder)
-      .filter((item) => item !== "")
-      .join(", ") || "None";
-
-  return `# ${h.character}: ${characterNameText}\n○ ${h.startTalents}: ${startTalents}\n○ ${h.talents}: ${talents}\n○ ${h.ultimates}: ${ultimates}\n○ ${h.ultimateTalents}: ${ultimateTalents}\n○ ${h.melodies}: ${melodiesText}\n○ ${h.magicalObjects}: ${magicalObjects}`;
-}
-
-
-function shareButtonClickHandler() {
-  const shareData = formatJsonToReadableText(selectedTalents);
-  shareText.value = shareData;
-
-  const shareUriData = JSON.stringify(selectedTalents);
-  const encodedShareUri = encodeURIComponent(btoa(shareUriData));
-  const currentUrl = new URL(window.location);
-  currentUrl.search = `?share=${encodedShareUri}`;
-  const shareUriString = currentUrl.toString();
-  shareUri.value = shareUriString;
-
-  showSharePopup();
-}
-
-function copyShareText() {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    shareText.select();
-    navigator.clipboard.writeText(shareText.value).catch(() => {
-      fallbackCopyToClipboard(shareText.value);
-    });
-  } else {
-    fallbackCopyToClipboard(shareText.value);
-  }
-}
-
-function copyShareUri() {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    shareUri.select();
-    navigator.clipboard.writeText(shareUri.value).catch(() => {
-      fallbackCopyToClipboard(shareUri.value);
-    });
-  } else {
-    fallbackCopyToClipboard(shareUri.value);
-  }
-}
-
-function fallbackCopyToClipboard(text) {
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.style.position = "fixed"; // 화면에서 보이지 않도록 고정
-  textarea.style.opacity = "0";
-  document.body.appendChild(textarea);
-  textarea.focus();
-  textarea.select();
-  try {
-    document.execCommand("copy");
-    console.log("텍스트가 복사되었습니다:", text);
-  } catch (err) {
-    console.error("텍스트 복사 실패:", err);
-  }
-  document.body.removeChild(textarea);
-}
-
-function hideSharePopup() {
-  sharePopup.classList.remove("show");
-  mask.classList.remove("show");
-  setTimeout(() => {
-    loadPopup.style.display = "none";
-    mask.style.display = "none";
-  }, 200);
-}
-
-function showSharePopup() {
-  sharePopup.style.display = "block";
-  mask.style.display = "block";
-
-  setTimeout(() => {
-    sharePopup.classList.add("show");
-    mask.classList.add("show");
-  }, 10);
 }

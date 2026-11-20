@@ -9,6 +9,7 @@
     <link rel="icon" href="/assets/favicon.ico" />
 
     <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
     <script
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
@@ -22,6 +23,7 @@
     <script src="/js/FancyButton.js"></script>
 
     <!-- Main Script -->
+    <script src="/js/public-builds.js" defer></script>
     <script src="/js/script.js" defer></script>
   </head>
   <body>
@@ -74,6 +76,21 @@
 
       <div id="main-page">
         <div id="character-buttons"></div>
+        <p class="builder-intro">캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들어 보세요.
+          완성한 빌드는 메모와 함께 저장하고 공유할 수 있습니다.</p>
+        <section class="public-builds" aria-label="빌드 목록">
+          <div class="public-builds-header">
+
+            <label>정렬
+              <select id="public-build-order">
+                <option value="recent">최신순</option>
+                <option value="popular">추천순</option>
+              </select>
+            </label>
+          </div>
+          <p id="public-build-list-status" role="status"></p>
+          <ul id="public-build-list"></ul>
+        </section>
       </div>
 
       <div id="detail-page">
@@ -82,66 +99,7 @@
             <img id="character-image" />
             <h2 id="character-name"></h2>
           </div>
-          <div class="save-area-inline">
-            <span id="save-notice" class="transparent"></span>
-            <div class="action-buttons">
-              <input type="text" id="build-name" placeholder="빌드 이름" />
-              <fancy-button id="save-button" variant="icon">
-                <span slot="text"><img src="/assets/save.svg" /></span>
-              </fancy-button>
-              <fancy-button id="load-button" variant="icon">
-                <span slot="text"><img src="/assets/load.svg" /></span>
-              </fancy-button>
-              <fancy-button
-                id="share-button"
-                variant="icon"
-                background-color="blue">
-                <span slot="text"><img src="/assets/share.svg" /></span>
-              </fancy-button>
-            </div>
-          </div>
         </div>
-
-        <div id="load-popup" style="display: none">
-          <h3 id="load-title">빌드 불러오기</h3>
-          <div id="load-list"></div>
-          <div id="load-buttons">
-            <fancy-button id="close-button">
-              <span id="close-button-text" slot="text">닫기</span>
-            </fancy-button>
-          </div>
-        </div>
-        <div id="mask" style="display: none"></div>
-
-        <div id="share-popup" style="display: none">
-          <h3 id="share-title">공유</h3>
-          <div id="share-items">
-            <div class="share-item">
-              <textarea id="share-text" readonly></textarea>
-              <fancy-button
-                id="copy-share-text"
-                variant="icon"
-                background-color="blue">
-                <span slot="text"><img src="/assets/content_copy.svg" /></span>
-              </fancy-button>
-            </div>
-            <div class="share-item">
-              <input type="text" id="share-uri" readonly />
-              <fancy-button
-                id="copy-share-uri"
-                variant="icon"
-                background-color="blue">
-                <span slot="text"><img src="/assets/content_copy.svg" /></span>
-              </fancy-button>
-            </div>
-          </div>
-          <div id="share-buttons">
-            <fancy-button id="close-share-popup">
-              <span id="close-share-button-text" slot="text">닫기</span>
-            </fancy-button>
-          </div>
-        </div>
-
         <div id="filter-toolbar">
           <div class="filter-group" id="rarity-filter-group">
             <span class="filter-label" id="rarity-filter-label">등급 수치</span>
@@ -167,6 +125,37 @@
             </div>
           </div>
         </div>
+
+
+        <div class="public-build-detail">
+          <h3 id="detail-build-title" hidden></h3>
+          <p id="public-build-memo" hidden></p>
+          <p id="public-build-detail-status" role="status"></p>
+        </div>
+
+        <dialog id="public-build-dialog" aria-labelledby="build-dialog-title">
+          <form id="public-build-form">
+            <h2 id="build-dialog-title">빌드 저장</h2>
+            <section class="build-preview" aria-label="빌드 미리보기">
+              <strong id="preview-character"></strong>
+              <ul id="preview-items"></ul>
+            </section>
+            <label>빌드 이름
+              <input id="public-build-name" required maxlength="40" />
+            </label>
+            <label>빌드 메모 (선택)
+              <textarea id="public-build-note" maxlength="300" rows="4"
+                placeholder="추천 특성이나 플레이 방법을 적어 보세요."></textarea>
+            </label>
+            <p id="public-build-form-status" role="status"></p>
+            <div class="public-build-actions">
+              <fancy-button id="delete-public-build" background-color="red" hidden><span slot="text">삭제</span></fancy-button>
+              <fancy-button id="cancel-public-build"><span slot="text">취소</span></fancy-button>
+              <fancy-button id="submit-public-build"><span slot="text">저장</span></fancy-button>
+            </div>
+          </form>
+        </dialog>
+
 
         <table id="character-table">
           <tr id="start-talents-row" data-row="0">
@@ -198,6 +187,9 @@
         <div class="footer">
           <fancy-button id="back-button">
             <span id="back-button-text" slot="text">돌아가기</span>
+          </fancy-button>
+          <fancy-button id="open-public-build-dialog" inert>
+            <span slot="text">빌드 저장</span>
           </fancy-button>
         </div>
       </div>

@@ -721,4 +721,85 @@ textarea:focus {
   color: #ffd700;
   border: 1px solid #887020;
   vertical-align: middle;
-}
+}
+
+.builder-intro,
+.public-builds {
+  width: min(100%, 36rem);
+  margin: 1rem auto;
+}
+
+.public-builds-header,
+#public-build-list li,
+.public-build-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+#public-build-list {
+  padding: 0;
+}
+
+#public-build-list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.public-builds a,
+.public-build-detail a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.public-builds button {
+  flex-shrink: 0;
+}
+
+.public-build-detail {
+  margin-block: 0.75rem;
+}
+
+#public-build-memo {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#public-build-dialog {
+  width: min(28rem, calc(100% - 2rem));
+  background: var(--background-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+#public-build-dialog form,
+#public-build-dialog label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+#public-build-dialog textarea {
+  resize: vertical;
+}
+.public-builds { border-top: 1px solid var(--border-color); padding-top: .75rem; }
+.public-builds-header, .public-build-actions { justify-content: flex-end; }
+.footer { display: flex; gap: .75rem; align-items: center; }
+#public-build-dialog {
+  margin: auto; padding: 1.25rem; border-radius: 10px;
+  max-height: 85vh; box-shadow: 0 0 10px rgb(0 0 0 / 50%);
+}
+#public-build-dialog::backdrop { background: rgb(0 0 0 / 60%); }
+#public-build-dialog form { gap: 1rem; }
+#public-build-dialog input, #public-build-dialog textarea, #public-build-order {
+  padding: .45rem .6rem; border: 1px solid var(--border-color);
+  background: var(--background-color); color: var(--text-color);
+  font: inherit; border-radius: 5px;
+}
+#public-build-dialog :is(h2,p,ul), .public-build-detail p { margin: 0; }
+#public-build-form-status:empty { display: none; }
+.build-preview { padding: .75rem; background: var(--emphasize-background-color); border-radius: 5px; }
+#preview-items { list-style: none; padding: 0; display: flex; gap: .5rem; flex-wrap: wrap; max-height: 28vh; overflow: auto; }
+#preview-items li { display: flex; gap: .3rem; align-items: center; font-size: .88rem; }
+#preview-items img { width: 2rem; height: 2rem; }
+#delete-public-build { margin-right: auto; }
