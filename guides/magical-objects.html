@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="마법 물체 도감 | Ravenswatcher" data-title-en="Magical Objects | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>마법 물체 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 58종 마법 물체 등급별 효과 및 세트 효과 도감." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/magical-objects.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="마법 물체 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 58종 마법 물체 등급별 효과 및 세트 효과 도감." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/magical-objects.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="마법 물체 도감" data-en="Magical Objects">마법 물체 도감</span>
+        </nav>
+
+        <div class="page-header">
+          <h1 data-ko="마법 물체 도감" data-en="Magical Objects">마법 물체 도감</h1>
+          <div class="chip-group">
+          <a class="chip-link" href="#rarity-common" data-ko="일반 (10)" data-en="Common (10)">일반 (10)</a>
+          <a class="chip-link" href="#rarity-rare" data-ko="희귀 (10)" data-en="Rare (10)">희귀 (10)</a>
+          <a class="chip-link" href="#rarity-epic" data-ko="서사 (10)" data-en="Epic (10)">서사 (10)</a>
+          <a class="chip-link" href="#rarity-legendary" data-ko="전설 (14)" data-en="Legendary (14)">전설 (14)</a>
+          <a class="chip-link" href="#rarity-cursed" data-ko="저주받음 (14)" data-en="Cursed (14)">저주받음 (14)</a>
+          </div>
+        </div>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card" id="rarity-common">
+          <h2 data-ko="일반 (10)" data-en="Common (10)">일반 (10)</h2>
+          <div class="item-grid">
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_HornOfPlenty.png" alt="풍요의 뿔" data-alt-ko="풍요의 뿔" data-alt-en="Horn of Plenty" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="풍요의 뿔" data-en="Horn of Plenty">풍요의 뿔</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="소모품 획득 시 소모품 2개를 생성합니다." data-en="Spawns 2 consumables when picked up">소모품 획득 시 소모품 2개를 생성합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="대미지 +10, 활력 +20, 방어력 +20" data-en="DMG +10, VITALITY +20, ARMOR +20">대미지 +10, 활력 +20, 방어력 +20</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/UI_Object_LeprechaunCoin.png" alt="레프러콘의 동전" data-alt-ko="레프러콘의 동전" data-alt-en="Leprechaun Coin" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="레프러콘의 동전" data-en="Leprechaun Coin">레프러콘의 동전</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="운명의 별을 사용할 때마다 꿈의 파편 +25개를 얻습니다" data-en="For each Star of Fate spent, gain +25 Dream Shards">운명의 별을 사용할 때마다 꿈의 파편 +25개를 얻습니다</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="첫 번째 선택 재굴림을 공짜로 할 수 있습니다." data-en="Rerolling a choice is free the first time">첫 번째 선택 재굴림을 공짜로 할 수 있습니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_Dreamcatcher.png" alt="드림캐처" data-alt-ko="드림캐처" data-alt-en="Dreamcatcher" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="드림캐처" data-en="Dreamcatcher">드림캐처</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="모든 꿈의 파편 가격이 10% 할인됩니다." data-en="Reduces all Dream Shards prices by 10%">모든 꿈의 파편 가격이 10% 할인됩니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="챕터당 한 번씩 샌드맨의 물건을 공짜로 살 수 있습니다." data-en="One free purchase at the Sandman per chapter">챕터당 한 번씩 샌드맨의 물건을 공짜로 살 수 있습니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_GoldilocksPorridge.png" alt="골디락스 죽" data-alt-ko="골디락스 죽" data-alt-en="Goldilocks&#x27; Porridge" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="골디락스 죽" data-en="Goldilocks&#x27; Porridge">골디락스 죽</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="치유의 구 획득 시 5의 보호막을 얻습니다." data-en="Healing Orbs grant 5 SHIELD when picked up">치유의 구 획득 시 5의 보호막을 얻습니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="보호막이 활성화된 동안 대미지가 +30 증가합니다." data-en="DMG +30 while a SHIELD is active">보호막이 활성화된 동안 대미지가 +30 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_VoodooDoll.png" alt="부두 인형" data-alt-ko="부두 인형" data-alt-en="Voodoo Doll" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="부두 인형" data-en="Voodoo Doll">부두 인형</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="보스에 대한 대미지 15% 증가" data-en="Deal +15% damage to bosses">보스에 대한 대미지 15% 증가</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="입힌 대미지의 30%가 적의 방어력을 무시합니다." data-en="30% of damage dealt ignores enemies&#x27; armor">입힌 대미지의 30%가 적의 방어력을 무시합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_MermaidTears.png" alt="인어의 눈물" data-alt-ko="인어의 눈물" data-alt-en="Mermaid Tears" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="인어의 눈물" data-en="Mermaid Tears">인어의 눈물</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="치유하거나 치유받을 시 치유 효과 25% 상승" data-en="+25% to any healing effect provided or received">치유하거나 치유받을 시 치유 효과 25% 상승</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="활력이 30 증가합니다." data-en="VITALITY +30">활력이 30 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_EternalRose.png" alt="영원한 장미" data-alt-ko="영원한 장미" data-alt-en="Eternal Rose" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="영원한 장미" data-en="Eternal Rose">영원한 장미</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진 시 2초 동안 치명타 확률이 10% 증가합니다." data-en="After DASH, gain +10% Crit Chance for 2 seconds">돌진 시 2초 동안 치명타 확률이 10% 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="치명타 대미지가 50% 증가합니다." data-en="Critical Hits deal +50% damage">치명타 대미지가 50% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_OgreBlood.png" alt="오우거의 피" data-alt-ko="오우거의 피" data-alt-en="Ogre Blood" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="오우거의 피" data-en="Ogre Blood">오우거의 피</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="보유한 활력 10당 대미지 +1 증가" data-en="+1 DMG for each 10 VITALITY you have">보유한 활력 10당 대미지 +1 증가</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="치명타 확률이 20% 증가합니다." data-en="Crit Chance +20%">치명타 확률이 20% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/UI_Object_GreenArmor.png" alt="녹색 갑옷" data-alt-ko="녹색 갑옷" data-alt-en="Green Armor" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="녹색 갑옷" data-en="Green Armor">녹색 갑옷</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="일반 마법 물체 1개당 방어력이 2 증가합니다." data-en="ARMOR +2 for each Common Magical Object">일반 마법 물체 1개당 방어력이 2 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="희귀 물체도 포함됩니다." data-en="Rare Objects also count">희귀 물체도 포함됩니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/magical_objects/UI_Object_Moonstone.png" alt="문스톤" data-alt-ko="문스톤" data-alt-en="Moonstone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="문스톤" data-en="Moonstone">문스톤</h3>
+                <span class="inline-box mo-rarity-COMMON" data-ko="일반" data-en="Common">일반</span>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="방어 기술과 관련된 다른 마법 물체나 특성 하나당 대미지가 +2 증가합니다." data-en="DMG +2 for every other Magical Object or Talent referring to DEFENSE">방어 기술과 관련된 다른 마법 물체나 특성 하나당 대미지가 +2 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x5</span><span class="set-effect-text" data-ko="방어 기술이 +50%의 대미지를 입힙니다." data-en="DEFENSE deals +50% damage">방어 기술이 +50%의 대미지를 입힙니다.</span></div>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="content-card" id="rarity-rare">
+          <h2 data-ko="희귀 (10)" data-en="Rare (10)">희귀 (10)</h2>
+          <div class="item-grid">
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_QueenCard.png" alt="하트 퀸 카드" data-alt-ko="하트 퀸 카드" data-alt-en="Queen of Hearts Card" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="하트 퀸 카드" data-en="Queen of Hearts Card">하트 퀸 카드</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="5초마다 최대 체력의 1%만큼 지속 회복합니다." data-en="Passively heals 1% Max Health every 5 seconds">5초마다 최대 체력의 1%만큼 지속 회복합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="최대 체력 시 대미지 30 추가" data-en="+30 DMG when at full Health">최대 체력 시 대미지 30 추가</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_FairyDust.png" alt="요정 먼지" data-alt-ko="요정 먼지" data-alt-en="Fairy Dust" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="요정 먼지" data-en="Fairy Dust">요정 먼지</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="대미지를 받으면 10의 보호막을 얻습니다. (최대 30초에 한 번)" data-en="When taking damage, gain 10 SHIELD (at most every 30 seconds)">대미지를 받으면 10의 보호막을 얻습니다. (최대 30초에 한 번)</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="주거나 받는 방어막 50% 증가" data-en="+50% to any SHIELD applied or received">주거나 받는 방어막 50% 증가</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_UnicornHorn.png" alt="유니콘의 뿔" data-alt-ko="유니콘의 뿔" data-alt-en="Unicorn Horn" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="유니콘의 뿔" data-en="Unicorn Horn">유니콘의 뿔</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="위태로운 체력 시 재생 4 추가(최대 재사용 대기 시간45초)" data-en="At Critical Health, gain +4 REGENERATION (max every 45 seconds)">위태로운 체력 시 재생 4 추가(최대 재사용 대기 시간45초)</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="재생 효과가 적용 중일 때 대미지가 50 증가합니다." data-en="DMG +50 when under a REGENERATION effect">재생 효과가 적용 중일 때 대미지가 50 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_Vajra.png" alt="금강저" data-alt-ko="금강저" data-alt-en="Vajra" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="금강저" data-en="Vajra">금강저</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진 시 통과하는 적에 대한 대미지가 40 추가됩니다" data-en="DASH deals +40 damage to all enemies passed">돌진 시 통과하는 적에 대한 대미지가 40 추가됩니다</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="돌진 발동 시 출발 지점에 번개가 내려칩니다." data-en="DASH casts a lightning strike at the starting location">돌진 발동 시 출발 지점에 번개가 내려칩니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/magical_objects/Icon_Object_JackCard.png" alt="다이아몬드 잭 카드" data-alt-ko="다이아몬드 잭 카드" data-alt-en="Jack of Diamonds Card" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="다이아몬드 잭 카드" data-en="Jack of Diamonds Card">다이아몬드 잭 카드</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="특수 능력 대미지 20% 증가" data-en="SPECIAL deals +20% damage">특수 능력 대미지 20% 증가</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="특수 능력의 치명타 확률이 40% 증가합니다." data-en="SPECIAL has +40% Crit Chance">특수 능력의 치명타 확률이 40% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/magical_objects/Icon_Object_KingCard.png" alt="클로버 킹 카드" data-alt-ko="클로버 킹 카드" data-alt-en="King of Clubs Card" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="클로버 킹 카드" data-en="King of Clubs Card">클로버 킹 카드</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워 능력 20% 증가" data-en="POWER deals +20% damage">파워 능력 20% 증가</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="파워 능력의 치명타 확률이 40% 증가합니다." data-en="POWER has +40% Crit Chance">파워 능력의 치명타 확률이 40% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/magical_objects/Icon_Object_AceCard.png" alt="스페이드 에이스 카드" data-alt-ko="스페이드 에이스 카드" data-alt-en="Ace of Spades Card" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="스페이드 에이스 카드" data-en="Ace of Spades Card">스페이드 에이스 카드</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="공격 대미지 20% 증가" data-en="ATTACK deals +20% damage">공격 대미지 20% 증가</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="공격 속도가 15% 증가합니다." data-en="ATTACK speed +15%">공격 속도가 15% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_DragonHide.png" alt="드래곤 가죽" data-alt-ko="드래곤 가죽" data-alt-en="Dragon Hide" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="드래곤 가죽" data-en="Dragon Hide">드래곤 가죽</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="보유한 일반, 희귀, 에픽 또는 전설 특성 하나당 +1/+2/+3/+4의 방어력이 증가합니다." data-en="+1/+2/+3/+4 ARMOR for each Common, Rare, Epic or Legendary Talent">보유한 일반, 희귀, 에픽 또는 전설 특성 하나당 +1/+2/+3/+4의 방어력이 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="방어력의 40%만큼 대미지가 증가합니다." data-en="ARMOR grants +40% of its value as DMG">방어력의 40%만큼 대미지가 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_GoldenEgg.png" alt="황금 달걀" data-alt-ko="황금 달걀" data-alt-en="Golden Egg" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="황금 달걀" data-en="Golden Egg">황금 달걀</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="게임 중 꿈의 파편 150개를 소모할 때마다 대미지가 +1 증가합니다." data-en="Gain +1 DMG per 150 Dream Shards spent during the game">게임 중 꿈의 파편 150개를 소모할 때마다 대미지가 +1 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="꿈의 파편 획득량이 30% 증가합니다." data-en="+30% to any Dream Shard gains">꿈의 파편 획득량이 30% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/UI_Object_CrypticProphecy.png" alt="수수께끼의 예언" data-alt-ko="수수께끼의 예언" data-alt-en="Cryptic Prophecy" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="수수께끼의 예언" data-en="Cryptic Prophecy">수수께끼의 예언</h3>
+                <span class="inline-box mo-rarity-RARE" data-ko="희귀" data-en="Rare">희귀</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="운명의 별 1개를 얻습니다.
+일반 또는 희귀 마법 물체 컬렉션을 완성할 때마다 대미지가 +6 증가합니다." data-en="+1 Star(s) of Fate
+DMG +6 for each complete collection of Common or Rare Magical Objects">운명의 별 1개를 얻습니다.
+일반 또는 희귀 마법 물체 컬렉션을 완성할 때마다 대미지가 +6 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x4</span><span class="set-effect-text" data-ko="에픽 컬렉션도 포함됩니다." data-en="Epic collections also count toward this">에픽 컬렉션도 포함됩니다.</span></div>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="content-card" id="rarity-epic">
+          <h2 data-ko="서사 (10)" data-en="Epic (10)">서사 (10)</h2>
+          <div class="item-grid">
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/magical_objects/Icon_Object_ThunderStone.png" alt="천둥석" data-alt-ko="천둥석" data-alt-en="Thunderstone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천둥석" data-en="Thunderstone">천둥석</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="특수 능력 1 추가 충전" data-en="SPECIAL gains +1 charge(s)">특수 능력 1 추가 충전</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="특수 능력 사용 시 최대 3명의 주위 적에게 번개를 떨어뜨립니다." data-en="SPECIAL casts a Lightning Strike upon up to 3 close enemies">특수 능력 사용 시 최대 3명의 주위 적에게 번개를 떨어뜨립니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/magical_objects/Icon_Object_RavenEye.png" alt="까마귀의 눈" data-alt-ko="까마귀의 눈" data-alt-en="Raven Eye" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="까마귀의 눈" data-en="Raven Eye">까마귀의 눈</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="궁극기 재사용 대기 시간 25% 감소" data-en="Reduces ULTIMATE&#x27;s cooldown by 25%">궁극기 재사용 대기 시간 25% 감소</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="궁극기 능력의 대미지가 40% 증가합니다." data-en="ULTIMATE deals +40% damage">궁극기 능력의 대미지가 40% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/magical_objects/Icon_Object_RavenBeak.png" alt="까마귀의 부리" data-alt-ko="까마귀의 부리" data-alt-en="Raven Beak" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="까마귀의 부리" data-en="Raven Beak">까마귀의 부리</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="특수 능력 재사용 대기 시간 25% 감소" data-en="Reduces SPECIAL&#x27;s cooldown by 25%">특수 능력 재사용 대기 시간 25% 감소</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="특수 능력의 대미지가 40% 증가합니다." data-en="SPECIAL deals +40% damage">특수 능력의 대미지가 40% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/magical_objects/Icon_Object_RavenClaw.png" alt="까마귀의 발톱" data-alt-ko="까마귀의 발톱" data-alt-en="Raven Claw" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="까마귀의 발톱" data-en="Raven Claw">까마귀의 발톱</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워 능력 재사용 대기 시간 25% 감소" data-en="Reduces POWER&#x27;s cooldown by 25%">파워 능력 재사용 대기 시간 25% 감소</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="파워 능력의 대미지가 40% 증가합니다." data-en="POWER deals +40% damage">파워 능력의 대미지가 40% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/magical_objects/Icon_Object_RavenSkull.png" alt="까마귀의 해골" data-alt-ko="까마귀의 해골" data-alt-en="Raven Skull" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="까마귀의 해골" data-en="Raven Skull">까마귀의 해골</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="방어 능력 재사용 대기 시간 25% 감소" data-en="Reduces DEFENSE&#x27;s cooldown by 25%">방어 능력 재사용 대기 시간 25% 감소</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="방어력이 40 증가합니다." data-en="ARMOR +40">방어력이 40 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_RavenWing.png" alt="까마귀의 날개" data-alt-ko="까마귀의 날개" data-alt-en="Raven Wing" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="까마귀의 날개" data-en="Raven Wing">까마귀의 날개</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진 재사용 대기 시간 25% 감소" data-en="Reduces DASH&#x27;s cooldown by 25%">돌진 재사용 대기 시간 25% 감소</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="이동 속도가 15% 증가합니다." data-en="Move Speed +15%">이동 속도가 15% 증가합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/magical_objects/Icon_Object_FlamingPearl.png" alt="화염 진주" data-alt-ko="화염 진주" data-alt-en="Flaming Pearl" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화염 진주" data-en="Flaming Pearl">화염 진주</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워 능력 1 추가 충전" data-en="POWER gains +1 charge(s)">파워 능력 1 추가 충전</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="파워 능력 사용 시 적에게 걸린 부정적인 상태 효과 하나당 +15%의 대미지를 입힙니다." data-en="POWER deals +15% damage to enemies for each Negative Status they have">파워 능력 사용 시 적에게 걸린 부정적인 상태 효과 하나당 +15%의 대미지를 입힙니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/magical_objects/Icon_Object_AdderStone.png" alt="독사석" data-alt-ko="독사석" data-alt-en="Adder Stone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="독사석" data-en="Adder Stone">독사석</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="방어 능력 1 추가 충전" data-en="DEFENSE gains +1 charge(s)">방어 능력 1 추가 충전</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="방어 발동 후 이동 속도가 +40% 증가합니다. 이 효과는 3초에 걸쳐 서서히 감소합니다." data-en="After a DEFENSE, gain +40% Move Speed decaying over 3 seconds">방어 발동 후 이동 속도가 +40% 증가합니다. 이 효과는 3초에 걸쳐 서서히 감소합니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_CharmStone.png" alt="참스톤" data-alt-ko="참스톤" data-alt-en="Charmstone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="참스톤" data-en="Charmstone">참스톤</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진의 충전량이 1회 증가합니다." data-en="DASH gains +1 charge(s)">돌진의 충전량이 1회 증가합니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="돌진 사용 시 6초 동안 10의 보호막을 얻습니다." data-en="DASH grants a 10 SHIELD for 6 seconds">돌진 사용 시 6초 동안 10의 보호막을 얻습니다.</span></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_JokerCard.png" alt="조커 카드" data-alt-ko="조커 카드" data-alt-en="Joker Card" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="조커 카드" data-en="Joker Card">조커 카드</h3>
+                <span class="inline-box mo-rarity-EPIC" data-ko="서사" data-en="Epic">서사</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="보유한 다른 카드 종류의 효과를 얻습니다." data-en="Grants the effects of other card types owned">보유한 다른 카드 종류의 효과를 얻습니다.</p>
+              <div class="compendium-set-effect"><span class="inline-box set-count-badge">x3</span><span class="set-effect-text" data-ko="치명타 적중 시 보유한 다른 카드 종류 하나당 +25%의 추가 대미지를 입힙니다." data-en="Critical hits deal +25% damage per other card type owned">치명타 적중 시 보유한 다른 카드 종류 하나당 +25%의 추가 대미지를 입힙니다.</span></div>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="content-card" id="rarity-legendary">
+          <h2 data-ko="전설 (14)" data-en="Legendary (14)">전설 (14)</h2>
+          <div class="item-grid">
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_PhilosopherStone.png" alt="현자의 돌" data-alt-ko="현자의 돌" data-alt-en="Philosopher&#x27;s Stone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="현자의 돌" data-en="Philosopher&#x27;s Stone">현자의 돌</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="치유의 구를 수집할 때마다 활력 1 증가" data-en="Gain +1 VITALITY each time you collect a Healing Orb">치유의 구를 수집할 때마다 활력 1 증가</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/magical_objects/Icon_Object_NibelungenRing.png" alt="니벨룽의 반지" data-alt-ko="니벨룽의 반지" data-alt-en="Nibelungen Ring" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="니벨룽의 반지" data-en="Nibelungen Ring">니벨룽의 반지</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="궁극기 충전 추가" data-en="ULTIMATE gains an extra charge">궁극기 충전 추가</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_VorpalBlade.png" alt="보팔 블레이드" data-alt-ko="보팔 블레이드" data-alt-en="Vorpal Blade" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="보팔 블레이드" data-en="Vorpal Blade">보팔 블레이드</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="실제 대미지 양과 무관하게 체력이 20% 미만인 일반 적과 체력이 10% 미만인 엘리트 적 즉시 처치" data-en="Any damage you deal kills standard enemies below 20% Health or elite enemies below 10% Health">실제 대미지 양과 무관하게 체력이 20% 미만인 일반 적과 체력이 10% 미만인 엘리트 적 즉시 처치</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_UnspokenWater.png" alt="생명의 물" data-alt-ko="생명의 물" data-alt-en="Water of Life" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="생명의 물" data-en="Water of Life">생명의 물</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="활력 +25
+사망에 이르는 대미지를 막아 주고 체력을 완전히 회복시킵니다. (챕터당 1회)" data-en="VITALITY +25
+Prevents lethal damage and restores all health instead (once per chapter)">활력 +25
+사망에 이르는 대미지를 막아 주고 체력을 완전히 회복시킵니다. (챕터당 1회)</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_Tamatebako.png" alt="타마테바코" data-alt-ko="타마테바코" data-alt-en="Tamatebako" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="타마테바코" data-en="Tamatebako">타마테바코</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="운명의 별 2개를 얻습니다.
+마법 물체를 획득하면 선택지가 +1개 늘어납니다." data-en="+2 Stars of Fate
+Get +1 choice when obtaining Magical Objects">운명의 별 2개를 얻습니다.
+마법 물체를 획득하면 선택지가 +1개 늘어납니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/magical_objects/Icon_Object_HolyGrail.png" alt="성배" data-alt-ko="성배" data-alt-en="Holy Grail" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="성배" data-en="Holy Grail">성배</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="전투 중 방어 시 주변 모든 영웅의 체력을 8 회복합니다. (최대 5초에 한 번)" data-en="When in combat, DEFENSE restores 8 health to all nearby heroes (at most every 5 seconds)">전투 중 방어 시 주변 모든 영웅의 체력을 8 회복합니다. (최대 5초에 한 번)</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_SwanCloak.png" alt="백조 망토" data-alt-ko="백조 망토" data-alt-en="Swan Cloak" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="백조 망토" data-en="Swan Cloak">백조 망토</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진 시 최근 2초 동안 받은 대미지의 50% 치유" data-en="DASH heals for 50% of damage taken over the last 2 second(s)">돌진 시 최근 2초 동안 받은 대미지의 50% 치유</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_RingOfDispel.png" alt="척결의 반지" data-alt-ko="척결의 반지" data-alt-en="Ring of Dispel" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="척결의 반지" data-en="Ring of Dispel">척결의 반지</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진 시 적중당한 적에게 4초 동안 취약 효과를 부여합니다." data-en="DASH applies VULNERABLE for 4 seconds to enemies hit">돌진 시 적중당한 적에게 4초 동안 취약 효과를 부여합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_Excalibur.png" alt="엑스칼리버" data-alt-ko="엑스칼리버" data-alt-en="Excalibur" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="엑스칼리버" data-en="Excalibur">엑스칼리버</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="보유한 전설 특성 하나당 대미지 +10" data-en="+10 DMG for each Legendary Talent you have">보유한 전설 특성 하나당 대미지 +10</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,defense,dash">
+            <img src="/assets/magical_objects/Icon_Object_FastWalkerBoots.png" alt="발빠른 자의 부츠" data-alt-ko="발빠른 자의 부츠" data-alt-en="Seven-league Boots" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="발빠른 자의 부츠" data-en="Seven-league Boots">발빠른 자의 부츠</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워, 특수, 또는 방어 능력을 사용할 때마다 돌진 재사용 대기 시간 초기화" data-en="Remove DASH&#x27;s cooldown whenever you use POWER, SPECIAL or DEFENSE">파워, 특수, 또는 방어 능력을 사용할 때마다 돌진 재사용 대기 시간 초기화</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_GoldenCoatChainmail.png" alt="황금 사슬 갑옷 코트" data-alt-ko="황금 사슬 갑옷 코트" data-alt-en="Golden Coat of Chainmail" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="황금 사슬 갑옷 코트" data-en="Golden Coat of Chainmail">황금 사슬 갑옷 코트</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="1초 이내에 입은 대미지가 최대 체력의 50%를 초과하지 않음" data-en="Damage taken within 1 second(s) cannot exceed 50% of your Maximum Health">1초 이내에 입은 대미지가 최대 체력의 50%를 초과하지 않음</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special">
+            <img src="/assets/magical_objects/Icon_Object_RavenEffigy.png" alt="까마귀 인형" data-alt-ko="까마귀 인형" data-alt-en="Raven Effigy" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="까마귀 인형" data-en="Raven Effigy">까마귀 인형</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워 및 특수 능력의 충전량이 1회 증가합니다." data-en="POWER and SPECIAL gain +1 charge(s)">파워 및 특수 능력의 충전량이 1회 증가합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,defense">
+            <img src="/assets/magical_objects/Icon_Object_FatherTimeHourglass.png" alt="시간의 수호자 모래시계" data-alt-ko="시간의 수호자 모래시계" data-alt-en="Father Time&#x27;s Hourglass" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="시간의 수호자 모래시계" data-en="Father Time&#x27;s Hourglass">시간의 수호자 모래시계</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워, 특수, 방어 능력의 재사용 대기 시간이 20% 감소합니다." data-en="Reduces POWER, SPECIAL and DEFENSE cooldowns by 20%">파워, 특수, 방어 능력의 재사용 대기 시간이 20% 감소합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_SolarCrown.png" alt="태양 왕관" data-alt-ko="태양 왕관" data-alt-en="Sun Crown" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="태양 왕관" data-en="Sun Crown">태양 왕관</h3>
+                <span class="inline-box mo-rarity-LEGENDARY" data-ko="전설" data-en="Legendary">전설</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="이미 습득한 모든 특성과 앞으로 선택할 특성의 등급을 한 단계 상승시킵니다." data-en="Improves the rarity of all Talents already learned and all future Talents once selected">이미 습득한 모든 특성과 앞으로 선택할 특성의 등급을 한 단계 상승시킵니다.</p>
+              
+            </div>
+          </article>
+          </div>
+        </section>
+        <section class="content-card" id="rarity-cursed">
+          <h2 data-ko="저주받음 (14)" data-en="Cursed (14)">저주받음 (14)</h2>
+          <div class="item-grid">
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/UI_Object_HungryGrass.png" alt="배고픈 잔디" data-alt-ko="배고픈 잔디" data-alt-en="Hungry Grass" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="배고픈 잔디" data-en="Hungry Grass">배고픈 잔디</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="치유의 구를 획득하면 대미지가 1 증가합니다.
+죽음의 문턱에 도달하면 중첩 횟수가 사라집니다." data-en="Healing Orbs grant DMG +1
+Stacks are lost at Death&#x27;s Door">치유의 구를 획득하면 대미지가 1 증가합니다.
+죽음의 문턱에 도달하면 중첩 횟수가 사라집니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/UI_Object_FastWalkerBoots.png" alt="빠른 발의 장화" data-alt-ko="빠른 발의 장화" data-alt-en="Fast-walker Boots" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="빠른 발의 장화" data-en="Fast-walker Boots">빠른 발의 장화</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="이동 속도가 20% 증가하고 방어력이 -10 감소합니다." data-en="+20% Move Speed, -10 ARMOR">이동 속도가 20% 증가하고 방어력이 -10 감소합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_Cauldron.png" alt="더르누흐의 가마솥" data-alt-ko="더르누흐의 가마솥" data-alt-en="Cauldron of Dyrnwch" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="더르누흐의 가마솥" data-en="Cauldron of Dyrnwch">더르누흐의 가마솥</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="활력이 60 증가하고 모든 치유량이 25% 감소합니다." data-en="VITALITY +60, all healings are reduced by 25%">활력이 60 증가하고 모든 치유량이 25% 감소합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_MadHat.png" alt="매드 해트" data-alt-ko="매드 해트" data-alt-en="Mad Hat" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="매드 해트" data-en="Mad Hat">매드 해트</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="대미지 +70
+60초마다 최대 체력의 50%에 해당하는 피해를 입힙니다." data-en="DMG +70
+Every 60 seconds, inflicts damage equal to 50% of maximum health">대미지 +70
+60초마다 최대 체력의 50%에 해당하는 피해를 입힙니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_HopeDiamond.png" alt="희망의 다이아몬드" data-alt-ko="희망의 다이아몬드" data-alt-en="Hope Diamond" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="희망의 다이아몬드" data-en="Hope Diamond">희망의 다이아몬드</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="모든 꿈의 파편 획득량이 +50% 증가하지만, 죽음의 문턱 상태가 되면 꿈의 파편을 전부 잃습니다." data-en="Increases all Dream Shard gains by +50% but lose all Dream Shards at Death&#x27;s Door">모든 꿈의 파편 획득량이 +50% 증가하지만, 죽음의 문턱 상태가 되면 꿈의 파편을 전부 잃습니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/magical_objects/Icon_Object_WitchBroom.png" alt="마녀의 빗자루" data-alt-ko="마녀의 빗자루" data-alt-en="Witch&#x27;s Broom" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="마녀의 빗자루" data-en="Witch&#x27;s Broom">마녀의 빗자루</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="돌진 시 영웅이 무형 상태가 되지만 받는 대미지 15% 증가" data-en="DASH makes the Hero INTANGIBLE but any damage taken is increased by +15%">돌진 시 영웅이 무형 상태가 되지만 받는 대미지 15% 증가</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_OniMask.png" alt="요괴 가면" data-alt-ko="요괴 가면" data-alt-en="Oni Mask" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="요괴 가면" data-en="Oni Mask">요괴 가면</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="저주받은 마법 물체 1개당 대미지가 15 증가합니다.
+전설 마법 물체 1개당 방어력이 -10 감소합니다." data-en="DMG +15 for each Cursed Magical Object
+ARMOR -10 for each Legendary Magical Object">저주받은 마법 물체 1개당 대미지가 15 증가합니다.
+전설 마법 물체 1개당 방어력이 -10 감소합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/magical_objects/Icon_Object_BlackLotus.png" alt="검은 연꽃" data-alt-ko="검은 연꽃" data-alt-en="Black Lotus" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="검은 연꽃" data-en="Black Lotus">검은 연꽃</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="공격 시 +5%생명력 흡수 효과를 얻지만, 치유의 구로 더 이상 체력을 회복할 수 없습니다." data-en="ATTACK gains +5% Lifesteal but Healing Orbs don&#x27;t heal you anymore">공격 시 +5%생명력 흡수 효과를 얻지만, 치유의 구로 더 이상 체력을 회복할 수 없습니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/magical_objects/Icon_Object_NightmareBoo.png" alt="나이트매어 수액" data-alt-ko="나이트매어 수액" data-alt-en="Nightmare Ichor" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="나이트매어 수액" data-en="Nightmare Ichor">나이트매어 수액</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="특수 능력의 대미지가 100% 증가하지만 재사용 대기 시간도 50% 증가" data-en="SPECIAL deals +100% damage but has a +50% increased cooldown">특수 능력의 대미지가 100% 증가하지만 재사용 대기 시간도 50% 증가</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/magical_objects/Icon_Object_NightmareThorn.png" alt="나이트매어의 가시" data-alt-ko="나이트매어의 가시" data-alt-en="Nightmare Thorn" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="나이트매어의 가시" data-en="Nightmare Thorn">나이트매어의 가시</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워 능력의 대미지가 100% 증가하지만 재사용 대기 시간도 50% 증가" data-en="POWER deals +100% damage but has a +50% increased cooldown">파워 능력의 대미지가 100% 증가하지만 재사용 대기 시간도 50% 증가</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_BabaMortar.png" alt="바바 야가의 막자사발" data-alt-ko="바바 야가의 막자사발" data-alt-en="Baba Yaga&#x27;s Mortar" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="바바 야가의 막자사발" data-en="Baba Yaga&#x27;s Mortar">바바 야가의 막자사발</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="현재 보유 중이거나 앞으로 획득할 전설 마법 물체가 모두 파괴됩니다.
+이렇게 파괴된 물체 하나당 대미지가 +50 증가합니다." data-en="All current and future Legendary Magical Objects are destroyed
+DMG +50 for each object destroyed in this way">현재 보유 중이거나 앞으로 획득할 전설 마법 물체가 모두 파괴됩니다.
+이렇게 파괴된 물체 하나당 대미지가 +50 증가합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special">
+            <img src="/assets/magical_objects/UI_Object_BalorEye.png" alt="발로르의 눈" data-alt-ko="발로르의 눈" data-alt-en="Balor&#x27;s Eye" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="발로르의 눈" data-en="Balor&#x27;s Eye">발로르의 눈</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="파워 및 특수 능력의 추가 충전량을 제거하고, 추가 충전량 하나당 해당 능력의 대미지가 +100% 증가합니다." data-en="POWER and SPECIAL extra charges are removed to get +100% damage per extra charge to those abilities">파워 및 특수 능력의 추가 충전량을 제거하고, 추가 충전량 하나당 해당 능력의 대미지가 +100% 증가합니다.</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Object_BloodyMaryMirror.png" alt="피의 메리의 거울" data-alt-ko="피의 메리의 거울" data-alt-en="Bloody Mary’s Mirror" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="피의 메리의 거울" data-en="Bloody Mary’s Mirror">피의 메리의 거울</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="활력 1당 대미지가 +0.5 증가합니다.
+활력이 1당 최대 체력을 0.5% 증가시킵니다. (기존 1%)" data-en="Gain +0.5 DMG per VITALITY point
+VITALITY now increases maximum health by only 0.5% per point (from 1%)">활력 1당 대미지가 +0.5 증가합니다.
+활력이 1당 최대 체력을 0.5% 증가시킵니다. (기존 1%)</p>
+              
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/magical_objects/Icon_Devil_Pocket_Empty.png" alt="악마의 주머니" data-alt-ko="악마의 주머니" data-alt-en="Devil&#x27;s Pocket" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="악마의 주머니" data-en="Devil&#x27;s Pocket">악마의 주머니</h3>
+                <span class="inline-box mo-rarity-CURSED" data-ko="저주받음" data-en="Cursed">저주받음</span>
+                
+              </div>
+              <p class="compendium-card-desc" data-ko="획득한 꿈의 파편 중 50%가 가득 찰 때까지 악마의 주머니에 흡수됩니다. (필요량: 400)
+주머니가 가득 차면 치명타 확률이 50% 증가합니다." data-en="50% of collected dream fragments are absorbed by the Devil&#x27;s Pocket until it is full (400 required)
+Once full, increases crit chance by 50%">획득한 꿈의 파편 중 50%가 가득 찰 때까지 악마의 주머니에 흡수됩니다. (필요량: 400)
+주머니가 가득 차면 치명타 확률이 50% 증가합니다.</p>
+              
+            </div>
+          </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

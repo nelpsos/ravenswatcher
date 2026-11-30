@@ -39,8 +39,10 @@ class SPAHandler(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         resolved = Path(super().translate_path(path))
         if resolved.relative_to(build_api.ROOT).parts[:1] not in (
-            (), ("assets",), ("css",), ("js",), ("index.html",),
-            ("404.html",), ("ads.txt",),
+            (), ("assets",), ("css",), ("js",), ("guides",),
+            ("index.html",), ("404.html",), ("ads.txt",),
+            ("about.html",), ("privacy.html",),
+            ("robots.txt",), ("sitemap.xml",),
         ):
             return str(build_api.ROOT / "404.html" / "missing")
         return str(resolved)

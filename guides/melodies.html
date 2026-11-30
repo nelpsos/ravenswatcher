@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="멜로디 도감 | Ravenswatcher" data-title-en="Melodies | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>멜로디 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 12종 멜로디 효과, 필요 음표 수, 슬롯 조건 도감." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/melodies.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="멜로디 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 12종 멜로디 효과, 필요 음표 수, 슬롯 조건 도감." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/melodies.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="멜로디 도감" data-en="Melodies">멜로디 도감</span>
+        </nav>
+
+        <div class="page-header">
+          <h1 data-ko="멜로디 도감" data-en="Melodies">멜로디 도감</h1>
+        </div>
+
+        <section class="content-card melody-legend" aria-label="멜로디 안내">
+          <div class="melody-legend-item">
+            <span class="inline-box melody-notes-badge" data-ko="음표 n" data-en="Notes n">음표 n</span>
+            <span data-ko="게임에서 음표 n개로 완성되는 멜로디" data-en="Melody completed with n notes in-game">게임에서 음표 n개로 완성되는 멜로디</span>
+          </div>
+          <div class="melody-legend-item">
+            <span class="melody-slots inline-slots" aria-hidden="true">
+              <span class="melody-slot active">♪</span>
+              <span class="melody-slot">♪</span>
+              <span class="melody-slot active">♪</span>
+            </span>
+            <span data-ko="악보 1 / 2 / 3 중 불이 들어온 악보에만 들어갈 수 있음" data-en="Can only be placed in the highlighted sheet (1 / 2 / 3)">악보 1 / 2 / 3 중 불이 들어온 악보에만 들어갈 수 있음</span>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="melody-notes-filter-group">
+            <span class="filter-label" data-ko="음표" data-en="Notes">음표</span>
+            <div class="filter-buttons" id="melody-notes-filter-buttons">
+              <button type="button" class="filter-btn melody-filter-btn active" data-notes-val="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn melody-filter-btn" data-notes-val="4" data-ko="음표 4" data-en="Notes 4">음표 4</button>
+              <button type="button" class="filter-btn melody-filter-btn" data-notes-val="5" data-ko="음표 5" data-en="Notes 5">음표 5</button>
+              <button type="button" class="filter-btn melody-filter-btn" data-notes-val="6" data-ko="음표 6" data-en="Notes 6">음표 6</button>
+            </div>
+          </div>
+          <div class="filter-group" id="melody-slot-filter-group">
+            <span class="filter-label" data-ko="악보" data-en="Sheet">악보</span>
+            <div class="filter-buttons" id="melody-slot-filter-buttons">
+              <button type="button" class="filter-btn melody-filter-btn active" data-slot-val="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn melody-filter-btn" data-slot-val="1" data-ko="악보 1" data-en="Sheet 1">악보 1</button>
+              <button type="button" class="filter-btn melody-filter-btn" data-slot-val="2" data-ko="악보 2" data-en="Sheet 2">악보 2</button>
+              <button type="button" class="filter-btn melody-filter-btn" data-slot-val="3" data-ko="악보 3" data-en="Sheet 3">악보 3</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <div class="item-grid">
+          <article class="compendium-card" data-notes="4" data-slots="1,2">
+            <img src="/assets/melodies/lady_of_the_lake.png" alt="호수의 여인 멜로디" data-alt-ko="호수의 여인 멜로디" data-alt-en="Melody of the Lady of the Lake" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="호수의 여인 멜로디" data-en="Melody of the Lady of the Lake">호수의 여인 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 4" data-en="Notes 4">음표 4</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="치유의 샘과 제물로 바쳐진 우상이 +100% 활력 또는 대미지를 부여합니다." data-en="Healing Fountains and Sacrificed Idols grant +100% VITALITY or DMG.">치유의 샘과 제물로 바쳐진 우상이 +100% 활력 또는 대미지를 부여합니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="4" data-slots="1,2,3">
+            <img src="/assets/melodies/galahad.png" alt="갤러헤드 멜로디" data-alt-ko="갤러헤드 멜로디" data-alt-en="Melody of Galahad" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="갤러헤드 멜로디" data-en="Melody of Galahad">갤러헤드 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 4" data-en="Notes 4">음표 4</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="까마귀의 깃털 1개를 부여하고, 매일 낮이나 밤 시작 시 모든 영웅의 체력을 완전히 회복시킵니다." data-en="Grants 1 Raven Feather and fully heals all Heroes at the start of each Day or Night.">까마귀의 깃털 1개를 부여하고, 매일 낮이나 밤 시작 시 모든 영웅의 체력을 완전히 회복시킵니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="4" data-slots="3">
+            <img src="/assets/melodies/fairy_godmother.png" alt="요정 대모 멜로디" data-alt-ko="요정 대모 멜로디" data-alt-en="Melody of the Fairy Godmother" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="요정 대모 멜로디" data-en="Melody of the Fairy Godmother">요정 대모 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 4" data-en="Notes 4">음표 4</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="모든 영웅이 즉시 레벨업합니다." data-en="All Heroes immediately gain a level.">모든 영웅이 즉시 레벨업합니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot">♪</div><div class="melody-slot">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="4" data-slots="1,2,3">
+            <img src="/assets/melodies/turtoise.png" alt="거북이 멜로디" data-alt-ko="거북이 멜로디" data-alt-en="Melody of the Tortoise" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="거북이 멜로디" data-en="Melody of the Tortoise">거북이 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 4" data-en="Notes 4">음표 4</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="모든 영웅의 이동 속도를 20% 증가시킵니다." data-en="Increases all Heroes&#x27; Move Speed by 20%.">모든 영웅의 이동 속도를 20% 증가시킵니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="5" data-slots="1,2,3">
+            <img src="/assets/melodies/hansel_and_gretel.png" alt="헨젤과 그레텔 멜로디" data-alt-ko="헨젤과 그레텔 멜로디" data-alt-en="Melody of Hansel and Gretel" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="헨젤과 그레텔 멜로디" data-en="Melody of Hansel and Gretel">헨젤과 그레텔 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 5" data-en="Notes 5">음표 5</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="마스터 나이트메어가 깨어나면 최종 결전이 시작될 때까지 매 20초마다 8 대미지를 부여합니다." data-en="Once the Master Nightmare awakes, grants +8 DMG every 20 seconds until the final confrontation starts.">마스터 나이트메어가 깨어나면 최종 결전이 시작될 때까지 매 20초마다 8 대미지를 부여합니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="5" data-slots="3">
+            <img src="/assets/melodies/the_little_tailor.png" alt="재단사 멜로디" data-alt-ko="재단사 멜로디" data-alt-en="Melody of the Little Tailor" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="재단사 멜로디" data-en="Melody of the Little Tailor">재단사 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 5" data-en="Notes 5">음표 5</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="영웅이 레벨 10 초과로 레벨업할 때마다 3개의 소모품을 지급합니다." data-en="Grants 3 consumables each time a Hero levels up beyond Level 10.">영웅이 레벨 10 초과로 레벨업할 때마다 3개의 소모품을 지급합니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot">♪</div><div class="melody-slot">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="5" data-slots="2,3">
+            <img src="/assets/melodies/the_goose_girl.png" alt="거위치는 소녀 멜로디" data-alt-ko="거위치는 소녀 멜로디" data-alt-en="Melody of the Goose Girl" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="거위치는 소녀 멜로디" data-en="Melody of the Goose Girl">거위치는 소녀 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 5" data-en="Notes 5">음표 5</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="전투 중, 매 15초마다 각 영웅이 자신 주변에 강력한 바람을 일으켜 150 광역 피해를 입힙니다." data-en="In combat, every 15 seconds, each Hero unleashes a gust of wind around them dealing 150 area damage.">전투 중, 매 15초마다 각 영웅이 자신 주변에 강력한 바람을 일으켜 150 광역 피해를 입힙니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="5" data-slots="1,2,3">
+            <img src="/assets/melodies/merry_men.png" alt="메리 맨 멜로디" data-alt-ko="메리 맨 멜로디" data-alt-en="Melody of the Merry Men" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="메리 맨 멜로디" data-en="Melody of the Merry Men">메리 맨 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 5" data-en="Notes 5">음표 5</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="이제 자물쇠를 열기 위해 열쇠가 필요하지 않습니다. 열쇠는 이제 각각 150개의 꿈의 조각을 부여합니다." data-en="Locks no longer require Keys to be opened. Keys now grant 150 Dream Shards each.">이제 자물쇠를 열기 위해 열쇠가 필요하지 않습니다. 열쇠는 이제 각각 150개의 꿈의 조각을 부여합니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="6" data-slots="1,2,3">
+            <img src="/assets/melodies/sheherazad.png" alt="셰헤라자드 멜로디" data-alt-ko="셰헤라자드 멜로디" data-alt-en="Melody of Scheherazade" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="셰헤라자드 멜로디" data-en="Melody of Scheherazade">셰헤라자드 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 6" data-en="Notes 6">음표 6</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="샌드맨에게서 얻은 꿈은 구매 후 1번 재입고됩니다." data-en="Dreams at the Sandman are restocked once after being purchased.">샌드맨에게서 얻은 꿈은 구매 후 1번 재입고됩니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="6" data-slots="1,2">
+            <img src="/assets/melodies/otohime.png" alt="오토히메 멜로디" data-alt-ko="오토히메 멜로디" data-alt-en="Melody of Otohime" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="오토히메 멜로디" data-en="Melody of Otohime">오토히메 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 6" data-en="Notes 6">음표 6</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="꿈의 모래시계가 25% 더 느리게 떨어집니다." data-en="The Dream Hourglass runs out 25% slower.">꿈의 모래시계가 25% 더 느리게 떨어집니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="6" data-slots="1,2,3">
+            <img src="/assets/melodies/long_john_silver.png" alt="롱 존 실버 멜로디" data-alt-ko="롱 존 실버 멜로디" data-alt-en="Melody of Long John Silver" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="롱 존 실버 멜로디" data-en="Melody of Long John Silver">롱 존 실버 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 6" data-en="Notes 6">음표 6</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="맵 위의 모든 까마귀 표식을 표시합니다." data-en="Reveals all Raven Effigies on the map.">맵 위의 모든 까마귀 표식을 표시합니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          <article class="compendium-card" data-notes="6" data-slots="2,3">
+            <img src="/assets/melodies/lucky_hans.png" alt="운이 좋은 한스 멜로디" data-alt-ko="운이 좋은 한스 멜로디" data-alt-en="Melody of Lucky Hans" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="운이 좋은 한스 멜로디" data-en="Melody of Lucky Hans">운이 좋은 한스 멜로디</h3>
+                <span class="inline-box melody-notes-badge" data-ko="음표 6" data-en="Notes 6">음표 6</span>
+              </div>
+              <p class="compendium-card-desc" data-ko="마법 물체를 1개 덜 모아도 컬렉션이 완성됩니다." data-en="Collections of Magical Objects require 1 less copy to be completed.">마법 물체를 1개 덜 모아도 컬렉션이 완성됩니다.</p>
+              <div class="melody-slots" aria-label="악보 슬롯"><div class="melody-slot">♪</div><div class="melody-slot active">♪</div><div class="melody-slot active">♪</div></div>
+            </div>
+          </article>
+          </div>
+          <p id="melody-empty-status" class="melody-empty-status" hidden data-ko="조건에 맞는 멜로디가 없습니다." data-en="No melodies match the selected filters.">조건에 맞는 멜로디가 없습니다.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

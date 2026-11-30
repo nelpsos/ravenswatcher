@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="피리 부는 사나이 특성 도감 | Ravenswatcher" data-title-en="The Pied Piper Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>피리 부는 사나이 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 피리 부는 사나이 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/the_piped_piper.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="피리 부는 사나이 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 피리 부는 사나이 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/the_piped_piper.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/the_piped_piper/portrait.webp" alt="피리 부는 사나이" data-alt-ko="피리 부는 사나이" data-alt-en="The Pied Piper" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</h1>
+            <a class="fancy-link" href="/characters/the_piped_piper">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="피리 부는 사나이 빌더" data-en="The Pied Piper Builder">피리 부는 사나이 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_piped_piper/Skill_Trait_More_Controllable_Pets.png" alt="쥐떼" data-alt-ko="쥐떼" data-alt-en="Horde" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="쥐떼" data-en="Horde">쥐떼</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="쥐가 (2마리 대신) 한 번에 최대 3마리까지 등장합니다.
+조종할 수 있는 쥐의 수가 &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt;마리 증가합니다." data-html-en="Rats spawn in groups of 3 (instead of 2)
+Increase maximum controllable rats by &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt;">쥐가 (2마리 대신) 한 번에 최대 3마리까지 등장합니다.
+조종할 수 있는 쥐의 수가 <span class="rv-group" data-values="6|8|10|12"><span class="rv-0">6</span>/<span class="rv-1">8</span>/<span class="rv-2">10</span>/<span class="rv-3">12</span></span>마리 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/the_piped_piper/Skill_Defense_Armor_Quest.png" alt="소리의 장벽" data-alt-ko="소리의 장벽" data-alt-en="Sound Barrier" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="소리의 장벽" data-en="Sound Barrier">소리의 장벽</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x20): 방어로 최소 2마리의 적을 적중할 때마다 방어력이 1.5 증가합니다.
+완료: 다시 반복하면 6초 동안 영웅 주위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;15|18|21|24&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;21&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;24&lt;/span&gt;&lt;/span&gt;의 보호막이 부여됩니다." data-html-en="Quest (x20): Gain +1.5 ARMOR whenever DEFENSE hits at least 2 enemies
+Complete: Doing so again grants &lt;span class=&quot;rv-group&quot; data-values=&quot;15|18|21|24&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;21&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;24&lt;/span&gt;&lt;/span&gt; SHIELD to all nearby Heroes for 6 seconds">퀘스트(x20): 방어로 최소 2마리의 적을 적중할 때마다 방어력이 1.5 증가합니다.
+완료: 다시 반복하면 6초 동안 영웅 주위에 <span class="rv-group" data-values="15|18|21|24"><span class="rv-0">15</span>/<span class="rv-1">18</span>/<span class="rv-2">21</span>/<span class="rv-3">24</span></span>의 보호막이 부여됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/the_piped_piper/Skill_Special_Static_Zone.png" alt="차디찬 덫" data-alt-ko="차디찬 덫" data-alt-en="Freezing Trap" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="차디찬 덫" data-en="Freezing Trap">차디찬 덫</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 유효 영역 안에 있는 적에게 빙결 효과가 추가되며, 적이 입는 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Enemies within SPECIAL&amp;#x27;s area of effect are CHILLED and take +&lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% damage">특수 능력 유효 영역 안에 있는 적에게 빙결 효과가 추가되며, 적이 입는 대미지가 <span class="rv-group" data-values="10|15|20|25"><span class="rv-0">10</span>/<span class="rv-1">15</span>/<span class="rv-2">20</span>/<span class="rv-3">25</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/the_piped_piper/Skill_Attack_Move_Speed.png" alt="거장" data-alt-ko="거장" data-alt-en="Virtuoso" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="거장" data-en="Virtuoso">거장</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 또는 파워 능력을 사용할 때 이동 속도가 30% 증가합니다.
+공격 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Move Speed when using ATTACK or POWER is increased by 30%
+Gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% ATTACK Speed">공격 또는 파워 능력을 사용할 때 이동 속도가 30% 증가합니다.
+공격 속도가 <span class="rv-group" data-values="10|15|20|25"><span class="rv-0">10</span>/<span class="rv-1">15</span>/<span class="rv-2">20</span>/<span class="rv-3">25</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/the_piped_piper/Skill_Special_Explosive_Zone.png" alt="장엄한 피날레" data-alt-ko="장엄한 피날레" data-alt-en="Grand Finale" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="장엄한 피날레" data-en="Grand Finale">장엄한 피날레</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 효과가 종료되면 유효 영역이 폭발하면서 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="When SPECIAL&amp;#x27;s effect expires, the area of effect explodes and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; damage">특수 능력 효과가 종료되면 유효 영역이 폭발하면서 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/the_piped_piper/Skill_Attack_Power_Long_Shots.png" alt="저격수" data-alt-ko="저격수" data-alt-en="Sniper" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="저격수" data-en="Sniper">저격수</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 및 파워 능력 음표의 거리가 길어지며 절반 이상 이동한 후 적중할 경우 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 대미지가 추가됩니다." data-html-en="Notes from ATTACK and POWER have a longer range and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage if they hit after halfway">공격 및 파워 능력 음표의 거리가 길어지며 절반 이상 이동한 후 적중할 경우 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 대미지가 추가됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_piped_piper/Skill_Trait_Explosive_Pets.png" alt="폭발성 쥐" data-alt-ko="폭발성 쥐" data-alt-en="Explosive Rats" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발성 쥐" data-en="Explosive Rats">폭발성 쥐</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="쥐가 죽을 때 폭발하면서 주위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;6|7|9|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Rats explode when they die and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;6|7|9|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt; damage all around">쥐가 죽을 때 폭발하면서 주위에 <span class="rv-group" data-values="6|7|9|10"><span class="rv-0">6</span>/<span class="rv-1">7</span>/<span class="rv-2">9</span>/<span class="rv-3">10</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/the_piped_piper/Skill_Defense_Deals_Damage.png" alt="폭발적인 작렬" data-alt-ko="폭발적인 작렬" data-alt-en="Explosive Blast" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발적인 작렬" data-en="Explosive Blast">폭발적인 작렬</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 기술이 &lt;span class=&quot;rv-group&quot; data-values=&quot;45|56|67|78&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;56&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;67&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;78&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="DEFENSE deals &lt;span class=&quot;rv-group&quot; data-values=&quot;45|56|67|78&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;56&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;67&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;78&lt;/span&gt;&lt;/span&gt; damage">방어 기술이 <span class="rv-group" data-values="45|56|67|78"><span class="rv-0">45</span>/<span class="rv-1">56</span>/<span class="rv-2">67</span>/<span class="rv-3">78</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_piped_piper/Skill_Trait_Big_Pets.png" alt="거대한 쥐" data-alt-ko="거대한 쥐" data-alt-en="Giant Rats" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="거대한 쥐" data-en="Giant Rats">거대한 쥐</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="쥐의 공격을 받은 적에게 약화 상태가 추가되며, 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Rats&amp;#x27; attacks WEAKEN enemies and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">쥐의 공격을 받은 적에게 약화 상태가 추가되며, 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,defense">
+            <img src="/assets/the_piped_piper/Skill_Special_Implosive.png" alt="스포르찬도" data-alt-ko="스포르찬도" data-alt-en="Sforzando" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="스포르찬도" data-en="Sforzando">스포르찬도</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 시전 시 안으로 폭발하는 방어 능력이 발동합니다. 이 방어 능력은 적을 안쪽으로 끌어당기며 범위가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="SPECIAL triggers an implosive DEFENSE (pulling enemies inwards) with its range increased by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%">특수 능력 시전 시 안으로 폭발하는 방어 능력이 발동합니다. 이 방어 능력은 적을 안쪽으로 끌어당기며 범위가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,defense">
+            <img src="/assets/the_piped_piper/Skill_Power_More_Waves_After_Kill.png" alt="추가 조치" data-alt-ko="추가 조치" data-alt-en="Extra Measure" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="추가 조치" data-en="Extra Measure">추가 조치</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="적을 방어한 이후 3초 이내에 다음 파워 능력 사용 시 공격 지속 시간이 증가합니다(선율 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt;회 추가)." data-html-en="After hitting an enemy with DEFENSE, the next POWER within 3 seconds lasts longer (+&lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt; waves of notes)">적을 방어한 이후 3초 이내에 다음 파워 능력 사용 시 공격 지속 시간이 증가합니다(선율 <span class="rv-group" data-values="2|3|4|5"><span class="rv-0">2</span>/<span class="rv-1">3</span>/<span class="rv-2">4</span>/<span class="rv-3">5</span></span>회 추가).</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/the_piped_piper/Skill_Power_Wide_Spread.png" alt="5중주" data-alt-ko="5중주" data-alt-en="Quintuplets" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="5중주" data-en="Quintuplets">5중주</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 시 선율당 3개가 아닌 5개의 음표를 연주하지만 각 음표의 대미지가 -&lt;span class=&quot;rv-group&quot; data-values=&quot;20|15|10|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt;%로 줄어듭니다." data-html-en="POWER plays 5 notes each wave (instead of 3) but each note deals -&lt;span class=&quot;rv-group&quot; data-values=&quot;20|15|10|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt;% damage">파워 능력 사용 시 선율당 3개가 아닌 5개의 음표를 연주하지만 각 음표의 대미지가 -<span class="rv-group" data-values="20|15|10|5"><span class="rv-0">20</span>/<span class="rv-1">15</span>/<span class="rv-2">10</span>/<span class="rv-3">5</span></span>%로 줄어듭니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/the_piped_piper/Skill_Defense_Heal_On_Hit.png" alt="완벽한 화음" data-alt-ko="완벽한 화음" data-alt-en="Perfect Harmony" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="완벽한 화음" data-en="Perfect Harmony">완벽한 화음</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 적중하는 적 1마리당 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; 근처 모든 영웅의 체력을 회복합니다(최대 4)." data-html-en="DEFENSE restores &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; Health to all nearby Heroes for each enemy hit (up to 4)">방어 시 적중하는 적 1마리당 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span> 근처 모든 영웅의 체력을 회복합니다(최대 4).</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/the_piped_piper/Skill_Attack_Big_Shots.png" alt="저음" data-alt-ko="저음" data-alt-en="Low Notes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="저음" data-en="Low Notes">저음</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 시 유효 영역에 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;%의 대미지를 추가로 입히는 더 큰 음표를 보내지만, 음표 발생 빈도가 40% 줄어듭니다." data-html-en="ATTACK sends bigger notes that deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;% damage in an area of effect but at a 40% reduced frequency">공격 시 유효 영역에 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>%의 대미지를 추가로 입히는 더 큰 음표를 보내지만, 음표 발생 빈도가 40% 줄어듭니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/the_piped_piper/Skill_Special_DOT.png" alt="음향의 맥동" data-alt-ko="음향의 맥동" data-alt-en="Acoustic Pulses" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="음향의 맥동" data-en="Acoustic Pulses">음향의 맥동</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 초당 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="SPECIAL deals &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; damage every second">특수 능력이 초당 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,dash">
+            <img src="/assets/the_piped_piper/Skill_Primary_Evasion.png" alt="회전 솔로" data-alt-ko="회전 솔로" data-alt-en="Spinning Solo" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="회전 솔로" data-en="Spinning Solo">회전 솔로</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 후 발동하는 파워는 영웅의 이동 속도를 높이고 치명타 확률을 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가시킵니다." data-html-en="POWER triggered after DASH makes Hero move quicker and has +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% Crit Chance">돌진 후 발동하는 파워는 영웅의 이동 속도를 높이고 치명타 확률을 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가시킵니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/the_piped_piper/Skill_Trait_Pets_Within_Special.png" alt="자극적인 분위기" data-alt-ko="자극적인 분위기" data-alt-en="Stimulant Vibes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="자극적인 분위기" data-en="Stimulant Vibes">자극적인 분위기</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 구역 내에서 공격하는 쥐들은 +20%의 대미지를 주며, 죽을 때 새로운 쥐를 소환할 확률은 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|63|75|88&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;63&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;88&lt;/span&gt;&lt;/span&gt;%입니다." data-html-en="Rats attacking within SPECIAL&amp;#x27;s zone deal +20% damage and have a &lt;span class=&quot;rv-group&quot; data-values=&quot;50|63|75|88&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;63&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;88&lt;/span&gt;&lt;/span&gt;% chance to summon a new rat upon death">특수 구역 내에서 공격하는 쥐들은 +20%의 대미지를 주며, 죽을 때 새로운 쥐를 소환할 확률은 <span class="rv-group" data-values="50|63|75|88"><span class="rv-0">50</span>/<span class="rv-1">63</span>/<span class="rv-2">75</span>/<span class="rv-3">88</span></span>%입니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,dash">
+            <img src="/assets/the_piped_piper/Skill_Dash_Trap.png" alt="구형의 음악" data-alt-ko="구형의 음악" data-alt-en="Music of the Spheres" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="구형의 음악" data-en="Music of the Spheres">구형의 음악</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진의 경우 적중 시 폭발하는 방울 음자리표를 남기고 적 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;의 파워 음표를 보냅니다." data-html-en="DASH leaves a bubbled clef that explodes when hit, sending &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; POWER music notes to enemies around">돌진의 경우 적중 시 폭발하는 방울 음자리표를 남기고 적 주변에 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>의 파워 음표를 보냅니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/the_piped_piper/Skill_Defense_Spawn_Pets.png" alt="침입자의 나팔" data-alt-ko="침입자의 나팔" data-alt-en="Invasive Blast" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="침입자의 나팔" data-en="Invasive Blast">침입자의 나팔</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 능력이 하나 이상의 적에게 명중한 경우, 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;마리의 쥐를 소환합니다. 쥐는 소환된 즉시 주변 적을 공격합니다." data-html-en="Hitting at least one enemy with DEFENSE spawns up to &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; rats, which immediately attack nearby enemies">방어 능력이 하나 이상의 적에게 명중한 경우, 최대 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>마리의 쥐를 소환합니다. 쥐는 소환된 즉시 주변 적을 공격합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/the_piped_piper/Skill_Special_Sends_Attacks.png" alt="합창" data-alt-ko="합창" data-alt-en="Chorus" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="합창" data-en="Chorus">합창</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="매 &lt;span class=&quot;rv-group&quot; data-values=&quot;1|0.8|0.65|0.55&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;0.8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;0.65&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;0.55&lt;/span&gt;&lt;/span&gt;초당 특수 능력의 유효 영역이 가장 가까운 적에게 5개의 공격 음표를 발사합니다." data-html-en="Every &lt;span class=&quot;rv-group&quot; data-values=&quot;1|0.8|0.65|0.55&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;0.8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;0.65&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;0.55&lt;/span&gt;&lt;/span&gt; second(s), the SPECIAL area of effect fires 5 ATTACK notes, targeting the closest enemies">매 <span class="rv-group" data-values="1|0.8|0.65|0.55"><span class="rv-0">1</span>/<span class="rv-1">0.8</span>/<span class="rv-2">0.65</span>/<span class="rv-3">0.55</span></span>초당 특수 능력의 유효 영역이 가장 가까운 적에게 5개의 공격 음표를 발사합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/the_piped_piper/Skill_Attack_Ghost_Notes.png" alt="고스트 노트" data-alt-ko="고스트 노트" data-alt-en="Ghost Notes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="고스트 노트" data-en="Ghost Notes">고스트 노트</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="&lt;span class=&quot;rv-group&quot; data-values=&quot;10|8|7|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;개의 음을 연주할 때마다, 가장 가까운 적을 향해 고스트 노트를 발사해 20의 광역 대미지를 입힙니다." data-html-en="For every &lt;span class=&quot;rv-group&quot; data-values=&quot;10|8|7|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; notes played, a ghost note is sent towards the nearest enemy, dealing 20 area damage"><span class="rv-group" data-values="10|8|7|6"><span class="rv-0">10</span>/<span class="rv-1">8</span>/<span class="rv-2">7</span>/<span class="rv-3">6</span></span>개의 음을 연주할 때마다, 가장 가까운 적을 향해 고스트 노트를 발사해 20의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_piped_piper/Skill_Trait_Pets_Heal.png" alt="흡혈 부적" data-alt-ko="흡혈 부적" data-alt-en="Leeching Charm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="흡혈 부적" data-en="Leeching Charm">흡혈 부적</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="쥐들이 적에게 20 공격을 가할 때마다 주변 영웅들의 체력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; 회복됩니다." data-html-en="For every 20 attacks that rats made on enemies, restore &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; health to all nearby heroes">쥐들이 적에게 20 공격을 가할 때마다 주변 영웅들의 체력이 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span> 회복됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/the_piped_piper/Ability_Piper_Ultimate_1.png" alt="거침없는 멜로디" data-alt-ko="거침없는 멜로디" data-alt-en="Unchained Melody" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="거침없는 멜로디" data-en="Unchained Melody">거침없는 멜로디</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="가장 가까운 적을 표적으로 음표를 계속 연주합니다
+강제로 이동하지만 방향을 조종할 수 있습니다" data-html-en="Continuously play notes that target the closest enemy
+Movement is FORCED but the direction can be controlled">가장 가까운 적을 표적으로 음표를 계속 연주합니다
+강제로 이동하지만 방향을 조종할 수 있습니다</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/the_piped_piper/Ability_Piper_Ultimate_2.png" alt="쥐들의 역병" data-alt-ko="쥐들의 역병" data-alt-en="Plague of Rats" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="쥐들의 역병" data-en="Plague of Rats">쥐들의 역병</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="정신 집중을 통해 멜로디를 연주하여 전방으로 돌진하면서 넓은 지역에 대미지를 입히는 쥐떼를 조종합니다" data-html-en="Channel a melody to control a swarm of rats that rushes forward and deals damage over a large area">정신 집중을 통해 멜로디를 연주하여 전방으로 돌진하면서 넓은 지역에 대미지를 입히는 쥐떼를 조종합니다</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="dash,ultimate">
+            <img src="/assets/the_piped_piper/Skill_Ultimate_1_Dash.png" alt="지그" data-alt-ko="지그" data-alt-en="Jig" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="지그" data-en="Jig">지그</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 시 궁극기 음표 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;개를 주변 적에게 발사합니다." data-html-en="DASH sends &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; ULTIMATE notes to nearby enemies">돌진 시 궁극기 음표 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>개를 주변 적에게 발사합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/the_piped_piper/Skill_Ultimate_1_Notes_Rain.png" alt="빗발치는 음표" data-alt-ko="빗발치는 음표" data-alt-en="Rain of Notes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="빗발치는 음표" data-en="Rain of Notes">빗발치는 음표</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 활성화된 동안 1초마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;개의 음표가 하늘에서 떨어져 내려 각각 10의 광역 대미지를 입힙니다." data-html-en="During ULTIMATE, &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; notes per second fall from the sky in the surroundings, each dealing 10 area damage">궁극기가 활성화된 동안 1초마다 <span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span>개의 음표가 하늘에서 떨어져 내려 각각 10의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/the_piped_piper/Skill_Ultimate_2_Explosion.png" alt="해충 박멸" data-alt-ko="해충 박멸" data-alt-en="Vermin Massacre" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="해충 박멸" data-en="Vermin Massacre">해충 박멸</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 끊기지 않고 끝까지 발동한 경우, 쥐 떼가 폭발해 &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 줍니다." data-html-en="When ULTIMATE is channeled to completion, the swarm of rats explodes, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt; area damage">궁극기가 끊기지 않고 끝까지 발동한 경우, 쥐 떼가 폭발해 <span class="rv-group" data-values="200|250|300|350"><span class="rv-0">200</span>/<span class="rv-1">250</span>/<span class="rv-2">300</span>/<span class="rv-3">350</span></span>의 광역 대미지를 줍니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/the_piped_piper/Skill_Ultimate_2_Rat_King.png" alt="쥐의 왕" data-alt-ko="쥐의 왕" data-alt-en="Rat King" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="쥐의 왕" data-en="Rat King">쥐의 왕</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="쥐를 소환할 때마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% 확률로 쥐의 왕이 소환됩니다. 쥐의 왕은 2회 공격을 가하며 +150%의 대미지를 입힙니다." data-html-en="Each rat summoned has a &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% chance to be a Rat King, capable of attacking twice as much and dealing +150% damage">쥐를 소환할 때마다 <span class="rv-group" data-values="10|15|20|25"><span class="rv-0">10</span>/<span class="rv-1">15</span>/<span class="rv-2">20</span>/<span class="rv-3">25</span></span>% 확률로 쥐의 왕이 소환됩니다. 쥐의 왕은 2회 공격을 가하며 +150%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

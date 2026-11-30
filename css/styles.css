@@ -27,6 +27,8 @@
 body {
   background-color: var(--background-color);
   color: var(--text-color);
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 #app {
@@ -155,7 +157,8 @@ body {
   box-shadow: 0 0 5px 2px rgba(0, 0, 0, 0.5);
   max-width: 50%;
   white-space: pre-wrap;
-  word-break: break-word;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   transition: opacity 0.2s, visibility 0.2s, transform 0.1s; /* transform 애니메이션 추가 */
   opacity: 0;
   visibility: hidden;
@@ -195,9 +198,13 @@ body {
   font-style: normal;
 }
 
-#header-logo {
+#header-logo,
+#header-logo:link,
+#header-logo:visited {
   font-family: "Macondo", sans-serif; /* 폰트 적용 */
   font-size: 1em;
+  color: white;
+  text-decoration: none;
   user-select: none; /* 드래그 방지 */
   cursor: pointer; /* 커서 포인터 */
   position: absolute; /* 위치 조정 */
@@ -444,7 +451,11 @@ textarea:focus {
   }
 
   .icon-buttons {
-    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .icon-buttons > :last-child {
+    margin-right: auto;
   }
 
   #character-header {
@@ -910,7 +921,10 @@ textarea:focus {
 
 #magical-objects .unique-selected { opacity: .2; cursor: default; }
 #magical-objects .unique-selected .item { pointer-events: none; }
-.public-builds { width: min(100%, 48rem); }
+.public-builds { width: 50%; }
+@media (max-width: 768px) {
+  .public-builds { width: 100%; }
+}
 .public-builds-header { justify-content: space-between; align-items: center; }
 #build-character-filters { display: flex; flex-wrap: wrap; gap: .3rem; }
 #build-character-filters button {

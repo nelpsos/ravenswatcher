@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="제페토 특성 도감 | Ravenswatcher" data-title-en="Geppetto Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>제페토 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 제페토 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/geppetto.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="제페토 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 제페토 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/geppetto.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="제페토" data-en="Geppetto">제페토</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/geppetto/portrait.webp" alt="제페토" data-alt-ko="제페토" data-alt-en="Geppetto" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="제페토" data-en="Geppetto">제페토</h1>
+            <a class="fancy-link" href="/characters/geppetto">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="제페토 빌더" data-en="Geppetto Builder">제페토 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/geppetto/Skill_Special_Creates_Dummy.png" alt="마네킹볼" data-alt-ko="마네킹볼" data-alt-en="Dummyball" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="마네킹볼" data-en="Dummyball">마네킹볼</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력을 사용하면 마네킹이 제작되며, 폭발할 때 &lt;span class=&quot;rv-group&quot; data-values=&quot;155|170|185|200&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;155&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;170&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;185&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;200&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다.
+이미 최대 개수의 마네킹이 활성 상태인 경우, 효과가 발동되지 않습니다." data-html-en="SPECIAL creates a DUMMY when it explodes and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;155|170|185|200&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;155&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;170&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;185&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;200&lt;/span&gt;&lt;/span&gt;% damage
+Has no effect if max number of DUMMIES are already active">특수 능력을 사용하면 마네킹이 제작되며, 폭발할 때 <span class="rv-group" data-values="155|170|185|200"><span class="rv-0">155</span>/<span class="rv-1">170</span>/<span class="rv-2">185</span>/<span class="rv-3">200</span></span>%의 대미지를 입힙니다.
+이미 최대 개수의 마네킹이 활성 상태인 경우, 효과가 발동되지 않습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,dash">
+            <img src="/assets/geppetto/Skill_Dash_Deals_Damage.png" alt="로켓 과학" data-alt-ko="로켓 과학" data-alt-en="Rocket Science" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="로켓 과학" data-en="Rocket Science">로켓 과학</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진을 최대 1초 동안 유지할 수 있으며 이동 경로에 &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;의 대미지를 입히고 적중하는 모든 적에 점화 효과가 적용됩니다.
+교차한 마네킹은 불이 붙으며 5초 동안 공격으로 입히는 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="DASH can be held for up to 1 second(s), dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt; damage along its path and applying IGNITE to all enemies hit.
+Crossed DUMMIES catch fire and their attacks deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage for 5 seconds">돌진을 최대 1초 동안 유지할 수 있으며 이동 경로에 <span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>의 대미지를 입히고 적중하는 모든 적에 점화 효과가 적용됩니다.
+교차한 마네킹은 불이 붙으며 5초 동안 공격으로 입히는 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Twins.png" alt="쌍둥이 마네킹" data-alt-ko="쌍둥이 마네킹" data-alt-en="Twin Dummies" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="쌍둥이 마네킹" data-en="Twin Dummies">쌍둥이 마네킹</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;55|70|85|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;85&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;%의 확률로 한 번에 두 개의 마네킹을 동시에 제작합니다." data-html-en="TRAIT has a &lt;span class=&quot;rv-group&quot; data-values=&quot;55|70|85|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;85&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% chance to build two DUMMIES at once">특성 사용 시 <span class="rv-group" data-values="55|70|85|100"><span class="rv-0">55</span>/<span class="rv-1">70</span>/<span class="rv-2">85</span>/<span class="rv-3">100</span></span>%의 확률로 한 번에 두 개의 마네킹을 동시에 제작합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,trait">
+            <img src="/assets/geppetto/Skill_Power_Unstable.png" alt="불안정한 핵" data-alt-ko="불안정한 핵" data-alt-en="Unstable Cores" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불안정한 핵" data-en="Unstable Cores">불안정한 핵</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="생성된 마네킹이 3초 후 불안정한 상태가 됩니다.
+불안정한 마네킹이 파워 능력에 맞거나 파괴 및 분해될 경우, 폭발해 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;70|87|105|122&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;87&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;105&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;122&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="3 seconds after their creation, DUMMIES become unstable
+If an unstable DUMMY is hit with POWER - or if it is destroyed or dismantled - this will cause it to explode, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;70|87|105|122&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;87&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;105&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;122&lt;/span&gt;&lt;/span&gt; area damage">생성된 마네킹이 3초 후 불안정한 상태가 됩니다.
+불안정한 마네킹이 파워 능력에 맞거나 파괴 및 분해될 경우, 폭발해 주변에 <span class="rv-group" data-values="70|87|105|122"><span class="rv-0">70</span>/<span class="rv-1">87</span>/<span class="rv-2">105</span>/<span class="rv-3">122</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/geppetto/Skill_Attack_Finisher.png" alt="명확한 타격" data-alt-ko="명확한 타격" data-alt-en="Nailing Strike" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="명확한 타격" data-en="Nailing Strike">명확한 타격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 콤보에 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히는 추가 공격이 추가됩니다." data-html-en="Adds an additional strike to the ATTACK combo, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% damage">공격 콤보에 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%의 대미지를 입히는 추가 공격이 추가됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/geppetto/Skill_Attack_Makes_Dummies_Attack.png" alt="원활한 메커니즘" data-alt-ko="원활한 메커니즘" data-alt-en="Oiled Mechanisms" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="원활한 메커니즘" data-en="Oiled Mechanisms">원활한 메커니즘</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="제페토의 공격에 맞는 마네킹이 현재 위치에서 즉시 공격을 가하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="DUMMIES hit by Geppetto&amp;#x27;s ATTACK immediately attack in their current position, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% damage">제페토의 공격에 맞는 마네킹이 현재 위치에서 즉시 공격을 가하여 <span class="rv-group" data-values="50|60|70|80"><span class="rv-0">50</span>/<span class="rv-1">60</span>/<span class="rv-2">70</span>/<span class="rv-3">80</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Max_Health.png" alt="심장 결속" data-alt-ko="심장 결속" data-alt-en="Heart Ties" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="심장 결속" data-en="Heart Ties">심장 결속</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마네킹에 제페토의 활력의 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%에 해당하는 활력이 추가됩니다.
+제페토에는 활성 상태의 마네킹 하나당 방어력이 5 증가합니다." data-html-en="DUMMIES gain &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% of Geppetto&amp;#x27;s VITALITY
+Geppetto gains +5 ARMOR per active DUMMY">마네킹에 제페토의 활력의 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%에 해당하는 활력이 추가됩니다.
+제페토에는 활성 상태의 마네킹 하나당 방어력이 5 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/geppetto/Skill_Defense_Lightning.png" alt="여러 갈래 번개" data-alt-ko="여러 갈래 번개" data-alt-en="Forked Lightning" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="여러 갈래 번개" data-en="Forked Lightning">여러 갈래 번개</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 시 마네킹 방향으로 번개 화살을 발사하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="DEFENSE sends bolts of lightning toward DUMMIES, each dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage">방어 사용 시 마네킹 방향으로 번개 화살을 발사하여 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Extra_Charge.png" alt="대가족" data-alt-ko="대가족" data-alt-en="Large Family" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="대가족" data-en="Large Family">대가족</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="최대 활성 마네킹 개수가 1 증가합니다.
+특성 사용 시 재사용 대기 시간이 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% 감소합니다." data-html-en="Increase maximum active DUMMIES by 1
+TRAIT has a &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% reduced cooldown">최대 활성 마네킹 개수가 1 증가합니다.
+특성 사용 시 재사용 대기 시간이 <span class="rv-group" data-values="10|15|20|25"><span class="rv-0">10</span>/<span class="rv-1">15</span>/<span class="rv-2">20</span>/<span class="rv-3">25</span></span>% 감소합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Buff_On_Dummy_Death.png" alt="애통한 분노" data-alt-ko="애통한 분노" data-alt-en="Mourning Rage" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="애통한 분노" data-en="Mourning Rage">애통한 분노</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마네킹이 파괴될 때마다 제페토 및 다른 마네킹이 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|6|8|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt;초 동안 힘을 얻습니다." data-html-en="Whenever a DUMMY is destroyed, Geppetto and other DUMMIES gain STRENGTH for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|6|8|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt; seconds">마네킹이 파괴될 때마다 제페토 및 다른 마네킹이 <span class="rv-group" data-values="4|6|8|10"><span class="rv-0">4</span>/<span class="rv-1">6</span>/<span class="rv-2">8</span>/<span class="rv-3">10</span></span>초 동안 힘을 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Blast_Construction.png" alt="폭발적인 제작" data-alt-ko="폭발적인 제작" data-alt-en="Explosive Builds" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발적인 제작" data-en="Explosive Builds">폭발적인 제작</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성으로 제작한 마네킹이 작렬하는 파동을 발사해 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="When built by TRAIT, DUMMIES emit a blast, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; area damage">특성으로 제작한 마네킹이 작렬하는 파동을 발사해 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Attack_Move.png" alt="스카이콩콩" data-alt-ko="스카이콩콩" data-alt-en="Pogo-Hoppers" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="스카이콩콩" data-en="Pogo-Hoppers">스카이콩콩</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마네킹이 공격 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|133|166|200&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;133&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;166&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;200&lt;/span&gt;&lt;/span&gt;% 더 멀리 이동합니다." data-html-en="DUMMIES move &lt;span class=&quot;rv-group&quot; data-values=&quot;100|133|166|200&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;133&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;166&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;200&lt;/span&gt;&lt;/span&gt;% farther when attacking">마네킹이 공격 시 <span class="rv-group" data-values="100|133|166|200"><span class="rv-0">100</span>/<span class="rv-1">133</span>/<span class="rv-2">166</span>/<span class="rv-3">200</span></span>% 더 멀리 이동합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,trait">
+            <img src="/assets/geppetto/Skill_Power_Overcharge.png" alt="유동 콘덴서" data-alt-ko="유동 콘덴서" data-alt-en="Flux Capacitor" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="유동 콘덴서" data-en="Flux Capacitor">유동 콘덴서</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="제페토에 보호막이 유지되는 동안 파워 능력은 범위 내의 모든 마네킹에 영향을 주며 입히는 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="While Geppetto has SHIELD, POWER affects all DUMMIES within range and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">제페토에 보호막이 유지되는 동안 파워 능력은 범위 내의 모든 마네킹에 영향을 주며 입히는 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Missiles.png" alt="불꽃놀이" data-alt-ko="불꽃놀이" data-alt-en="Fireworks" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불꽃놀이" data-en="Fireworks">불꽃놀이</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마네킹이 최대 체력의 &lt;span class=&quot;rv-group&quot; data-values=&quot;30|25|20|15&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;15&lt;/span&gt;&lt;/span&gt;%를 회복할 때마다 주위 적에게 15의 대미지를 입히는 유도탄을 발사합니다." data-html-en="Each time a DUMMY regains &lt;span class=&quot;rv-group&quot; data-values=&quot;30|25|20|15&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;15&lt;/span&gt;&lt;/span&gt;% of its Maximum Health, it shoots a homing missile that deals 15 damage to a nearby enemy">마네킹이 최대 체력의 <span class="rv-group" data-values="30|25|20|15"><span class="rv-0">30</span>/<span class="rv-1">25</span>/<span class="rv-2">20</span>/<span class="rv-3">15</span></span>%를 회복할 때마다 주위 적에게 15의 대미지를 입히는 유도탄을 발사합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/geppetto/Skill_Special_Regeneration.png" alt="시계 태엽 약품" data-alt-ko="시계 태엽 약품" data-alt-en="Clockwork Medicine" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="시계 태엽 약품" data-en="Clockwork Medicine">시계 태엽 약품</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마네킹이 특수 능력에 의해 치유될 때 재생 역시 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;만큼 증가합니다." data-html-en="DUMMIES healed by SPECIAL also gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; REGENERATION">마네킹이 특수 능력에 의해 치유될 때 재생 역시 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>만큼 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/geppetto/Skill_Defense_Laser_Eyes.png" alt="광선 망막" data-alt-ko="광선 망막" data-alt-en="Laser Lenses" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="광선 망막" data-en="Laser Lenses">광선 망막</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 효과 부여 시 마네킹이 안광을 발사하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;%의 원거리 대미지를 입힙니다." data-html-en="When the DEFENSE effect is applied, DUMMIES&amp;#x27; next attack shoots lasers from their eyes, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;% ranged damage">방어 효과 부여 시 마네킹이 안광을 발사하여 <span class="rv-group" data-values="200|250|300|350"><span class="rv-0">200</span>/<span class="rv-1">250</span>/<span class="rv-2">300</span>/<span class="rv-3">350</span></span>%의 원거리 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/geppetto/Skill_Attack_Group_Speed.png" alt="가족 회의" data-alt-ko="가족 회의" data-alt-en="Family Meeting" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="가족 회의" data-en="Family Meeting">가족 회의</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="3개 이상의 마네킹이 활성화된 경우 제페토 및 마네킹의 공격 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="When three or more DUMMIES are active, Geppetto and DUMMIES gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% ATTACK SPEED">3개 이상의 마네킹이 활성화된 경우 제페토 및 마네킹의 공격 속도가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,trait">
+            <img src="/assets/geppetto/Skill_Special_Pushback.png" alt="진공 캡슐" data-alt-ko="진공 캡슐" data-alt-en="Vacuum Capsule" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="진공 캡슐" data-en="Vacuum Capsule">진공 캡슐</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력에 적중당한 마네킹이 폭발 지점의 중앙으로 끌려가며 파워 능력 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 받습니다." data-html-en="DUMMIES hit by SPECIAL are jerked toward the center of the explosion, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% of POWER damage along the way">특수 능력에 적중당한 마네킹이 폭발 지점의 중앙으로 끌려가며 파워 능력 대미지의 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%에 해당하는 대미지를 받습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,trait">
+            <img src="/assets/geppetto/Skill_Power_Magnet.png" alt="자석 망치" data-alt-ko="자석 망치" data-alt-en="Magnetic Hammer" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="자석 망치" data-en="Magnetic Hammer">자석 망치</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 집중하면 제페토(이)가 마네킹을 자신 앞으로 끌어올 수 있습니다.
+끌어당긴 마네킹을 발사하면 100% 더 넓은 범위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Holding POWER allows Geppetto to pull in a DUMMY in front of him
+Upon release, the DUMMY that has been pulled in deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage across a 100% wider area">파워 능력을 집중하면 제페토(이)가 마네킹을 자신 앞으로 끌어올 수 있습니다.
+끌어당긴 마네킹을 발사하면 100% 더 넓은 범위에 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/geppetto/Skill_Trait_Nose_Attack.png" alt="뾰족한 코" data-alt-ko="뾰족한 코" data-alt-en="Sharp Noses" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="뾰족한 코" data-en="Sharp Noses">뾰족한 코</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마네킹이 50% 확률로 코를 사용해 공격해 적중한 모든 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;160|200|240|280&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;160&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;240&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;280&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="DUMMIES have a 50% chance of attacking with their nose, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;160|200|240|280&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;160&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;240&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;280&lt;/span&gt;&lt;/span&gt;% damage on all enemies they hit">마네킹이 50% 확률로 코를 사용해 공격해 적중한 모든 적에게 <span class="rv-group" data-values="160|200|240|280"><span class="rv-0">160</span>/<span class="rv-1">200</span>/<span class="rv-2">240</span>/<span class="rv-3">280</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/geppetto/Skill_Passive_Create_Objects.png" alt="천재적인 발상" data-alt-ko="천재적인 발상" data-alt-en="Flash of Genius" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천재적인 발상" data-en="Flash of Genius">천재적인 발상</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="이 특성을 처음 선택하면 즉시 &lt;span class=&quot;rv-group&quot; data-values=&quot;1|2|3|4&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;4&lt;/span&gt;&lt;/span&gt;개의 무작위 마법 물체를 소환합니다.
+이 특성을 업그레이드할 때마다 소환되는 아이템의 수가 즉시 증가합니다" data-html-en="First time this Talent is chosen, instantly create &lt;span class=&quot;rv-group&quot; data-values=&quot;1|2|3|4&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;4&lt;/span&gt;&lt;/span&gt; random magical object(s)
+Each upgrade to this Talent will create an additional item once">이 특성을 처음 선택하면 즉시 <span class="rv-group" data-values="1|2|3|4"><span class="rv-0">1</span>/<span class="rv-1">2</span>/<span class="rv-2">3</span>/<span class="rv-3">4</span></span>개의 무작위 마법 물체를 소환합니다.
+이 특성을 업그레이드할 때마다 소환되는 아이템의 수가 즉시 증가합니다</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/geppetto/Skill_Defense_AOE.png" alt="피뢰침 마네킹" data-alt-ko="피뢰침 마네킹" data-alt-en="Lightning Rod Dummies" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="피뢰침 마네킹" data-en="Lightning Rod Dummies">피뢰침 마네킹</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 효과가 적용되면 잠시 후 마네킹 위로 벼락이 떨어집니다. 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;36|45|54|63&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;54&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;63&lt;/span&gt;&lt;/span&gt; 대미지를 입힙니다." data-html-en="A short time after the DEFENSE effect is applied, DUMMIES are struck by lightning and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;36|45|54|63&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;54&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;63&lt;/span&gt;&lt;/span&gt; damage around">방어 효과가 적용되면 잠시 후 마네킹 위로 벼락이 떨어집니다. 주변에 <span class="rv-group" data-values="36|45|54|63"><span class="rv-0">36</span>/<span class="rv-1">45</span>/<span class="rv-2">54</span>/<span class="rv-3">63</span></span> 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/geppetto/Ability_Geppetto_Ultimate_1.png" alt="메카 꼭두각시" data-alt-ko="메카 꼭두각시" data-alt-en="Meca-Puppet" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="메카 꼭두각시" data-en="Meca-Puppet">메카 꼭두각시</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="자율적으로 움직이는 꼭두각시를 제작합니다. 꼭두각시는 근처의 적을 공격하거나, 근처에 적이 없는 경우 제페토의 뒤를 따라다닙니다." data-html-en="Create an autonomous PUPPET that will attack close targets or follow Geppetto if there are no nearby enemies">자율적으로 움직이는 꼭두각시를 제작합니다. 꼭두각시는 근처의 적을 공격하거나, 근처에 적이 없는 경우 제페토의 뒤를 따라다닙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/geppetto/Ability_Geppetto_Ultimate_2.png" alt="오버클럭" data-alt-ko="오버클럭" data-alt-en="Overclock" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="오버클럭" data-en="Overclock">오버클럭</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="모든 마네킹 이 회전하면서 근처 적을 추적하며, 주위에 지속적으로 대미지를 입힙니다" data-html-en="Make all DUMMIES spin around and track nearby enemies, dealing continuous damage all around">모든 마네킹 이 회전하면서 근처 적을 추적하며, 주위에 지속적으로 대미지를 입힙니다</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/geppetto/Skill_Ultimate_1_Bomber.png" alt="폭탄 저장고" data-alt-ko="폭탄 저장고" data-alt-en="Bomb Reserve" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭탄 저장고" data-en="Bomb Reserve">폭탄 저장고</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="전투 중 메카 꼭두각시이 1초마다 주위에 폭탄을 던져 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="When in combat, the Meca-Puppet sends a bomb around itself every 1 second(s), dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; area damage">전투 중 메카 꼭두각시이 1초마다 주위에 폭탄을 던져 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/geppetto/Skill_Ultimate_1_Big_Meca_Puppet.png" alt="인형술사" data-alt-ko="인형술사" data-alt-en="Master Puppet" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="인형술사" data-en="Master Puppet">인형술사</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="메카 꼭두각시가 완성되면 주위의 마네킹을 흡수합니다. 흡수한 마네킹 하나당 최대 체력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;%씩, 대미지는 &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;%씩 증가합니다." data-html-en="When the Meca-Puppet is built, it consumes any DUMMY built around to gain &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;% max. health and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;% more damage per DUMMY consumed">메카 꼭두각시가 완성되면 주위의 마네킹을 흡수합니다. 흡수한 마네킹 하나당 최대 체력이 <span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>%씩, 대미지는 <span class="rv-group" data-values="16|20|24|28"><span class="rv-0">16</span>/<span class="rv-1">20</span>/<span class="rv-2">24</span>/<span class="rv-3">28</span></span>%씩 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,trait,ultimate">
+            <img src="/assets/geppetto/Skill_Ultimate_2_Overclock_Hit.png" alt="고전압" data-alt-ko="고전압" data-alt-en="High Voltage" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="고전압" data-en="High Voltage">고전압</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력으로 마네킹이 이동한 경우, 해당 마네킹이 &lt;span class=&quot;rv-group&quot; data-values=&quot;1|1.5|2|2.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;2.5&lt;/span&gt;&lt;/span&gt;초 동안 궁극기 오버클럭의 효과를 활성화합니다." data-html-en="After a DUMMY is displaced by POWER, it activates the Overclock effect of the ULTIMATE for &lt;span class=&quot;rv-group&quot; data-values=&quot;1|1.5|2|2.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;2.5&lt;/span&gt;&lt;/span&gt; second(s)">파워 능력으로 마네킹이 이동한 경우, 해당 마네킹이 <span class="rv-group" data-values="1|1.5|2|2.5"><span class="rv-0">1</span>/<span class="rv-1">1.5</span>/<span class="rv-2">2</span>/<span class="rv-3">2.5</span></span>초 동안 궁극기 오버클럭의 효과를 활성화합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/geppetto/Skill_Ultimate_2_Overclock_Ignite.png" alt="초가속" data-alt-ko="초가속" data-alt-en="Hyperclock" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="초가속" data-en="Hyperclock">초가속</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="오버클럭 효과를 받는 마네킹이 과열되어 적중하는 적에게 점화를 부여합니다. 궁극적으로는 폭발해 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="DUMMIES under the Overclock effect overheat, applying IGNITE to hit enemies, and lastly explode to deal &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt; area damage">오버클럭 효과를 받는 마네킹이 과열되어 적중하는 적에게 점화를 부여합니다. 궁극적으로는 폭발해 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

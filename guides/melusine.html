@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="멜루신 특성 도감 | Ravenswatcher" data-title-en="Melusine Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>멜루신 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 멜루신 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/melusine.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="멜루신 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 멜루신 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/melusine.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="멜루신" data-en="Melusine">멜루신</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/melusine/portrait.webp" alt="멜루신" data-alt-ko="멜루신" data-alt-en="Melusine" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="멜루신" data-en="Melusine">멜루신</h1>
+            <a class="fancy-link" href="/characters/melusine">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="멜루신 빌더" data-en="Melusine Builder">멜루신 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/melusine/Skill_Attack_Beat.png" alt="깊은 울림" data-alt-ko="깊은 울림" data-alt-en="Deep Beat" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="깊은 울림" data-en="Deep Beat">깊은 울림</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 4회가 적에게 적중할 때마다 주위로 공격 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|120|140|160&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;140&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;160&lt;/span&gt;&lt;/span&gt;%에 해당하는 작렬 효과를 일으킵니다.
+노래 태세가 해제되면 카운터가 초기화됩니다." data-html-en="For every 4 ATTACKS that hit an enemy, generate a blast all around that deals &lt;span class=&quot;rv-group&quot; data-values=&quot;100|120|140|160&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;140&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;160&lt;/span&gt;&lt;/span&gt;% of ATTACK&amp;#x27;s damage
+Counter resets when exiting SING STANCE">공격 4회가 적에게 적중할 때마다 주위로 공격 대미지의 <span class="rv-group" data-values="100|120|140|160"><span class="rv-0">100</span>/<span class="rv-1">120</span>/<span class="rv-2">140</span>/<span class="rv-3">160</span></span>%에 해당하는 작렬 효과를 일으킵니다.
+노래 태세가 해제되면 카운터가 초기화됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/melusine/Skill_Special_Heal.png" alt="샘물" data-alt-ko="샘물" data-alt-en="Spring Water" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="샘물" data-en="Spring Water">샘물</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="각 특수 능력의 파도가 적을 적중하면 유효 영역 안에 있는 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;2.0|2.5|3.0|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt; 회복합니다." data-html-en="Each wave from SPECIAL that hits an enemy restores &lt;span class=&quot;rv-group&quot; data-values=&quot;2.0|2.5|3.0|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt; Health to all Heroes within the area of effect">각 특수 능력의 파도가 적을 적중하면 유효 영역 안에 있는 모든 영웅의 체력을 <span class="rv-group" data-values="2.0|2.5|3.0|3.5"><span class="rv-0">2.0</span>/<span class="rv-1">2.5</span>/<span class="rv-2">3.0</span>/<span class="rv-3">3.5</span></span> 회복합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/melusine/Skill_Defense_Hold.png" alt="수중의 포식" data-alt-ko="수중의 포식" data-alt-en="Underwater Predation" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="수중의 포식" data-en="Underwater Predation">수중의 포식</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어를 길게 누르면 물속에서 빠르게 움직이며,
+통과한 모든 적은 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 동안 취약 상태가 됩니다." data-html-en="DEFENSE can be held to move more quickly underwater
+All enemies passed become VULNERABLE for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; seconds">방어를 길게 누르면 물속에서 빠르게 움직이며,
+통과한 모든 적은 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 동안 취약 상태가 됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/melusine/Skill_Trait_Teleport.png" alt="바다의 춤" data-alt-ko="바다의 춤" data-alt-en="Sea Dance" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="바다의 춤" data-en="Sea Dance">바다의 춤</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="노래 태세에서 상황별 액션을 사용하면 도깨비불 쪽으로 빠르게 순간이동할 수 있습니다(대기 시간 5초).
+전투 중 순간이동을 사용하면 주변 영웅들의 체력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; 회복됩니다." data-html-en="In SING STANCE, the CONTEXTUAL ACTION allows for quick teleportation to the WISP (5 seconds cooldown)
+Performing this action in combat restores &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; health to all nearby Heroes">노래 태세에서 상황별 액션을 사용하면 도깨비불 쪽으로 빠르게 순간이동할 수 있습니다(대기 시간 5초).
+전투 중 순간이동을 사용하면 주변 영웅들의 체력이 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span> 회복됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power,defense">
+            <img src="/assets/melusine/Skill_Defense_Power.png" alt="파워 급강하" data-alt-ko="파워 급강하" data-alt-en="Power Dive" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="파워 급강하" data-en="Power Dive">파워 급강하</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 파워 효과가 발동하면서 멜루신의 물 속 다이빙 시 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="DEFENSE triggers POWER&amp;#x27;s effect with a +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage increase when Melusine dives underwater">방어 시 파워 효과가 발동하면서 멜루신의 물 속 다이빙 시 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/melusine/Skill_Attack_Shield.png" alt="보호의 물길" data-alt-ko="보호의 물길" data-alt-en="Protective Flow" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="보호의 물길" data-en="Protective Flow">보호의 물길</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격당한 영웅에게 6초 동안 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; 보호막을 추가합니다." data-html-en="Heroes passed by ATTACK gain &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; SHIELD for 6 seconds">공격당한 영웅에게 6초 동안 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span> 보호막을 추가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/melusine/Skill_Defense_Block.png" alt="물방울" data-alt-ko="물방울" data-alt-en="Water Bubble" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="물방울" data-en="Water Bubble">물방울</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어를 발동한 후, 방울이 4초 동안 멜루신을 둘러싸며 공격 1회의 대미지를 흡수합니다.
+공격을 흡수한 방울은 폭발해 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="After DEFENSE is triggered, Melusine is surrounded by a bubble for 4 seconds, absorbing damage for one hit
+The bubble then explodes and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; area damage">방어를 발동한 후, 방울이 4초 동안 멜루신을 둘러싸며 공격 1회의 대미지를 흡수합니다.
+공격을 흡수한 방울은 폭발해 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/melusine/Skill_Trait_Weakens.png" alt="황홀한 노래" data-alt-ko="황홀한 노래" data-alt-en="Bewitching Song" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="황홀한 노래" data-en="Bewitching Song">황홀한 노래</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="노래 태세로 전환하면 근처의 모든 적이 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;초 동안 약화 상태가 됩니다." data-html-en="When entering SING STANCE, apply WEAK to all nearby enemies for &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; seconds">노래 태세로 전환하면 근처의 모든 적이 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>초 동안 약화 상태가 됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/melusine/Skill_Power_Core.png" alt="여진" data-alt-ko="여진" data-alt-en="Aftershock" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="여진" data-en="Aftershock">여진</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 시 시전한 위치에 물의 정령이 배치되며, 이 정령은 1.5초 후에 파워 능력의 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 다시 발동합니다." data-html-en="POWER leaves a water core at the casting location that triggers POWER again after 1.5 seconds for &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% of its damage">파워 능력 사용 시 시전한 위치에 물의 정령이 배치되며, 이 정령은 1.5초 후에 파워 능력의 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%에 해당하는 대미지를 다시 발동합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/melusine/Skill_Special_Backwards.png" alt="역류" data-alt-ko="역류" data-alt-en="Backwash" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="역류" data-en="Backwash">역류</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 끝나면 각각 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|65|80|95&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;65&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;95&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히는 파도가 3회 추가로 돌아옵니다." data-html-en="When SPECIAL ends, add 3 additional waves that travel backwards and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;50|65|80|95&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;65&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;95&lt;/span&gt;&lt;/span&gt;% damage each">특수 능력이 끝나면 각각 <span class="rv-group" data-values="50|65|80|95"><span class="rv-0">50</span>/<span class="rv-1">65</span>/<span class="rv-2">80</span>/<span class="rv-3">95</span></span>%의 대미지를 입히는 파도가 3회 추가로 돌아옵니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/melusine/Skill_Power_Chill.png" alt="차디찬 물보라" data-alt-ko="차디찬 물보라" data-alt-en="Freezing Splash" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="차디찬 물보라" data-en="Freezing Splash">차디찬 물보라</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 시 적중한 모든 적에게 빙결 효과가 적용되며 범위가 &lt;span class=&quot;rv-group&quot; data-values=&quot;15|20|25|30&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;30&lt;/span&gt;&lt;/span&gt;% 넓어집니다." data-html-en="POWER applies CHILLED to all enemies hit and gains +&lt;span class=&quot;rv-group&quot; data-values=&quot;15|20|25|30&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;30&lt;/span&gt;&lt;/span&gt;% range">파워 능력 사용 시 적중한 모든 적에게 빙결 효과가 적용되며 범위가 <span class="rv-group" data-values="15|20|25|30"><span class="rv-0">15</span>/<span class="rv-1">20</span>/<span class="rv-2">25</span>/<span class="rv-3">30</span></span>% 넓어집니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/melusine/Skill_Special_Large_Waves.png" alt="해일" data-alt-ko="해일" data-alt-en="Tidal Wave" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="해일" data-en="Tidal Wave">해일</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 파도의 너비와 지속 시간이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="SPECIAL&amp;#x27;s waves are &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% wider and longer">특수 능력 파도의 너비와 지속 시간이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/melusine/Skill_Attack_Amplifies.png" alt="잠수 공격" data-alt-ko="잠수 공격" data-alt-en="Submerging Attack" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="잠수 공격" data-en="Submerging Attack">잠수 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="적중하는 적마다 공격 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|9|10|11&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;11&lt;/span&gt;&lt;/span&gt;%씩 추가됩니다(최대 6회 적중, &lt;span class=&quot;rv-group&quot; data-values=&quot;48|54|60|66&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;54&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;66&lt;/span&gt;&lt;/span&gt;% 추가).
+멜루신에 대미지를 입히거나 노래 태세가 해제되면 초기화됩니다." data-html-en="ATTACK damage increases by &lt;span class=&quot;rv-group&quot; data-values=&quot;8|9|10|11&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;11&lt;/span&gt;&lt;/span&gt;% for each enemy hit (up to 6 hits, +&lt;span class=&quot;rv-group&quot; data-values=&quot;48|54|60|66&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;54&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;66&lt;/span&gt;&lt;/span&gt;%)
+Resets if Melusine takes damage or exits SING STANCE">적중하는 적마다 공격 대미지가 <span class="rv-group" data-values="8|9|10|11"><span class="rv-0">8</span>/<span class="rv-1">9</span>/<span class="rv-2">10</span>/<span class="rv-3">11</span></span>%씩 추가됩니다(최대 6회 적중, <span class="rv-group" data-values="48|54|60|66"><span class="rv-0">48</span>/<span class="rv-1">54</span>/<span class="rv-2">60</span>/<span class="rv-3">66</span></span>% 추가).
+멜루신에 대미지를 입히거나 노래 태세가 해제되면 초기화됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/melusine/Skill_Power_Geyser.png" alt="온천" data-alt-ko="온천" data-alt-en="Geyser" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="온천" data-en="Geyser">온천</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력의 중심부 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="POWER deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% damage at its center">파워 능력의 중심부 대미지가 <span class="rv-group" data-values="50|60|70|80"><span class="rv-0">50</span>/<span class="rv-1">60</span>/<span class="rv-2">70</span>/<span class="rv-3">80</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,defense">
+            <img src="/assets/melusine/Skill_Defense_Improve_Special.png" alt="물의 교감" data-alt-ko="물의 교감" data-alt-en="Water Communion" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="물의 교감" data-en="Water Communion">물의 교감</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 특수 능력의 재사용 대기 시간이 초기화되며 3초 이내에 다음 특수 능력 사용 시 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="DEFENSE removes SPECIAL&amp;#x27;s cooldown and increases next SPECIAL&amp;#x27;s damage within 3 seconds by +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%">방어 시 특수 능력의 재사용 대기 시간이 초기화되며 3초 이내에 다음 특수 능력 사용 시 대미지가 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/melusine/Skill_Passive_Heal_In_Combat.png" alt="편안한 기운" data-alt-ko="편안한 기운" data-alt-en="Soothing Presence" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="편안한 기운" data-en="Soothing Presence">편안한 기운</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="전투 중 5초마다 유효 영역 내 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;만큼 회복시킵니다." data-html-en="When in combat, passively heal &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; Hit Points for all Heroes in the area every 5 seconds">전투 중 5초마다 유효 영역 내 모든 영웅의 체력을 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>만큼 회복시킵니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/melusine/Skill_Defense_Deals_Damage.png" alt="서슬 꼬리" data-alt-ko="서슬 꼬리" data-alt-en="Razor Tail" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="서슬 꼬리" data-en="Razor Tail">서슬 꼬리</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 시 멜루신의 꼬리가 뻗어 나가며 공격 능력의 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="DEFENSE makes Melusine strike with her tail, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% of ATTACK damage">방어 사용 시 멜루신의 꼬리가 뻗어 나가며 공격 능력의 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/melusine/Skill_Attack_Speed.png" alt="도깨비불 쇄도" data-alt-ko="도깨비불 쇄도" data-alt-en="Wisp Surge" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="도깨비불 쇄도" data-en="Wisp Surge">도깨비불 쇄도</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 사용 후 3초 동안 공격 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="After casting SPECIAL, gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% ATTACK SPEED for 3 seconds">특수 능력 사용 후 3초 동안 공격 속도가 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/melusine/Skill_Passive_Detonation.png" alt="마지막 일격" data-alt-ko="마지막 일격" data-alt-en="Final Burst" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="마지막 일격" data-en="Final Burst">마지막 일격</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="도깨비불의 공격이 3회 이상 명중하면, 사라지기 전에 폭발하면서 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="After 3 successful attacks, WISP explodes when it disappears, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; area damage">도깨비불의 공격이 3회 이상 명중하면, 사라지기 전에 폭발하면서 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special,trait">
+            <img src="/assets/melusine/Skill_Special_Growth.png" alt="침수" data-alt-ko="침수" data-alt-en="Waterlogging" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="침수" data-en="Waterlogging">침수</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="도깨비불이 특수 능력의 파동에 닿을 때마다 2 성장 충전을 획득합니다(최대 12 충전).
+충전 횟수마다 공격으로 입히는 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다. 공격 시 충전 횟수를 소비합니다." data-html-en="WISP gains 2 growth charges for each wave of SPECIAL that hits it (up to a maximum of 12 charges)
+Each charge increases the damage of the ATTACK by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%, with each ATTACK consuming one charge">도깨비불이 특수 능력의 파동에 닿을 때마다 2 성장 충전을 획득합니다(최대 12 충전).
+충전 횟수마다 공격으로 입히는 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다. 공격 시 충전 횟수를 소비합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/melusine/Skill_Trait_Armor.png" alt="빛나는 비늘" data-alt-ko="빛나는 비늘" data-alt-en="Shimmering Scales" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="빛나는 비늘" data-en="Shimmering Scales">빛나는 비늘</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="노래 태세에서 멜루신(이)가 매초 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|12|16|20&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;20&lt;/span&gt;&lt;/span&gt;의 임시 방어력을 획득합니다(최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;)." data-html-en="In SING STANCE, Melusine gains temporary +&lt;span class=&quot;rv-group&quot; data-values=&quot;8|12|16|20&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;20&lt;/span&gt;&lt;/span&gt; ARMOR every second, up to a maximum of &lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;">노래 태세에서 멜루신(이)가 매초 <span class="rv-group" data-values="8|12|16|20"><span class="rv-0">8</span>/<span class="rv-1">12</span>/<span class="rv-2">16</span>/<span class="rv-3">20</span></span>의 임시 방어력을 획득합니다(최대 <span class="rv-group" data-values="40|60|80|100"><span class="rv-0">40</span>/<span class="rv-1">60</span>/<span class="rv-2">80</span>/<span class="rv-3">100</span></span>).</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/melusine/Skill_Passive_Auto_Wisp.png" alt="도깨비불의 인내" data-alt-ko="도깨비불의 인내" data-alt-en="Enduring Wisp" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="도깨비불의 인내" data-en="Enduring Wisp">도깨비불의 인내</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="멜루신(이)가 노래 태세를 중단해도 도깨비불이 즉시 사라지지 않습니다. 도깨비불은 주변 적을 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;회 자동 공격한 후 사라집니다." data-html-en="When Melusine leaves the SING STANCE, WISP remains active and automatically attacks surrounding enemies up to &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; times before then disappearing">멜루신(이)가 노래 태세를 중단해도 도깨비불이 즉시 사라지지 않습니다. 도깨비불은 주변 적을 최대 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>회 자동 공격한 후 사라집니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/melusine/Ability_Melusine_Ultimate_1.png" alt="물폭탄" data-alt-ko="물폭탄" data-alt-en="Water Bomb" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="물폭탄" data-en="Water Bomb">물폭탄</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="움직일 수 있는 구체 안에서 순간 이동하다가 거대한 물보라를 일으키면서 근처의 모든 적에게 상당한 대미지를 입힙니다" data-html-en="Warp into a movable water sphere then release a giant splash, dealing huge damage to all nearby enemies">움직일 수 있는 구체 안에서 순간 이동하다가 거대한 물보라를 일으키면서 근처의 모든 적에게 상당한 대미지를 입힙니다</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/melusine/Ability_Melusine_Ultimate_2.png" alt="도깨비불 발레" data-alt-ko="도깨비불 발레" data-alt-en="Wisp Ballet" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="도깨비불 발레" data-en="Wisp Ballet">도깨비불 발레</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="정신 집중을 통해 여러 개의 도깨비불을 소환합니다. 도깨비불은 자율적으로 움직이며 근처의 모든 적을 추적하여 공격합니다" data-html-en="Channel several autonomous WISPS that track and attack all nearby enemies">정신 집중을 통해 여러 개의 도깨비불을 소환합니다. 도깨비불은 자율적으로 움직이며 근처의 모든 적을 추적하여 공격합니다</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/melusine/Skill_Ultimate_1_Vortex.png" alt="소용돌이 폭탄" data-alt-ko="소용돌이 폭탄" data-alt-en="Vortex Bomb" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="소용돌이 폭탄" data-en="Vortex Bomb">소용돌이 폭탄</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기의 물 구체가 주변 적을 끌어들이며 적중당한 적에게 초당 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="ULTIMATE&amp;#x27;s water sphere attracts nearby enemies and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage per second to enemies hit">궁극기의 물 구체가 주변 적을 끌어들이며 적중당한 적에게 초당 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/melusine/Skill_Ultimate_1_Heal.png" alt="치유의 작렬" data-alt-ko="치유의 작렬" data-alt-en="Healing Blast" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="치유의 작렬" data-en="Healing Blast">치유의 작렬</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 폭발이 주위 모든 영웅을 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; 치유하고 재생을 +5 증가시킵니다." data-html-en="ULTIMATE explosion restores &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; health to all Heroes around and grants them REGENERATION +5">궁극기 폭발이 주위 모든 영웅을 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span> 치유하고 재생을 +5 증가시킵니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/melusine/Skill_Ultimate_2_Spawn_More.png" alt="크레센도" data-alt-ko="크레센도" data-alt-en="Crescendo" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="크레센도" data-en="Crescendo">크레센도</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 발동 중인 동안, 멜루신이 도깨비불을 서서히 추가로 소환합니다. 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;마리까지 소환됩니다." data-html-en="While ULTIMATE is channeled, Melusine gradually summons up to &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; additional WISPS">궁극기가 발동 중인 동안, 멜루신이 도깨비불을 서서히 추가로 소환합니다. 최대 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>마리까지 소환됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/melusine/Skill_Ultimate_2_Sing_Stance_Wisp.png" alt="함축된 노래" data-alt-ko="함축된 노래" data-alt-en="Overtone Singing" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="함축된 노래" data-en="Overtone Singing">함축된 노래</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="노래 태세 진입 시 멜루신이 자율적으로 행동하는 궁극기 도깨비불을 추가로 불러내 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="When entering SING STANCE, Melusine casts an additional ULTIMATE autonomous WISP that deals &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">노래 태세 진입 시 멜루신이 자율적으로 행동하는 궁극기 도깨비불을 추가로 불러내 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

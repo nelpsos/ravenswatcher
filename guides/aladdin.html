@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="알라딘 특성 도감 | Ravenswatcher" data-title-en="Aladdin Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>알라딘 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 알라딘 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/aladdin.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="알라딘 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 알라딘 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/aladdin.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="알라딘" data-en="Aladdin">알라딘</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/aladdin/portrait.webp" alt="알라딘" data-alt-ko="알라딘" data-alt-en="Aladdin" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="알라딘" data-en="Aladdin">알라딘</h1>
+            <a class="fancy-link" href="/characters/aladdin">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="알라딘 빌더" data-en="Aladdin Builder">알라딘 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/aladdin/Skill_Trait_Extra_Wish.png" alt="지니야의 선물" data-alt-ko="지니야의 선물" data-alt-en="Jinniya&#x27;s Gift" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="지니야의 선물" data-en="Jinniya&#x27;s Gift">지니야의 선물</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성이 1 충전됩니다.
+향후 희귀 이상의 특성을 획득할 확률이 &lt;span class=&quot;rv-group&quot; data-values=&quot;15|25|35|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Gain +1 TRAIT charge
+Future Talents have a +&lt;span class=&quot;rv-group&quot; data-values=&quot;15|25|35|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;% chance of being Rare or above">특성이 1 충전됩니다.
+향후 희귀 이상의 특성을 획득할 확률이 <span class="rv-group" data-values="15|25|35|45"><span class="rv-0">15</span>/<span class="rv-1">25</span>/<span class="rv-2">35</span>/<span class="rv-3">45</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,defense,trait">
+            <img src="/assets/aladdin/Skill_Trait_Special_Quest.png" alt="공중 포착" data-alt-ko="공중 포착" data-alt-en="Aerial Catch" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="공중 포착" data-en="Aerial Catch">공중 포착</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x15): 특수 능력이 적에게 적중한 후 방어 중에 특수 능력 칼날을 회수하면 2의 방어력이 추가로 부여됩니다.
+완료: 다시 반복하면 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;의 보호막이 6초 동안 근처의 모든 영웅에 부여됩니다." data-html-en="Quest (x15): After they hit an enemy, retrieving SPECIAL&amp;#x27;s blades during DEFENSE grants +2 ARMOR
+Complete: Doing it again grants &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; SHIELD to all nearby Heroes for 6 seconds">퀘스트(x15): 특수 능력이 적에게 적중한 후 방어 중에 특수 능력 칼날을 회수하면 2의 방어력이 추가로 부여됩니다.
+완료: 다시 반복하면 <span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span>의 보호막이 6초 동안 근처의 모든 영웅에 부여됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/aladdin/Skill_Power_Quest.png" alt="진의 권능" data-alt-ko="진의 권능" data-alt-en="Jinn&#x27;s Might" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="진의 권능" data-en="Jinn&#x27;s Might">진의 권능</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x20): 최대로 충전한 파워 능력이 적에게 적중하면 0.5의 대미지가 추가로 부여됩니다.
+완료: 충전한 파워 능력의 보너스 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Quest (x20): Hitting an enemy with POWER at maximum charge grants +0.5 DMG
+Complete: Increases POWER&amp;#x27;s bonus damage from charge by &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%">퀘스트(x20): 최대로 충전한 파워 능력이 적에게 적중하면 0.5의 대미지가 추가로 부여됩니다.
+완료: 충전한 파워 능력의 보너스 대미지가 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,defense,trait">
+            <img src="/assets/aladdin/Skill_Trait_Fourth_Wish.png" alt="전능의 소원" data-alt-ko="전능의 소원" data-alt-en="Wish of Omnipotence" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="전능의 소원" data-en="Wish of Omnipotence">전능의 소원</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="소원을 시전하면 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;초 동안 주위의 모든 영웅에게 전능을 부여합니다.
+전능의 지속시간 동안 영웅의 파워, 특수 능력, 방어의 재사용 대기 시간이 0.5초가 됩니다." data-html-en="Casting wishes grant OMNIPOTENCE to all nearby Heroes for &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; seconds
+During OMNIPOTENCE, Heroes POWER, SPECIAL and DEFENSE have a 0.5 second(s) cooldown">소원을 시전하면 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>초 동안 주위의 모든 영웅에게 전능을 부여합니다.
+전능의 지속시간 동안 영웅의 파워, 특수 능력, 방어의 재사용 대기 시간이 0.5초가 됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/aladdin/Skill_Attack_No_Weapon.png" alt="슬라이드 공격" data-alt-ko="슬라이드 공격" data-alt-en="Slide Attack" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="슬라이드 공격" data-en="Slide Attack">슬라이드 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="칼날이 날아가는 중에 공격하면 미끄러지면서 경로에서 공격 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%에 해당하는 추가 대미지를 입힙니다." data-html-en="Using ATTACK while the blades are flying makes you slide and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% of ATTACK&amp;#x27;s damage along the path">칼날이 날아가는 중에 공격하면 미끄러지면서 경로에서 공격 대미지의 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%에 해당하는 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/aladdin/Skill_Attack_wide.png" alt="파편 칼날" data-alt-ko="파편 칼날" data-alt-en="Shard Blades" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="파편 칼날" data-en="Shard Blades">파편 칼날</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="칼날에 마법 부여가 활성화된 동안, 공격의 범위가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가하고 대미지가 20% 증가합니다." data-html-en="While ENCHANTMENT is active on blades, ATTACKS have their range increased by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% and deal +20% damage">칼날에 마법 부여가 활성화된 동안, 공격의 범위가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가하고 대미지가 20% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense,dash">
+            <img src="/assets/aladdin/Skill_Defense_Dash.png" alt="공중 돌진" data-alt-ko="공중 돌진" data-alt-en="Air Dash" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="공중 돌진" data-en="Air Dash">공중 돌진</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어를 사용하여 공중에 떠 있는 동안 돌진을 발동할 수 있습니다.
+공중 돌진 시 공격 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 동안 15% 증가합니다." data-html-en="DASH can be triggered during DEFENSE&amp;#x27;s air time
+Doing so increases ATTACK speed by 15% for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; second(s)">방어를 사용하여 공중에 떠 있는 동안 돌진을 발동할 수 있습니다.
+공중 돌진 시 공격 속도가 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 동안 15% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/aladdin/Skill_Power_Multi_Hit.png" alt="진의 분노" data-alt-ko="진의 분노" data-alt-en="Jinn&#x27;s Fury" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="진의 분노" data-en="Jinn&#x27;s Fury">진의 분노</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 시 각각 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|45|50|55&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;55&lt;/span&gt;&lt;/span&gt;%의 대미지로 3회 공격합니다." data-html-en="POWER strikes 3 times, each one dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|45|50|55&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;55&lt;/span&gt;&lt;/span&gt;% damage">파워 능력 사용 시 각각 <span class="rv-group" data-values="40|45|50|55"><span class="rv-0">40</span>/<span class="rv-1">45</span>/<span class="rv-2">50</span>/<span class="rv-3">55</span></span>%의 대미지로 3회 공격합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/aladdin/Skill_Special_Healing.png" alt="치유의 칼날" data-alt-ko="치유의 칼날" data-alt-en="Healing Blades" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="치유의 칼날" data-en="Healing Blades">치유의 칼날</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 칼날을 회수하면 적에게 적중된 횟수에 따라 근처의 모든 영웅을 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;7|9|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt;의 체력까지 치유합니다." data-html-en="When retrieved, SPECIAL&amp;#x27;s blades heal all Heroes nearby for each enemy hit, up to &lt;span class=&quot;rv-group&quot; data-values=&quot;7|9|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt; Health">특수 능력 칼날을 회수하면 적에게 적중된 횟수에 따라 근처의 모든 영웅을 최대 <span class="rv-group" data-values="7|9|10|12"><span class="rv-0">7</span>/<span class="rv-1">9</span>/<span class="rv-2">10</span>/<span class="rv-3">12</span></span>의 체력까지 치유합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/aladdin/Skill_Passive_Energy.png" alt="놀라운 마법 부여" data-alt-ko="놀라운 마법 부여" data-alt-en="Major Enchantment" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="놀라운 마법 부여" data-en="Major Enchantment">놀라운 마법 부여</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격하고 있지 않을 때, &lt;span class=&quot;rv-group&quot; data-values=&quot;3|2.5|2.25|2&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;2.25&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;2&lt;/span&gt;&lt;/span&gt;초마다 자동으로 1개의 마법 부여 포인트를 생성합니다." data-html-en="While NOT using ATTACK, passively generate 1 ENCHANTMENT points every &lt;span class=&quot;rv-group&quot; data-values=&quot;3|2.5|2.25|2&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;2.25&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;2&lt;/span&gt;&lt;/span&gt; seconds">공격하고 있지 않을 때, <span class="rv-group" data-values="3|2.5|2.25|2"><span class="rv-0">3</span>/<span class="rv-1">2.5</span>/<span class="rv-2">2.25</span>/<span class="rv-3">2</span></span>초마다 자동으로 1개의 마법 부여 포인트를 생성합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/aladdin/Skill_Special_Retrieved_AOE.png" alt="스펙트럴 블레이드" data-alt-ko="스펙트럴 블레이드" data-alt-en="Spectral Blades" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="스펙트럴 블레이드" data-en="Spectral Blades">스펙트럴 블레이드</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력의 칼날이 알라딘에게 돌아가기 전에 회수하면 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;44|55|66|77&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;44&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;66&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;77&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 줄 수 있는 연속 공격이 시작됩니다." data-html-en="Retrieving SPECIAL&amp;#x27;s blades before they return to Aladdin triggers a flurry of attacks that can deal up to &lt;span class=&quot;rv-group&quot; data-values=&quot;44|55|66|77&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;44&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;66&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;77&lt;/span&gt;&lt;/span&gt; area damage">특수 능력의 칼날이 알라딘에게 돌아가기 전에 회수하면 최대 <span class="rv-group" data-values="44|55|66|77"><span class="rv-0">44</span>/<span class="rv-1">55</span>/<span class="rv-2">66</span>/<span class="rv-3">77</span></span>의 광역 대미지를 줄 수 있는 연속 공격이 시작됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,dash">
+            <img src="/assets/aladdin/Skill_Dash_After_Power.png" alt="진 돌진" data-alt-ko="진 돌진" data-alt-en="Jinn Charge" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="진 돌진" data-en="Jinn Charge">진 돌진</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 능력은 파워 능력이 진을 소환하여 적을 뚫고 돌진하고 &lt;span class=&quot;rv-group&quot; data-values=&quot;25|31|37|43&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;31&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;37&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;43&lt;/span&gt;&lt;/span&gt; 대미지를 처리한 후 사용됩니다." data-html-en="DASH used after POWER summons the Jinn to charge through enemies and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;25|31|37|43&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;31&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;37&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;43&lt;/span&gt;&lt;/span&gt; damage">돌진 능력은 파워 능력이 진을 소환하여 적을 뚫고 돌진하고 <span class="rv-group" data-values="25|31|37|43"><span class="rv-0">25</span>/<span class="rv-1">31</span>/<span class="rv-2">37</span>/<span class="rv-3">43</span></span> 대미지를 처리한 후 사용됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/aladdin/Skill_Attack_Dive.png" alt="급강하" data-alt-ko="급강하" data-alt-en="Dive" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="급강하" data-en="Dive">급강하</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 점프 중에 공격하면 알라딘의 급강하 기술이 발동하면서 주위에 공격 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="Using ATTACK during DEFENSE&amp;#x27;s jump makes Aladdin dive to the ground, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% of ATTACK&amp;#x27;s damage all around">방어 점프 중에 공격하면 알라딘의 급강하 기술이 발동하면서 주위에 공격 대미지의 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special,trait">
+            <img src="/assets/aladdin/Skill_Attack_Flurry.png" alt="회전 공격" data-alt-ko="회전 공격" data-alt-en="Spinning Strikes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="회전 공격" data-en="Spinning Strikes">회전 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력의 칼날을 회수한 다음 2초 이내 공격 시 2회 회전하면서(마법 부여 사용 시 2배 회전) &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;%의 추가 대미지를 입힙니다." data-html-en="After retrieving SPECIAL&amp;#x27;s blades, next ATTACK within 2 second(s) spins 2 times (twice as many with ENCHANTMENT) and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;% damage">특수 능력의 칼날을 회수한 다음 2초 이내 공격 시 2회 회전하면서(마법 부여 사용 시 2배 회전) <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>%의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/aladdin/Skill_Defense_Energy.png" alt="아크로바틱" data-alt-ko="아크로바틱" data-alt-en="Acrobatics" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="아크로바틱" data-en="Acrobatics">아크로바틱</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 중에 적을 통과할 때마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;의 마법 부여 포인트를 얻습니다." data-html-en="Each enemy passed during DEFENSE grants &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; ENCHANTMENT points">방어 중에 적을 통과할 때마다 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>의 마법 부여 포인트를 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special">
+            <img src="/assets/aladdin/Skill_Power_Blades.png" alt="진검 공격" data-alt-ko="진검 공격" data-alt-en="Swordjinn" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="진검 공격" data-en="Swordjinn">진검 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 시 진이 특수 능력 칼날을 받아서 더 넓은 범위를 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|120|140|160&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;140&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;160&lt;/span&gt;&lt;/span&gt;%의 대미지로 공격할 수 있습니다." data-html-en="POWER Jinn can catch SPECIAL&amp;#x27;s blades and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;80|120|140|160&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;140&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;160&lt;/span&gt;&lt;/span&gt;% damage in a wider range">파워 능력 시 진이 특수 능력 칼날을 받아서 더 넓은 범위를 <span class="rv-group" data-values="80|120|140|160"><span class="rv-0">80</span>/<span class="rv-1">120</span>/<span class="rv-2">140</span>/<span class="rv-3">160</span></span>%의 대미지로 공격할 수 있습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait,dash">
+            <img src="/assets/aladdin/Skill_Dash_Attack.png" alt="도약의 일격" data-alt-ko="도약의 일격" data-alt-en="Leaping Strike" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="도약의 일격" data-en="Leaping Strike">도약의 일격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 직후에 공격 사용 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히고 마법 부여가 적용된 공격을 2회 가합니다." data-html-en="ATTACK used right after DASH deals &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;% damages and strikes twice with ENCHANTMENT">돌진 직후에 공격 사용 시 <span class="rv-group" data-values="200|250|300|350"><span class="rv-0">200</span>/<span class="rv-1">250</span>/<span class="rv-2">300</span>/<span class="rv-3">350</span></span>%의 대미지를 입히고 마법 부여가 적용된 공격을 2회 가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/aladdin/Skill_Defense_Tornado.png" alt="회오리 도약" data-alt-ko="회오리 도약" data-alt-en="Tornado Jump" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="회오리 도약" data-en="Tornado Jump">회오리 도약</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 전방 알라딘 방향으로 이동하는 회오리를 일으켜 1초마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다. 4초 동안 지속됩니다." data-html-en="DEFENSE casts a tornado that moves toward Aladdin and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage per second for 4 seconds">방어 시 전방 알라딘 방향으로 이동하는 회오리를 일으켜 1초마다 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 대미지를 입힙니다. 4초 동안 지속됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/aladdin/Skill_Special_Vacuum.png" alt="모래 폭풍" data-alt-ko="모래 폭풍" data-alt-en="Sand Vortex" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="모래 폭풍" data-en="Sand Vortex">모래 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력의 칼날이 정지해 있는 동안 주변의 적들을 끌어당깁니다.
+특수 능력의 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="SPECIAL&amp;#x27;s blades, when stationary, pull in enemies around them
+SPECIAL deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">특수 능력의 칼날이 정지해 있는 동안 주변의 적들을 끌어당깁니다.
+특수 능력의 대미지가 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/aladdin/Skill_Attack_Spawn_DS.png" alt="꿈의 신월도" data-alt-ko="꿈의 신월도" data-alt-en="Dream Scimitars" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="꿈의 신월도" data-en="Dream Scimitars">꿈의 신월도</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="칼날에 마법 부여가 활성화된 동안, 공격이 적에게 적중 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 확률로 알라딘 꿈의 파편을 얻습니다." data-html-en="While ENCHANTMENT is active on blades, ATTACK has a &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% chance of earning Aladdin a Dream Shard upon enemy hit">칼날에 마법 부여가 활성화된 동안, 공격이 적에게 적중 시 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 확률로 알라딘 꿈의 파편을 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,trait">
+            <img src="/assets/aladdin/Skill_Power_Energy.png" alt="마법사 지니" data-alt-ko="마법사 지니" data-alt-en="Enchanted Jinn" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="마법사 지니" data-en="Enchanted Jinn">마법사 지니</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력으로 최대 5의 마법 부여 포인트를 소비합니다. 포인트당 치명타 확률이 10% 증가합니다.
+최대 마법 부여 포인트가 &lt;span class=&quot;rv-group&quot; data-values=&quot;5|10|15|20&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;20&lt;/span&gt;&lt;/span&gt; 증가합니다." data-html-en="POWER can consume up to 5 ENCHANTMENT points to increase its Crit Chance by 10% per point
+The maximum number of ENCHANTMENT points is increased by &lt;span class=&quot;rv-group&quot; data-values=&quot;5|10|15|20&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;20&lt;/span&gt;&lt;/span&gt;">파워 능력으로 최대 5의 마법 부여 포인트를 소비합니다. 포인트당 치명타 확률이 10% 증가합니다.
+최대 마법 부여 포인트가 <span class="rv-group" data-values="5|10|15|20"><span class="rv-0">5</span>/<span class="rv-1">10</span>/<span class="rv-2">15</span>/<span class="rv-3">20</span></span> 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/aladdin/Skill_Passive_Extra_MO.png" alt="도둑의 왕" data-alt-ko="도둑의 왕" data-alt-en="Master Thief" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="도둑의 왕" data-en="Master Thief">도둑의 왕</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="일반, 희귀, 에픽 마법 물체를 선택할 때마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;%의 확률로 해당 물체의 복사본을 획득합니다." data-html-en="Whenever you choose a Common, Rare or Epic Magical Object, you have a &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% chance to get another copy of it">일반, 희귀, 에픽 마법 물체를 선택할 때마다 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%/<span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%/<span class="rv-group" data-values="10|12|14|16"><span class="rv-0">10</span>/<span class="rv-1">12</span>/<span class="rv-2">14</span>/<span class="rv-3">16</span></span>%의 확률로 해당 물체의 복사본을 획득합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/aladdin/Ability_Aladdin_Ultimate_1.png" alt="꿈꾸는 소원" data-alt-ko="꿈꾸는 소원" data-alt-en="Dream Wish" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="꿈꾸는 소원" data-en="Dream Wish">꿈꾸는 소원</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="꿈의 파편 150개를 소비하여 특성을 추가로 충전합니다." data-html-en="Consume 150 Dream Shards to earn an additional TRAIT charge">꿈의 파편 150개를 소비하여 특성을 추가로 충전합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/aladdin/Ability_Aladdin_Ultimate_2.png" alt="마법의 양탄자" data-alt-ko="마법의 양탄자" data-alt-en="Magic Carpet" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="마법의 양탄자" data-en="Magic Carpet">마법의 양탄자</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="마법의 양탄자를 타고 무형 상태가 되며 통과한 적에게 대미지를 입힙니다" data-html-en="Ride the Magic Carpet, turning INTANGIBLE and dealing damage to enemies passed">마법의 양탄자를 타고 무형 상태가 되며 통과한 적에게 대미지를 입힙니다</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power,special,defense,trait,ultimate">
+            <img src="/assets/aladdin/Skill_Ultimate_1_Better_Wish.png" alt="경이로운 소원" data-alt-ko="경이로운 소원" data-alt-en="Wondrous Wishes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="경이로운 소원" data-en="Wondrous Wishes">경이로운 소원</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="모든 소원이 강화됩니다.
+파워: 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|75|100|125&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;125&lt;/span&gt;&lt;/span&gt;% 증가합니다.
+특수: &lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% 일정 확률로 소모품을 2개 생성합니다.
+방어: &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;%의 보호막을 얻습니다." data-html-en="All wishes are improved:
+POWER: deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;50|75|100|125&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;125&lt;/span&gt;&lt;/span&gt;% damage
+SPECIAL: &lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% chance to generate 2 consumables
+DEFENSE: +&lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;% SHIELD gained">모든 소원이 강화됩니다.
+파워: 대미지가 <span class="rv-group" data-values="50|75|100|125"><span class="rv-0">50</span>/<span class="rv-1">75</span>/<span class="rv-2">100</span>/<span class="rv-3">125</span></span>% 증가합니다.
+특수: <span class="rv-group" data-values="40|60|80|100"><span class="rv-0">40</span>/<span class="rv-1">60</span>/<span class="rv-2">80</span>/<span class="rv-3">100</span></span>% 일정 확률로 소모품을 2개 생성합니다.
+방어: <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>%의 보호막을 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/aladdin/Skill_Ultimate_1_More_Wish.png" alt="무한한 소원" data-alt-ko="무한한 소원" data-alt-en="Infinite Wishes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="무한한 소원" data-en="Infinite Wishes">무한한 소원</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성이 +3 충전됩니다.
+궁극기의 꿈의 파편 소모량이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|30|40|50&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;50&lt;/span&gt;&lt;/span&gt;% 감소합니다." data-html-en="Gain +3 TRAIT charges
+Dream Shards cost for ULTIMATE is reduced by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|30|40|50&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;50&lt;/span&gt;&lt;/span&gt;%">특성이 +3 충전됩니다.
+궁극기의 꿈의 파편 소모량이 <span class="rv-group" data-values="20|30|40|50"><span class="rv-0">20</span>/<span class="rv-1">30</span>/<span class="rv-2">40</span>/<span class="rv-3">50</span></span>% 감소합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/aladdin/Skill_Ultimate_2_Carpet_DS.png" alt="꿈의 활보" data-alt-ko="꿈의 활보" data-alt-en="Dream Stride" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="꿈의 활보" data-en="Dream Stride">꿈의 활보</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 적에게 명중할 때마다 알라딘이 꿈의 파편 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;개를 얻습니다.
+궁극기가 적에게 명중하지 않은 경우 재사용 대기 시간이 적용되지 않습니다." data-html-en="Each time ULTIMATE hits an enemy, Aladdin gains &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; Dream Shards
+ULTIMATE has no cooldown if no enemies are hit">궁극기가 적에게 명중할 때마다 알라딘이 꿈의 파편 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>개를 얻습니다.
+궁극기가 적에게 명중하지 않은 경우 재사용 대기 시간이 적용되지 않습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash,ultimate">
+            <img src="/assets/aladdin/Skill_Ultimate_2_Carpet_Dash.png" alt="빠른 비행" data-alt-ko="빠른 비행" data-alt-en="Quick Ride" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="빠른 비행" data-en="Quick Ride">빠른 비행</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 시 마법의 양탄자를 사용해 통과한 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다. 최대 1.0초 동안 유지할 수 있습니다." data-html-en="DASH uses Magic Carpet to deal &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage to enemies passed and can be held for up to 1.0 second(s)">돌진 시 마법의 양탄자를 사용해 통과한 적에게 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 대미지를 입힙니다. 최대 1.0초 동안 유지할 수 있습니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

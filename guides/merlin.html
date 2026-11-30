@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="멀린 특성 도감 | Ravenswatcher" data-title-en="Merlin Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>멀린 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 멀린 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/merlin.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="멀린 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 멀린 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/merlin.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="멀린" data-en="Merlin">멀린</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/merlin/portrait.webp" alt="멀린" data-alt-ko="멀린" data-alt-en="Merlin" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="멀린" data-en="Merlin">멀린</h1>
+            <a class="fancy-link" href="/characters/merlin">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="멀린 빌더" data-en="Merlin Builder">멀린 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/merlin/s_1.png" alt="점성술" data-alt-ko="점성술" data-alt-en="Astrology" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="점성술" data-en="Astrology">점성술</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="운명의 별 +3개를 획득합니다.
+향후 획득하는 특성이 희귀 이상일 확률이 +&lt;span class=&quot;rv-group&quot; data-values=&quot;15|25|35|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Gain +3 Star(s) of Fate
+Future Talents have a +&lt;span class=&quot;rv-group&quot; data-values=&quot;15|25|35|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;% chance of being Rare or above">운명의 별 +3개를 획득합니다.
+향후 획득하는 특성이 희귀 이상일 확률이 +<span class="rv-group" data-values="15|25|35|45"><span class="rv-0">15</span>/<span class="rv-1">25</span>/<span class="rv-2">35</span>/<span class="rv-3">45</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/merlin/s_2.png" alt="룬의 힘" data-alt-ko="룬의 힘" data-alt-en="Runic Might" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="룬의 힘" data-en="Runic Might">룬의 힘</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x20): 전투 중 권능 룬 3개를 소모하는 주문을 시전할 때마다 대미지가 +0.5 증가합니다.
+완료: 이 행동을 두 번째로 수행하면 시전한 주문의 치명타 확률이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Quest (x20): In combat, casting a Spell that consumes 3 runes of POTENCY earns +0.5 DMG
+Complete: Repeating this action makes the Spell cast gain &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% Crit Chance">퀘스트 (x20): 전투 중 권능 룬 3개를 소모하는 주문을 시전할 때마다 대미지가 +0.5 증가합니다.
+완료: 이 행동을 두 번째로 수행하면 시전한 주문의 치명타 확률이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/merlin/s_3.png" alt="영원한 꿈" data-alt-ko="영원한 꿈" data-alt-en="Eternal Dream" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="영원한 꿈" data-en="Eternal Dream">영원한 꿈</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="멀린이 서로 다른 주문을 9가지 시전할 때마다 꿈의 파편을 &lt;span class=&quot;rv-group&quot; data-values=&quot;30|40|50|60&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;60&lt;/span&gt;&lt;/span&gt;개 얻습니다.
+안전지대나 챕터 보스전 중에는 작동하지 않습니다." data-html-en="Each time Merlin casts his nine different Spells, he gains &lt;span class=&quot;rv-group&quot; data-values=&quot;30|40|50|60&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;60&lt;/span&gt;&lt;/span&gt; Dream Shards
+Does not work within a Safe Zone or during Chapter Boss fights">멀린이 서로 다른 주문을 9가지 시전할 때마다 꿈의 파편을 <span class="rv-group" data-values="30|40|50|60"><span class="rv-0">30</span>/<span class="rv-1">40</span>/<span class="rv-2">50</span>/<span class="rv-3">60</span></span>개 얻습니다.
+안전지대나 챕터 보스전 중에는 작동하지 않습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/merlin/s_4.png" alt="삼위일체" data-alt-ko="삼위일체" data-alt-en="Trinity" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="삼위일체" data-en="Trinity">삼위일체</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x3): 엑스칼리버, 성배 또는 시간의 수호자 모래시계를 수집하여 운명의 별 +2개를 획득하세요.
+완료: 특성 충전 횟수 +1을 획득하고 모든 치명타 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Quest (x3): Collect Excalibur, the Holy Grail or Father Time&amp;#x27;s Hourglass to gain +2 Star(s) of Fate
+Complete: Gain +1 TRAIT charge and all critical damage will increase by &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%">퀘스트 (x3): 엑스칼리버, 성배 또는 시간의 수호자 모래시계를 수집하여 운명의 별 +2개를 획득하세요.
+완료: 특성 충전 횟수 +1을 획득하고 모든 치명타 대미지가 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/merlin/1.png" alt="야생의 마법" data-alt-ko="야생의 마법" data-alt-en="Wild Magic" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="야생의 마법" data-en="Wild Magic">야생의 마법</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="자연 주문(파워) 시전 후, 다음 3회의 공격도 가시를 발사하여 출혈로 &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="After casting a Nature Spell (POWER), the next 3 ATTACKS also project thorns, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;% damage as BLEED">자연 주문(파워) 시전 후, 다음 3회의 공격도 가시를 발사하여 출혈로 <span class="rv-group" data-values="200|250|300|350"><span class="rv-0">200</span>/<span class="rv-1">250</span>/<span class="rv-2">300</span>/<span class="rv-3">350</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/merlin/2.png" alt="생명의 씨앗" data-alt-ko="생명의 씨앗" data-alt-en="Life Seed" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="생명의 씨앗" data-en="Life Seed">생명의 씨앗</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="전투 중 돌진을 사용하면 생명의 씨앗을 생성합니다. 씨앗은 잠시 후 싹을 틔워 가장 심하게 부상당한 주변 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; 회복합니다." data-html-en="When in combat, DASH creates a life seed that sprouts shortly after to restore &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; health points to the most heavily injured nearby Hero">전투 중 돌진을 사용하면 생명의 씨앗을 생성합니다. 씨앗은 잠시 후 싹을 틔워 가장 심하게 부상당한 주변 영웅의 체력을 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span> 회복합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense,trait">
+            <img src="/assets/merlin/3.png" alt="신성한 타격" data-alt-ko="신성한 타격" data-alt-en="Sacred Strike" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="신성한 타격" data-en="Sacred Strike">신성한 타격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="신성 주문(방어) 시전 후, 멀린의 다음 공격은 마무리 일격이 되며 적중 시 권능 룬 하나를 생성하고 &lt;span class=&quot;rv-group&quot; data-values=&quot;320|400|480|560&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;320&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;480&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;560&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="After casting a Sacred Spell (DEFENSE), Merlin&amp;#x27;s next ATTACK will be a finisher that conjures a rune of POTENCY if it hits an enemy and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;320|400|480|560&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;320&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;480&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;560&lt;/span&gt;&lt;/span&gt;% damage">신성 주문(방어) 시전 후, 멀린의 다음 공격은 마무리 일격이 되며 적중 시 권능 룬 하나를 생성하고 <span class="rv-group" data-values="320|400|480|560"><span class="rv-0">320</span>/<span class="rv-1">400</span>/<span class="rv-2">480</span>/<span class="rv-3">560</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/merlin/4.png" alt="신성한 대지" data-alt-ko="신성한 대지" data-alt-en="Sacred Ground" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="신성한 대지" data-en="Sacred Ground">신성한 대지</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="점멸 주문 시전 후, 바닥에 신성한 영역이 5초 동안 생성됩니다.
+영역 내의 모든 영웅은 대미지가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; 증가합니다." data-html-en="After casting the Blink Spell, a sacred area will appear on the ground for 5 seconds
+All Heroes inside the area will gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; DMG">점멸 주문 시전 후, 바닥에 신성한 영역이 5초 동안 생성됩니다.
+영역 내의 모든 영웅은 대미지가 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span> 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/merlin/5.png" alt="보복" data-alt-ko="보복" data-alt-en="Retaliation" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="보복" data-en="Retaliation">보복</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="축복 주문이 영향을 받은 영웅에게 6초 동안 10의 보호막도 함께 부여합니다.
+이 보호막이 만료되거나 파괴되면 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="The Blessing Spell also applies 10 SHIELD for 6 seconds to the Hero affected
+When this expires or is destroyed, it deals &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt; area damage">축복 주문이 영향을 받은 영웅에게 6초 동안 10의 보호막도 함께 부여합니다.
+이 보호막이 만료되거나 파괴되면 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/merlin/6.png" alt="신성한 불꽃" data-alt-ko="신성한 불꽃" data-alt-en="Holy Fire" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="신성한 불꽃" data-en="Holy Fire">신성한 불꽃</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="빛의 폭발 주문은 적중한 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;28|35|42|49&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;28&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;42&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;49&lt;/span&gt;&lt;/span&gt;의 대미지(소모한 권능 룬당 +100%)를 입히고 점화 효과를 적용합니다." data-html-en="The Light Nova Spell deals &lt;span class=&quot;rv-group&quot; data-values=&quot;28|35|42|49&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;28&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;42&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;49&lt;/span&gt;&lt;/span&gt; damage (+100% per rune of POTENCY spent) to enemies hit and applies IGNITE">빛의 폭발 주문은 적중한 적에게 <span class="rv-group" data-values="28|35|42|49"><span class="rv-0">28</span>/<span class="rv-1">35</span>/<span class="rv-2">42</span>/<span class="rv-3">49</span></span>의 대미지(소모한 권능 룬당 +100%)를 입히고 점화 효과를 적용합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/merlin/7.png" alt="원소 친화" data-alt-ko="원소 친화" data-alt-en="Elemental Affinity" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="원소 친화" data-en="Elemental Affinity">원소 친화</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="멀린의 모든 능력은 점화 또는 빙결 상태인 적에게 +&lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;%의 치명타 확률을 가집니다. (둘 다 중첩 가능)" data-html-en="All of Merlin&amp;#x27;s Abilities have +&lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;% Crit Chance on enemies affected by IGNITE or CHILLED status (both can stack)">멀린의 모든 능력은 점화 또는 빙결 상태인 적에게 +<span class="rv-group" data-values="16|20|24|28"><span class="rv-0">16</span>/<span class="rv-1">20</span>/<span class="rv-2">24</span>/<span class="rv-3">28</span></span>%의 치명타 확률을 가집니다. (둘 다 중첩 가능)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,defense">
+            <img src="/assets/merlin/8.png" alt="얼어붙은 바위" data-alt-ko="얼어붙은 바위" data-alt-en="Freezing Stones" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼어붙은 바위" data-en="Freezing Stones">얼어붙은 바위</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="바위 방패 주문이 적중한 적에게 빙결 효과를 적용하며, 마지막 폭발이 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="The Stone Shield Spell applies CHILLED to enemies hit, and its final explosion deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">바위 방패 주문이 적중한 적에게 빙결 효과를 적용하며, 마지막 폭발이 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/merlin/9.png" alt="자연의 조화" data-alt-ko="자연의 조화" data-alt-en="Natural Harmony" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="자연의 조화" data-en="Natural Harmony">자연의 조화</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="자연 주문(파워)으로 적을 적어도 한 명 타격하면 주변 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; 회복합니다." data-html-en="Hitting at least one enemy with a Nature Spell (POWER) restores &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; health to all nearby Heroes">자연 주문(파워)으로 적을 적어도 한 명 타격하면 주변 모든 영웅의 체력을 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span> 회복합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/merlin/10.png" alt="가시덤불 회오리" data-alt-ko="가시덤불 회오리" data-alt-en="Brambles Whirlwind" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="가시덤불 회오리" data-en="Brambles Whirlwind">가시덤불 회오리</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="거대 가시덤불 주문 시전 시, 멀린이 가시덤불을 자신 주위로 회전시켜 주변에 +&lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="When casting the Giant Brambles Spell, Merlin makes the brambles spin around him, dealing +&lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;% damage all around">거대 가시덤불 주문 시전 시, 멀린이 가시덤불을 자신 주위로 회전시켜 주변에 +<span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special">
+            <img src="/assets/merlin/11.png" alt="유성우" data-alt-ko="유성우" data-alt-en="Shooting Stars" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="유성우" data-en="Shooting Stars">유성우</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="별똥별 주문이 적중한 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 동안 취약 효과를 적용합니다." data-html-en="The Starfall Spell applies VULNERABLE to enemies hit for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; seconds">별똥별 주문이 적중한 적에게 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 동안 취약 효과를 적용합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/merlin/12.png" alt="비전 방패" data-alt-ko="비전 방패" data-alt-en="Arcane Shield" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="비전 방패" data-en="Arcane Shield">비전 방패</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="비전 주문(특수)을 시전하면 멀린를 보호막으로 감싸 &lt;span class=&quot;rv-group&quot; data-values=&quot;1.2|1.5|1.8|2&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1.2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;1.8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;2&lt;/span&gt;&lt;/span&gt;초 동안 모든 공격을 막아냅니다." data-html-en="Casting an Arcane Spell (SPECIAL) surrounds Merlin with protection that blocks any attack for &lt;span class=&quot;rv-group&quot; data-values=&quot;1.2|1.5|1.8|2&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1.2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;1.8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;2&lt;/span&gt;&lt;/span&gt; seconds">비전 주문(특수)을 시전하면 멀린를 보호막으로 감싸 <span class="rv-group" data-values="1.2|1.5|1.8|2"><span class="rv-0">1.2</span>/<span class="rv-1">1.5</span>/<span class="rv-2">1.8</span>/<span class="rv-3">2</span></span>초 동안 모든 공격을 막아냅니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power,special">
+            <img src="/assets/merlin/13.png" alt="서리 비전" data-alt-ko="서리 비전" data-alt-en="Frost Arcane" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="서리 비전" data-en="Frost Arcane">서리 비전</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="서리 구체이 멀린의 공격에 닿을 때마다 폭발을 일으켜 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Whenever Frost Orb is touched by Merlin&amp;#x27;s ATTACK, it emits a blast dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; damage all around">서리 구체이 멀린의 공격에 닿을 때마다 폭발을 일으켜 주변에 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/merlin/14.png" alt="비전 룬" data-alt-ko="비전 룬" data-alt-en="Arcanic Rune" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="비전 룬" data-en="Arcanic Rune">비전 룬</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="비전 주문(특수)으로 적을 적어도 한 명 타격하면 권능 룬 하나를 생성합니다.
+비전 주문(특수)의 대미지가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Hitting at least one enemy with an Arcane Spell (SPECIAL) conjures a rune of POTENCY
+Arcane Spells (SPECIAL) deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">비전 주문(특수)으로 적을 적어도 한 명 타격하면 권능 룬 하나를 생성합니다.
+비전 주문(특수)의 대미지가 +<span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/merlin/15.png" alt="번개 폭풍" data-alt-ko="번개 폭풍" data-alt-en="Lightning Storm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="번개 폭풍" data-en="Lightning Storm">번개 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="번개 갈래 주문이 적에게 4회 적중할 때마다 주변 적에게 벼락이 떨어져 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Every 4 times the Fork of Lightning Spell hits an enemy, a lightning strike will hit a nearby enemy, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; damage">번개 갈래 주문이 적에게 4회 적중할 때마다 주변 적에게 벼락이 떨어져 <span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,trait">
+            <img src="/assets/merlin/16.png" alt="화염 연발" data-alt-ko="화염 연발" data-alt-en="Fire Barrage" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화염 연발" data-en="Fire Barrage">화염 연발</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="화염구 주문은 주변 적들에게 2개의 화염 미사일(소모한 권능 룬당 +2개)도 함께 발사하여 각각 &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="The Fireball Spell also sends 2 fire missiles (+2 per Rune of POTENCY spent) to nearby enemies, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt; damage each">화염구 주문은 주변 적들에게 2개의 화염 미사일(소모한 권능 룬당 +2개)도 함께 발사하여 각각 <span class="rv-group" data-values="16|20|24|28"><span class="rv-0">16</span>/<span class="rv-1">20</span>/<span class="rv-2">24</span>/<span class="rv-3">28</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/merlin/17.png" alt="천상의 분노" data-alt-ko="천상의 분노" data-alt-en="Celestial Wrath" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천상의 분노" data-en="Celestial Wrath">천상의 분노</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 발동 시 주변 적 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;명에게 벼락을 떨어뜨립니다.
+벼락은 각각 80의 대미지를 입히며, 적중한 적이 적을수록 더 강력해집니다." data-html-en="TRAIT triggers a lightning strike on up to &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; nearby enemies
+Lightning strikes deal 80 damage each and are stronger if fewer enemies are hit">특성 발동 시 주변 적 최대 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>명에게 벼락을 떨어뜨립니다.
+벼락은 각각 80의 대미지를 입히며, 적중한 적이 적을수록 더 강력해집니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/merlin/18.png" alt="천국의 은총" data-alt-ko="천국의 은총" data-alt-en="Grace of Heaven" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천국의 은총" data-en="Grace of Heaven">천국의 은총</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="신성 주문(방어)을 시전하면 특성의 재사용 대기 시간이 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|2.5|3|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt;초 감소합니다." data-html-en="Casting a Sacred Spell (DEFENSE) reduces TRAIT cooldown by &lt;span class=&quot;rv-group&quot; data-values=&quot;2|2.5|3|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt; seconds">신성 주문(방어)을 시전하면 특성의 재사용 대기 시간이 <span class="rv-group" data-values="2|2.5|3|3.5"><span class="rv-0">2</span>/<span class="rv-1">2.5</span>/<span class="rv-2">3</span>/<span class="rv-3">3.5</span></span>초 감소합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/merlin/u1.png" alt="선돌" data-alt-ko="선돌" data-alt-en="Standing Stone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="선돌" data-en="Standing Stone">선돌</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="땅에서 선돌을 뽑아내어 적들의 주의를 끕니다.
+선돌은 지속적으로 체력을 잃으며 체력이 0이 되면 폭발합니다." data-html-en="Pulls a standing stone out of the ground, drawing the attention of enemies
+The stone passively loses health and explodes when this reaches zero">땅에서 선돌을 뽑아내어 적들의 주의를 끕니다.
+선돌은 지속적으로 체력을 잃으며 체력이 0이 되면 폭발합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,defense,ultimate">
+            <img src="/assets/merlin/u2.png" alt="금지된 주문" data-alt-ko="금지된 주문" data-alt-en="Forbidden Spells" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="금지된 주문" data-en="Forbidden Spells">금지된 주문</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="다음에 사용할 능력으로 시전할 금지된 주문을 3가지 활성화합니다.
+파워: 대격변
+특수: 부정한 타격
+방어: 피의 의식" data-html-en="Grants access to three forbidden spells, to be cast as the next Ability used:
+POWER: Cataclysm
+SPECIAL: Unholy Strikes
+DEFENSE: Blood Ritual">다음에 사용할 능력으로 시전할 금지된 주문을 3가지 활성화합니다.
+파워: 대격변
+특수: 부정한 타격
+방어: 피의 의식</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/merlin/u1_1.png" alt="에너지 스톤" data-alt-ko="에너지 스톤" data-alt-en="Energy Stone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="에너지 스톤" data-en="Energy Stone">에너지 스톤</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="체력을 10% 잃을 때마다 선돌이 주변 적에게 에너지 폭발을 일으켜 &lt;span class=&quot;rv-group&quot; data-values=&quot;30|37|45|52&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;37&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;52&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="For every 10% health lost, Standing Stone emits a blast of energy toward a nearby enemy, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;30|37|45|52&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;37&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;52&lt;/span&gt;&lt;/span&gt; damage">체력을 10% 잃을 때마다 선돌이 주변 적에게 에너지 폭발을 일으켜 <span class="rv-group" data-values="30|37|45|52"><span class="rv-0">30</span>/<span class="rv-1">37</span>/<span class="rv-2">45</span>/<span class="rv-3">52</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/merlin/u1_2.png" alt="거석 유적지" data-alt-ko="거석 유적지" data-alt-en="Megalithic Site" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="거석 유적지" data-en="Megalithic Site">거석 유적지</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="멀린이 주변 땅에서 3개의 선돌을 추출하며, 각 선돌은 파괴될 때 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Merlin extracts 3 standing stones from the ground around him, with each one dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt; % damage when destroyed">멀린이 주변 땅에서 3개의 선돌을 추출하며, 각 선돌은 파괴될 때 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash,ultimate">
+            <img src="/assets/merlin/u2_1.png" alt="어둠의 신속" data-alt-ko="어둠의 신속" data-alt-en="Dark Swiftness" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="어둠의 신속" data-en="Dark Swiftness">어둠의 신속</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진을 최대 0.5초 동안 길게 누를 수 있으며, 통과하는 적들에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="DASH can be held for up to 0.5 second(s) to deal &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; damage to enemies passed through">돌진을 최대 0.5초 동안 길게 누를 수 있으며, 통과하는 적들에게 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/merlin/u2_2.png" alt="타락한 예술" data-alt-ko="타락한 예술" data-alt-en="Corrupted Arts" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="타락한 예술" data-en="Corrupted Arts">타락한 예술</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="금지된 주문(궁극기)은 보유한 저주받은 마법 물체 하나당 대미지가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;% 증가합니다(현재: +0%)." data-html-en="Forbidden Spells (ULTIMATE) deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;% damage per Cursed Magical Object owned (currently: +0%)">금지된 주문(궁극기)은 보유한 저주받은 마법 물체 하나당 대미지가 +<span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span>% 증가합니다(현재: +0%).</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

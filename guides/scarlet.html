@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="스칼렛 특성 도감 | Ravenswatcher" data-title-en="Scarlet Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>스칼렛 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 스칼렛 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/scarlet.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="스칼렛 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 스칼렛 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/scarlet.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="스칼렛" data-en="Scarlet">스칼렛</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/scarlet/portrait.webp" alt="스칼렛" data-alt-ko="스칼렛" data-alt-en="Scarlet" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="스칼렛" data-en="Scarlet">스칼렛</h1>
+            <a class="fancy-link" href="/characters/scarlet">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="스칼렛 빌더" data-en="Scarlet Builder">스칼렛 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/scarlet/Skill_Special_Can_Hold.png" alt="원거리 폭발" data-alt-ko="원거리 폭발" data-alt-en="Distant Explosions" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="원거리 폭발" data-en="Distant Explosions">원거리 폭발</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력으로 이제 더 먼 곳을 공격할 수 있으며 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 줍니다.
+인간: 특수 능력은 더 이상 스칼렛에 영향을 미치지 않으며, 폭탄은 지면에 닿는 즉시 폭발합니다." data-html-en="SPECIAL now targets a farther location and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage
+Human: SPECIAL no longer affects Scarlet and bomb explodes as soon as it hits the ground">특수 능력으로 이제 더 먼 곳을 공격할 수 있으며 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 줍니다.
+인간: 특수 능력은 더 이상 스칼렛에 영향을 미치지 않으며, 폭탄은 지면에 닿는 즉시 폭발합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/scarlet/Skill_Power_Wolf_Quest.png" alt="탐식자" data-alt-ko="탐식자" data-alt-en="Devourer" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="탐식자" data-en="Devourer">탐식자</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="반복 퀘스트: 늑대인간 파워로 적을 처치할 때마다 +&lt;span class=&quot;rv-group&quot; data-values=&quot;0.40|0.50|0.60|0.70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;0.40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;0.50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;0.60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;0.70&lt;/span&gt;&lt;/span&gt; 대미지를 획득합니다." data-html-en="Repeatable Quest: Each kill with Werewolf POWER earns +&lt;span class=&quot;rv-group&quot; data-values=&quot;0.40|0.50|0.60|0.70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;0.40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;0.50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;0.60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;0.70&lt;/span&gt;&lt;/span&gt; DMG">반복 퀘스트: 늑대인간 파워로 적을 처치할 때마다 +<span class="rv-group" data-values="0.40|0.50|0.60|0.70"><span class="rv-0">0.40</span>/<span class="rv-1">0.50</span>/<span class="rv-2">0.60</span>/<span class="rv-3">0.70</span></span> 대미지를 획득합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power,defense">
+            <img src="/assets/scarlet/Skill_Defense_Human_Quest.png" alt="그림자 공격" data-alt-ko="그림자 공격" data-alt-en="Shadow Strikes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="그림자 공격" data-en="Shadow Strikes">그림자 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x30): 인간 방어 중에 공격 또는 파워 능력을 발동하면 적중하는 적 하나당 치명타 확률이 0.5% 증가합니다.
+완료: 치명타 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Quest (x30): ATTACK or POWER triggered during Human DEFENSE gain +0.5% Crit Chance per enemy hit
+Complete: +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% Crit Damage">퀘스트(x30): 인간 방어 중에 공격 또는 파워 능력을 발동하면 적중하는 적 하나당 치명타 확률이 0.5% 증가합니다.
+완료: 치명타 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/scarlet/Skill_Trait_Active.png" alt="변신수" data-alt-ko="변신수" data-alt-en="Shapeshifter" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="변신수" data-en="Shapeshifter">변신수</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성이 활성화됩니다(&lt;span class=&quot;rv-group&quot; data-values=&quot;30|26|22|18&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;26&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;22&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;18&lt;/span&gt;&lt;/span&gt;초의 재사용 대기 시간 적용). 또한 사용 시 최대 체력의 20%만큼 치유됩니다.
+최대 체력이 20% 감소합니다." data-html-en="TRAIT becomes active (with a &lt;span class=&quot;rv-group&quot; data-values=&quot;30|26|22|18&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;26&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;22&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;18&lt;/span&gt;&lt;/span&gt; seconds cooldown) and heals 20% of Maximum Health when used
+Maximum Health is reduced by 20%">특성이 활성화됩니다(<span class="rv-group" data-values="30|26|22|18"><span class="rv-0">30</span>/<span class="rv-1">26</span>/<span class="rv-2">22</span>/<span class="rv-3">18</span></span>초의 재사용 대기 시간 적용). 또한 사용 시 최대 체력의 20%만큼 치유됩니다.
+최대 체력이 20% 감소합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/scarlet/Skill_Attack_Flurry.png" alt="질풍 베기" data-alt-ko="질풍 베기" data-alt-en="Slash Flurry" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="질풍 베기" data-en="Slash Flurry">질풍 베기</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 사용한 후 3초 이내에 다음 공격 시 빠른 속도로 5회 공격하며 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|30|40|50&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;50&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="After using POWER, the next ATTACK within 3 seconds delivers a flurry of 5 slashes with +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|30|40|50&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;50&lt;/span&gt;&lt;/span&gt;% increased damage">파워 능력을 사용한 후 3초 이내에 다음 공격 시 빠른 속도로 5회 공격하며 대미지가 <span class="rv-group" data-values="20|30|40|50"><span class="rv-0">20</span>/<span class="rv-1">30</span>/<span class="rv-2">40</span>/<span class="rv-3">50</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/scarlet/Skill_Attack_Cleave.png" alt="가르기" data-alt-ko="가르기" data-alt-en="Cleave" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="가르기" data-en="Cleave">가르기</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 시 25%의 확률로 주위를 가르면서 &lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="ATTACK has a 25% chance to cleave all around and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;% damage">공격 시 25%의 확률로 주위를 가르면서 <span class="rv-group" data-values="120|150|180|210"><span class="rv-0">120</span>/<span class="rv-1">150</span>/<span class="rv-2">180</span>/<span class="rv-3">210</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/scarlet/Skill_Power_End_AOE.png" alt="필살 콤보" data-alt-ko="필살 콤보" data-alt-en="Deadly Combo" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="필살 콤보" data-en="Deadly Combo">필살 콤보</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워가 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 주는 광역 공격으로 마무리됩니다." data-html-en="POWER ends with an area attack dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">파워가 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 주는 광역 공격으로 마무리됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/scarlet/Skill_Defense_AOE_On_Trigger.png" alt="적극적인 방어" data-alt-ko="적극적인 방어" data-alt-en="Aggressive Defense" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="적극적인 방어" data-en="Aggressive Defense">적극적인 방어</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 발동 시 주위 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Deal &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; damage all around when triggering DEFENSE">방어 발동 시 주위 적에게 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/scarlet/Skill_Defense_Combo.png" alt="살해 의도" data-alt-ko="살해 의도" data-alt-en="Murderous Intent" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="살해 의도" data-en="Murderous Intent">살해 의도</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어를 사용하는 즉시 콤보 포인트가 3 증가하고 지속 시간이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="DEFENSE instantly bestows 3 Combo Points and lasts &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% longer">방어를 사용하는 즉시 콤보 포인트가 3 증가하고 지속 시간이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/scarlet/Skill_Special_Ignite.png" alt="방화광" data-alt-ko="방화광" data-alt-en="Pyromania" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="방화광" data-en="Pyromania">방화광</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 적중하는 모든 적에게 점화 효과가 적용되며 치명타 확률이 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="SPECIAL applies IGNITE to all enemies hit and gains +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% Crit Chance">특수 능력이 적중하는 모든 적에게 점화 효과가 적용되며 치명타 확률이 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/scarlet/Skill_Power_Extra_Combo_Points.png" alt="에너지" data-alt-ko="에너지" data-alt-en="Energy" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="에너지" data-en="Energy">에너지</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="최대 콤보 포인트가 2 증가합니다.
+파워 능력의 치명타 확률이 누적된 콤보 포인트당 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;%만큼 증가합니다." data-html-en="Maximum Combo Points is increased by 2
+POWER has +&lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% Crit Chance per Combo Point stored">최대 콤보 포인트가 2 증가합니다.
+파워 능력의 치명타 확률이 누적된 콤보 포인트당 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>%만큼 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/scarlet/Skill_Evisceration.png" alt="적출" data-alt-ko="적출" data-alt-en="Evisceration" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="적출" data-en="Evisceration">적출</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력으로 소비한 콤보 포인트 하나당 &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;%의 출혈 대미지를 입힙니다." data-html-en="Each Combo Point spent by POWER applies &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;% damage dealt in the form of BLEED">파워 능력으로 소비한 콤보 포인트 하나당 <span class="rv-group" data-values="16|20|24|28"><span class="rv-0">16</span>/<span class="rv-1">20</span>/<span class="rv-2">24</span>/<span class="rv-3">28</span></span>%의 출혈 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/scarlet/Skill_Special_Reduce_Armour.png" alt="방어구 파괴" data-alt-ko="방어구 파괴" data-alt-en="Armor Break" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="방어구 파괴" data-en="Armor Break">방어구 파괴</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 적중하는 모든 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;초 동안 취약 효과가 적용됩니다." data-html-en="SPECIAL applies VULNERABLE to all enemies hit for &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; seconds">특수 능력이 적중하는 모든 적에게 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>초 동안 취약 효과가 적용됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/scarlet/Skill_Attack_Wide_Attacks.png" alt="광범위한 공격" data-alt-ko="광범위한 공격" data-alt-en="Wide Attacks" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="광범위한 공격" data-en="Wide Attacks">광범위한 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격의 범위가 40% 증가하고 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 추가됩니다." data-html-en="ATTACK gains +40% range and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">공격의 범위가 40% 증가하고 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 추가됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/scarlet/Skill_Trait_Better_Forms.png" alt="진정한 본능" data-alt-ko="진정한 본능" data-alt-en="True Instincts" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="진정한 본능" data-en="True Instincts">진정한 본능</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="인간 형상일 때 이동 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% 증가합니다.
+늑대인간 형상일 때 최대 체력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="In Human Form, gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% Move Speed
+In Werewolf Form, gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% Maximum Health">인간 형상일 때 이동 속도가 <span class="rv-group" data-values="10|12|14|16"><span class="rv-0">10</span>/<span class="rv-1">12</span>/<span class="rv-2">14</span>/<span class="rv-3">16</span></span>% 증가합니다.
+늑대인간 형상일 때 최대 체력이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/scarlet/Skill_Special_Use_Combo_Points.png" alt="분쇄" data-alt-ko="분쇄" data-alt-en="Pulverize" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="분쇄" data-en="Pulverize">분쇄</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 30% 더 멀리 있는 적에게도 적중합니다.
+특수 능력 사용 시 콤보 포인트를 소모해 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="SPECIAL hits enemies 30% farther
+SPECIAL can consume a COMBO POINT to deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">특수 능력이 30% 더 멀리 있는 적에게도 적중합니다.
+특수 능력 사용 시 콤보 포인트를 소모해 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,dash">
+            <img src="/assets/scarlet/Skill_Dash_Attack.png" alt="이중 타격" data-alt-ko="이중 타격" data-alt-en="Double Strike" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="이중 타격" data-en="Double Strike">이중 타격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 직후에 발동하는 공격이 이중 타격으로 전환되어 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히고 콤보 포인트를 1 생성합니다." data-html-en="ATTACK triggered right after DASH triggers a double strike, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% damage and generating one Combo Point">돌진 직후에 발동하는 공격이 이중 타격으로 전환되어 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%의 대미지를 입히고 콤보 포인트를 1 생성합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special">
+            <img src="/assets/scarlet/Skill_Power_Triggers_Special.png" alt="폭발적인 돌진" data-alt-ko="폭발적인 돌진" data-alt-en="Explosive Rush" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발적인 돌진" data-en="Explosive Rush">폭발적인 돌진</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="콤보 포인트가 3 이상일 때, 전투 시작 시 파워 능력이 특수 능력 효과를 발동시켜 일반 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="When at 3 Combo Points or above, POWER triggers SPECIAL effect upon use, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% of its normal damage amount">콤보 포인트가 3 이상일 때, 전투 시작 시 파워 능력이 특수 능력 효과를 발동시켜 일반 대미지의 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/scarlet/Skill_Passive_Combo_Use_Bonus.png" alt="아드레날린" data-alt-ko="아드레날린" data-alt-en="Adrenaline" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="아드레날린" data-en="Adrenaline">아드레날린</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="콤보 포인트를 사용할 때마다 다음의 효과가 발생합니다.
+인간: &lt;span class=&quot;rv-group&quot; data-values=&quot;2.0|2.5|3.0|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt;의 체력이 회복됩니다.
+늑대 인간: 6초 동안 공격 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Each time you spend COMBO POINTS, each point spent:
+Human: restores &lt;span class=&quot;rv-group&quot; data-values=&quot;2.0|2.5|3.0|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt; health
+Werewolf: increases ATTACK SPEED by &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% for 6 seconds">콤보 포인트를 사용할 때마다 다음의 효과가 발생합니다.
+인간: <span class="rv-group" data-values="2.0|2.5|3.0|3.5"><span class="rv-0">2.0</span>/<span class="rv-1">2.5</span>/<span class="rv-2">3.0</span>/<span class="rv-3">3.5</span></span>의 체력이 회복됩니다.
+늑대 인간: 6초 동안 공격 속도가 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,dash">
+            <img src="/assets/scarlet/Skill_Dash_Projectiles.png" alt="스파이크 폭격" data-alt-ko="스파이크 폭격" data-alt-en="Fan of Spikes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="스파이크 폭격" data-en="Fan of Spikes">스파이크 폭격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 시 콤보 포인트를 사용해 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;개의 스파이크를 발사합니다. 각 스파이크가 적을 관통하면 100%의 공격 대미지를 입힙니다." data-html-en="When in combat, DASH can consume a COMBO POINT to send &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; spikes, with each one dealing 100% ATTACK damage to enemies hit">돌진 시 콤보 포인트를 사용해 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>개의 스파이크를 발사합니다. 각 스파이크가 적을 관통하면 100%의 공격 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/scarlet/Skill_Defensive_Mark.png" alt="사냥의 시간" data-alt-ko="사냥의 시간" data-alt-en="On the Hunt" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="사냥의 시간" data-en="On the Hunt">사냥의 시간</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 능력을 사용하면 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|6|8|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt;초 동안 가장 가까운 적에게 표식을 남깁니다.
+표식이 붙은 적은 25%의 추가 대미지를 받으며, 죽을 때 주변의 다른 적에게 표식을 넘깁니다." data-html-en="DEFENSE applies MARKED to the nearest enemy for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|6|8|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt; seconds
+MARKED targets take +25% damage and spread this status to another nearby enemy when they die">방어 능력을 사용하면 <span class="rv-group" data-values="4|6|8|10"><span class="rv-0">4</span>/<span class="rv-1">6</span>/<span class="rv-2">8</span>/<span class="rv-3">10</span></span>초 동안 가장 가까운 적에게 표식을 남깁니다.
+표식이 붙은 적은 25%의 추가 대미지를 받으며, 죽을 때 주변의 다른 적에게 표식을 넘깁니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/scarlet/Skill_Passive_Combo_Chain.png" alt="야만성" data-alt-ko="야만성" data-alt-en="Savagery" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="야만성" data-en="Savagery">야만성</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="스칼렛(이)가 콤보 포인트를 획득 및 사용할 때마다 야만성이 충전됩니다(최대 20). 충전 횟수마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;1|1.2|1.4|1.6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1.2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;1.4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;1.6&lt;/span&gt;&lt;/span&gt; 대미지를 입힙니다.
+누적된 야만성 포인트는 5초 내로 야만성을 충전하지 않으면 사라집니다." data-html-en="Each time Scarlet earns or spends COMBO POINTS, she gains a charge of Savagery (up to 20), each granting +&lt;span class=&quot;rv-group&quot; data-values=&quot;1|1.2|1.4|1.6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1.2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;1.4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;1.6&lt;/span&gt;&lt;/span&gt; DMG
+Savagery stacks disappear after 5 seconds if no new stacks are gained">스칼렛(이)가 콤보 포인트를 획득 및 사용할 때마다 야만성이 충전됩니다(최대 20). 충전 횟수마다 <span class="rv-group" data-values="1|1.2|1.4|1.6"><span class="rv-0">1</span>/<span class="rv-1">1.2</span>/<span class="rv-2">1.4</span>/<span class="rv-3">1.6</span></span> 대미지를 입힙니다.
+누적된 야만성 포인트는 5초 내로 야만성을 충전하지 않으면 사라집니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/scarlet/Ability_RED_Human_Ultimate_1_Skill.png" alt="사냥꾼의 기념품/강렬한 포효" data-alt-ko="사냥꾼의 기념품/강렬한 포효" data-alt-en="Hunter&#x27;s Souvenir / Gusting Roar" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="사냥꾼의 기념품/강렬한 포효" data-en="Hunter&#x27;s Souvenir / Gusting Roar">사냥꾼의 기념품/강렬한 포효</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="인간: 산탄총을 꺼내 넓은 원뿔 모양의 범위로 사격하여 대미지를 입힙니다(탄환 2개 장전).
+늑대인간: 3초 동안 넓은 원뿔 모양의 범위로 지속적인 대미지를 가합니다." data-html-en="Human: Shoot with the shotgun, dealing damage in a wide cone (has 2 charges)
+Werewolf: Deal continuous damage in a wide cone for 3 seconds">인간: 산탄총을 꺼내 넓은 원뿔 모양의 범위로 사격하여 대미지를 입힙니다(탄환 2개 장전).
+늑대인간: 3초 동안 넓은 원뿔 모양의 범위로 지속적인 대미지를 가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/scarlet/Ability_RED_Human_Ultimate_2_Skill.png" alt="할머니의 기념품/포식" data-alt-ko="할머니의 기념품/포식" data-alt-en="Grandmother&#x27;s Souvenir / In the Belly" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="할머니의 기념품/포식" data-en="Grandmother&#x27;s Souvenir / In the Belly">할머니의 기념품/포식</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="인간: 범위 내의 영웅을 무형으로 만드는 잿구름을 만듭니다
+늑대인간: 가장 가까운 보스가 아닌 적을 잡아먹으면서 즉시 처치합니다" data-html-en="Human: Create an ash cloud that makes any Hero within it INTANGIBLE
+Werewolf: Eat the closest non-boss enemy, instantly killing it">인간: 범위 내의 영웅을 무형으로 만드는 잿구름을 만듭니다
+늑대인간: 가장 가까운 보스가 아닌 적을 잡아먹으면서 즉시 처치합니다</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/scarlet/Skill_Ultimate_1_Fire.png" alt="불타는 구덩이" data-alt-ko="불타는 구덩이" data-alt-en="Fiery Maw" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불타는 구덩이" data-en="Fiery Maw">불타는 구덩이</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기의 범위가 30% 증가하고 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다. 적중한 적에게 점화 효과를 부여합니다." data-html-en="ULTIMATE gains +30% range, deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage and applies IGNITE to enemies hit">궁극기의 범위가 30% 증가하고 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다. 적중한 적에게 점화 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/scarlet/Skill_Ultimate_1_Piercing_Shot_Tornado.png" alt="집중" data-alt-ko="집중" data-alt-en="Focus" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="집중" data-en="Focus">집중</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="인간: 산탄총은 더 먼 거리에서 관통력 있는 탄환을 발사하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;350|437|525|612&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;350&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;437&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;525&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;612&lt;/span&gt;&lt;/span&gt;의 대미지를 줍니다.
+늑대인간: 돌풍이 지면에 남아있는 회오리바람을 일으켜 초당 &lt;span class=&quot;rv-group&quot; data-values=&quot;70|87|105|122&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;87&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;105&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;122&lt;/span&gt;&lt;/span&gt;의 대미지를 줍니다." data-html-en="Human: The shotgun fires piercing bullets with greater range, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;350|437|525|612&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;350&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;437&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;525&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;612&lt;/span&gt;&lt;/span&gt; damage
+Werewolf: The gust summons a tornado that remains on the ground, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;70|87|105|122&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;87&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;105&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;122&lt;/span&gt;&lt;/span&gt; damage per second">인간: 산탄총은 더 먼 거리에서 관통력 있는 탄환을 발사하여 <span class="rv-group" data-values="350|437|525|612"><span class="rv-0">350</span>/<span class="rv-1">437</span>/<span class="rv-2">525</span>/<span class="rv-3">612</span></span>의 대미지를 줍니다.
+늑대인간: 돌풍이 지면에 남아있는 회오리바람을 일으켜 초당 <span class="rv-group" data-values="70|87|105|122"><span class="rv-0">70</span>/<span class="rv-1">87</span>/<span class="rv-2">105</span>/<span class="rv-3">122</span></span>의 대미지를 줍니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/scarlet/Skill_Ultimate_2_Explosif.png" alt="뼈 분쇄자" data-alt-ko="뼈 분쇄자" data-alt-en="Bone Cracker" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="뼈 분쇄자" data-en="Bone Cracker">뼈 분쇄자</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="인간: 잿빛 구름이 안쪽의 적에게 초당 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 피해를 입힙니다.
+늑대인간: 잡아먹은 적이 폭발합니다. 폭발한 적의 크기에 따라 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|62|75|87&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;62&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;87&lt;/span&gt;&lt;/span&gt;에서 &lt;span class=&quot;rv-group&quot; data-values=&quot;150|187|225|262&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;187&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;225&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;262&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="Human: Ash cloud deals &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; damage per second to enemies inside
+Werewolf: Devouring an enemy causes it to explode, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;50|62|75|87&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;62&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;87&lt;/span&gt;&lt;/span&gt; to &lt;span class=&quot;rv-group&quot; data-values=&quot;150|187|225|262&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;187&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;225&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;262&lt;/span&gt;&lt;/span&gt; area damage (depending on its size)">인간: 잿빛 구름이 안쪽의 적에게 초당 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 피해를 입힙니다.
+늑대인간: 잡아먹은 적이 폭발합니다. 폭발한 적의 크기에 따라 <span class="rv-group" data-values="50|62|75|87"><span class="rv-0">50</span>/<span class="rv-1">62</span>/<span class="rv-2">75</span>/<span class="rv-3">87</span></span>에서 <span class="rv-group" data-values="150|187|225|262"><span class="rv-0">150</span>/<span class="rv-1">187</span>/<span class="rv-2">225</span>/<span class="rv-3">262</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/scarlet/Skill_Ultimate_2_Heal.png" alt="무리의 우두머리" data-alt-ko="무리의 우두머리" data-alt-en="Pack Leader" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="무리의 우두머리" data-en="Pack Leader">무리의 우두머리</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="인간: 잿빛 구름이 1초마다 안에 있는 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;5|6|7|8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8&lt;/span&gt;&lt;/span&gt;만큼 치유합니다.
+늑대인간: 적을 포식하면 주위 모든 아군에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;15|18|22|26&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;22&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;26&lt;/span&gt;&lt;/span&gt;에서 &lt;span class=&quot;rv-group&quot; data-values=&quot;28|35|42|49&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;28&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;42&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;49&lt;/span&gt;&lt;/span&gt;의 보호막을 부여합니다. (크기에 따라 달라짐)" data-html-en="Human: Ash cloud restores &lt;span class=&quot;rv-group&quot; data-values=&quot;5|6|7|8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8&lt;/span&gt;&lt;/span&gt; hit points per second to all Heroes within
+Werewolf: Eating an enemy applies a &lt;span class=&quot;rv-group&quot; data-values=&quot;15|18|22|26&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;22&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;26&lt;/span&gt;&lt;/span&gt; to &lt;span class=&quot;rv-group&quot; data-values=&quot;28|35|42|49&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;28&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;42&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;49&lt;/span&gt;&lt;/span&gt; SHIELD to all heroes around (depending on its size)">인간: 잿빛 구름이 1초마다 안에 있는 모든 영웅의 체력을 <span class="rv-group" data-values="5|6|7|8"><span class="rv-0">5</span>/<span class="rv-1">6</span>/<span class="rv-2">7</span>/<span class="rv-3">8</span></span>만큼 치유합니다.
+늑대인간: 적을 포식하면 주위 모든 아군에게 <span class="rv-group" data-values="15|18|22|26"><span class="rv-0">15</span>/<span class="rv-1">18</span>/<span class="rv-2">22</span>/<span class="rv-3">26</span></span>에서 <span class="rv-group" data-values="28|35|42|49"><span class="rv-0">28</span>/<span class="rv-1">35</span>/<span class="rv-2">42</span>/<span class="rv-3">49</span></span>의 보호막을 부여합니다. (크기에 따라 달라짐)</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

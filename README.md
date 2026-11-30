@@ -48,7 +48,8 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 공개 빌드 API는 Python 3과 SQLite 표준 라이브러리를 사용합니다. 운영 nginx는
 기존 정적 사이트를 계속 제공하고 `/api/` 요청만 로컬 Python 서비스로 전달합니다.
 아래 예시의 `/opt/ravenswatcher`는 체크아웃 경로입니다. nginx 문서 루트에는
-`index.html`, `404.html`, `ads.txt`, `assets/`, `css/`, `js/`만 배포합니다.
+`index.html`, `404.html`, `ads.txt`, `about.html`, `privacy.html`, `robots.txt`, `sitemap.xml`, `assets/`, `css/`, `js/`, `guides/`만 배포합니다.
+특성·마법 물체·멜로디 JSON 데이터를 수정한 뒤에는 `python scripts/generate_pages.py`를 실행해 정적 도감 페이지와 `sitemap.xml`을 갱신하세요.
 
 ### API 서비스
 
