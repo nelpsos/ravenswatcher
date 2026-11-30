@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 GUIDES_DIR = ROOT / "guides"
-SITE_URL = "https://build.ravenswatcher.click"
+SITE_URL = "https://ravenswatcher.click"
 ADSENSE_CLIENT = "ca-pub-2832402680512876"
 
 HERO_ORDER = [

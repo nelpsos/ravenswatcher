@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://build.ravenswatcher.click/sitemap.xml
+Sitemap: https://ravenswatcher.click/sitemap.xml
