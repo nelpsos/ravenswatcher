@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="소개 | Ravenswatcher" data-title-en="About | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>소개 | Ravenswatcher</title>
+    <meta
+      name="description"
+      content="Ravenswatcher는 로그라이크 액션 게임 Ravenswatch의 비공식 빌더 및 특성·마법 물체 도감 사이트입니다." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/about.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="소개 | Ravenswatcher" />
+    <meta
+      property="og:description"
+      content="Ravenswatch 영웅별 특성, 궁극기, 멜로디, 마법 물체 빌드를 설계하고 공유하는 비공식 팬 사이트입니다." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/about.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" aria-current="page" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <div data-lang-block="ko">
+          <div class="page-header">
+            <h1>Ravenswatcher 소개</h1>
+          </div>
+
+          <section class="content-card">
+            <h2>빌더 사용법 및 주요 기능</h2>
+            <p>
+              <strong>Ravenswatcher</strong>는 Passtech Games가 개발하고 Nacon이 배급한 로그라이크 액션 게임
+              <em>Ravenswatch</em>의 비공식 웹 빌더 및 도감 사이트입니다.
+              캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들고, 완성한 빌드를 메모와 함께 저장하고 공유할 수 있습니다.
+            </p>
+            <ul>
+              <li><strong>빌더</strong>: 시작 특성, 일반 특성, 궁극기, 궁극기 특성, 멜로디, 마법 물체를 조합하고 등급별 수치와 능력 하이라이트를 확인할 수 있습니다.</li>
+              <li><strong>공개 빌드 저장 및 공유</strong>: 완성한 빌드에 이름과 메모를 붙여 저장하고 URL로 공유하거나 다른 플레이어의 빌드를 추천할 수 있습니다.</li>
+              <li><strong>특성·마법 물체·멜로디 도감</strong>: 영웅별 전체 특성과 마법 물체 세트 효과, 멜로디 정보를 텍스트로 한눈에 확인할 수 있습니다.</li>
+              <li><strong>한국어·영어 전환 및 다크/라이트 테마</strong>: 상단 버튼으로 언어와 테마를 자유롭게 전환할 수 있습니다.</li>
+            </ul>
+          </section>
+
+          <section class="content-card">
+            <h2>비공식 팬 사이트 및 저작권 안내</h2>
+            <p>
+              Ravenswatcher는 개인이 운영하는 비공식 팬 사이트이며 Passtech Games 또는 Nacon과 공식적인 제휴 관계가 없습니다.
+              게임 내 영웅, 특성, 마법 물체 명칭 및 이미지의 저작권은 Passtech Games 및 Nacon에 있습니다.
+              오류 제보나 기능 건의는
+              <a href="https://github.com/nelpsos/ravenswatcher/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>에 남겨주세요.
+            </p>
+          </section>
+        </div>
+
+        <div data-lang-block="en" hidden>
+          <div class="page-header">
+            <h1>About Ravenswatcher</h1>
+          </div>
+
+          <section class="content-card">
+            <h2>How to Use &amp; Features</h2>
+            <p>
+              <strong>Ravenswatcher</strong> is an unofficial web build planner and compendium for
+              <em>Ravenswatch</em>, developed by Passtech Games and published by Nacon.
+              Choose a hero, select talents and magical objects to create a build, and save or share it with notes.
+            </p>
+            <ul>
+              <li><strong>Builder</strong>: Combine starting talents, talents, ultimates, ultimate talents, melodies, and magical objects with rarity value filters and ability tag highlights.</li>
+              <li><strong>Public Builds &amp; Sharing</strong>: Save builds with a name and notes, share them via URL, and upvote builds from other players.</li>
+              <li><strong>Compendium</strong>: Browse all hero talents, magical object set effects, and melodies in plain text.</li>
+              <li><strong>Korean/English &amp; Dark/Light Theme</strong>: Switch language and color theme anytime from the header buttons.</li>
+            </ul>
+          </section>
+
+          <section class="content-card">
+            <h2>Unofficial Fan Site &amp; Copyright</h2>
+            <p>
+              Ravenswatcher is an independent, unofficial fan project not affiliated with Passtech Games or Nacon.
+              All game names, icons, and trademarks belong to Passtech Games and Nacon.
+              For bug reports or feedback, please open an issue on
+              <a href="https://github.com/nelpsos/ravenswatcher/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

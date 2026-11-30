@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="줄리엣 특성 도감 | Ravenswatcher" data-title-en="Juliet Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>줄리엣 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 줄리엣 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/juliet.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="줄리엣 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 줄리엣 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/juliet.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="줄리엣" data-en="Juliet">줄리엣</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/juliet/portrait.webp" alt="줄리엣" data-alt-ko="줄리엣" data-alt-en="Juliet" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="줄리엣" data-en="Juliet">줄리엣</h1>
+            <a class="fancy-link" href="/characters/juliet">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="줄리엣 빌더" data-en="Juliet Builder">줄리엣 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack,dash">
+            <img src="/assets/juliet/Skill_Attack_Burst.png" alt="화산 사격" data-alt-ko="화산 사격" data-alt-en="Volcanic Shots" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화산 사격" data-en="Volcanic Shots">화산 사격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 직후 공격 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;번 연속으로 추가 사격을 가합니다. 이때 탄약은 3발만 소모됩니다." data-html-en="ATTACK triggered right after DASH shoots &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; times in a row, consuming 3 AMMO">돌진 직후 공격 시 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>번 연속으로 추가 사격을 가합니다. 이때 탄약은 3발만 소모됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/juliet/Skill_Special_Quest_Dream_Shard.png" alt="신랑에게 입맞춤을" data-alt-ko="신랑에게 입맞춤을" data-alt-en="Kiss the Groom" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="신랑에게 입맞춤을" data-en="Kiss the Groom">신랑에게 입맞춤을</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x20): 특수 능력을 1명 이상의 적에게 적중시키면 치명타 확률이 +0.5 증가합니다.
+완료: 특수 능력에 적중당한 적 하나당 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 확률로 줄리엣(이)가 꿈의 파편 2개를 얻습니다." data-html-en="Quest (x20): Hitting at least one enemy with SPECIAL grants +0.5 Crit Chance
+Complete: Any enemy hit by SPECIAL has a &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% chance to grant Juliet 2 Dream Shard(s)">퀘스트 (x20): 특수 능력을 1명 이상의 적에게 적중시키면 치명타 확률이 +0.5 증가합니다.
+완료: 특수 능력에 적중당한 적 하나당 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 확률로 줄리엣(이)가 꿈의 파편 2개를 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/juliet/Skill_Power_Quest_Explode.png" alt="총과 장미" data-alt-ko="총과 장미" data-alt-en="Guns &amp; Roses" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="총과 장미" data-en="Guns &amp; Roses">총과 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x10): 완벽한 사격으로 로미오의 장미를 폭발시켜 적에게 적중시키면 대미지가 +1.0 증가합니다.
+완료: 완벽한 사격으로 장미 폭발 발동 시 범위가 +50% 증가하고 +&lt;span class=&quot;rv-group&quot; data-values=&quot;28|35|42|49&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;28&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;42&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;49&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Quest (x10): Hitting an enemy by exploding Romeo&amp;#x27;s Rose with a PERFECT SHOT grants +1.0 DMG
+Complete: Rose explosions triggered with a PERFECT SHOT gain +50% range and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;28|35|42|49&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;28&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;42&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;49&lt;/span&gt;&lt;/span&gt;% damage">퀘스트 (x10): 완벽한 사격으로 로미오의 장미를 폭발시켜 적에게 적중시키면 대미지가 +1.0 증가합니다.
+완료: 완벽한 사격으로 장미 폭발 발동 시 범위가 +50% 증가하고 +<span class="rv-group" data-values="28|35|42|49"><span class="rv-0">28</span>/<span class="rv-1">35</span>/<span class="rv-2">42</span>/<span class="rv-3">49</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/juliet/Skill_Passive_Bonus_Object.png" alt="결혼 선물" data-alt-ko="결혼 선물" data-alt-en="Wedding Gifts" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="결혼 선물" data-en="Wedding Gifts">결혼 선물</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="줄리엣와 로미오은 마법 물체를 획득할 때마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;25|30|35|40&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;40&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|17|19&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;17&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;19&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;6|7|8|9&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;9&lt;/span&gt;&lt;/span&gt;% 확률로 상대에게 동일한 일반, 희귀 또는 에픽 마법 물체를 선물합니다." data-html-en="Whenever they obtain a Magical Object, Juliet and Romeo have a &lt;span class=&quot;rv-group&quot; data-values=&quot;25|30|35|40&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;40&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|17|19&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;17&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;19&lt;/span&gt;&lt;/span&gt;%/&lt;span class=&quot;rv-group&quot; data-values=&quot;6|7|8|9&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;9&lt;/span&gt;&lt;/span&gt;% chance to gift the other the same common, rare or epic Magical Object">줄리엣와 로미오은 마법 물체를 획득할 때마다 <span class="rv-group" data-values="25|30|35|40"><span class="rv-0">25</span>/<span class="rv-1">30</span>/<span class="rv-2">35</span>/<span class="rv-3">40</span></span>%/<span class="rv-group" data-values="12|15|17|19"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">17</span>/<span class="rv-3">19</span></span>%/<span class="rv-group" data-values="6|7|8|9"><span class="rv-0">6</span>/<span class="rv-1">7</span>/<span class="rv-2">8</span>/<span class="rv-3">9</span></span>% 확률로 상대에게 동일한 일반, 희귀 또는 에픽 마법 물체를 선물합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/juliet/Skill_Power_More_Range.png" alt="장거리 사격" data-alt-ko="장거리 사격" data-alt-en="Longshot" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="장거리 사격" data-en="Longshot">장거리 사격</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력의 범위가 +50% 증가하고, 최대 범위의 절반 너머에 있는 적에게 적중하면 +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="POWER gains +50% range and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage to enemies hit beyond half the maximum range">파워 능력의 범위가 +50% 증가하고, 최대 범위의 절반 너머에 있는 적에게 적중하면 +<span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/juliet/Skill_Attack_Ignite.png" alt="탄환의 열기" data-alt-ko="탄환의 열기" data-alt-en="Hot Shots" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="탄환의 열기" data-en="Hot Shots">탄환의 열기</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 후 2초 내로 공격을 적에게 적중시키면 점화를 부여하고 +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="ATTACKS triggered within 2 second(s) after a POWER apply IGNITE to hit enemies and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">파워 능력 사용 후 2초 내로 공격을 적에게 적중시키면 점화를 부여하고 +<span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/juliet/Skill_Power_Vulnerable.png" alt="그림자탄" data-alt-ko="그림자탄" data-alt-en="Shadow Round" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="그림자탄" data-en="Shadow Round">그림자탄</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="완벽한 사격이 적중당한 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|2.5|3|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt;초 동안 취약 효과를 부여합니다." data-html-en="PERFECT SHOT applies VULNERABLE for &lt;span class=&quot;rv-group&quot; data-values=&quot;2|2.5|3|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt; second(s) to hit enemies">완벽한 사격이 적중당한 적에게 <span class="rv-group" data-values="2|2.5|3|3.5"><span class="rv-0">2</span>/<span class="rv-1">2.5</span>/<span class="rv-2">3</span>/<span class="rv-3">3.5</span></span>초 동안 취약 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/juliet/Skill_Defense_Reload.png" alt="방어 재장전" data-alt-ko="방어 재장전" data-alt-en="Defensive Reload" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="방어 재장전" data-en="Defensive Reload">방어 재장전</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 후 탄약 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;발을 재장전합니다." data-html-en="Reload &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; AMMO after using DEFENSE">방어 사용 후 탄약 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>발을 재장전합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/juliet/Skill_Defense_Ricochet.png" alt="탄환의 연무" data-alt-ko="탄환의 연무" data-alt-en="Bullet Ballet" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="탄환의 연무" data-en="Bullet Ballet">탄환의 연무</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사격이 주위 대상에게 도탄되어 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;%의 공격 대미지를 입힙니다." data-html-en="DEFENSE shots can ricochet to hit nearby targets, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;% ATTACK damage">방어 사격이 주위 대상에게 도탄되어 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>%의 공격 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/juliet/Skill_Trait_Buff.png" alt="용맹한 심장" data-alt-ko="용맹한 심장" data-alt-en="Valiant Hearts" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="용맹한 심장" data-en="Valiant Hearts">용맹한 심장</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;5|6.2|7.5|8.8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6.2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7.5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8.8&lt;/span&gt;&lt;/span&gt;초 동안 로미오와 줄리엣의 이동 속도 및 힘을 +20% 증가시킵니다." data-html-en="TRAIT grants both Romeo and Juliet +20% MOVE SPEED and STRENGTH for &lt;span class=&quot;rv-group&quot; data-values=&quot;5|6.2|7.5|8.8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6.2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7.5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8.8&lt;/span&gt;&lt;/span&gt; second(s)">특성 사용 시 <span class="rv-group" data-values="5|6.2|7.5|8.8"><span class="rv-0">5</span>/<span class="rv-1">6.2</span>/<span class="rv-2">7.5</span>/<span class="rv-3">8.8</span></span>초 동안 로미오와 줄리엣의 이동 속도 및 힘을 +20% 증가시킵니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/juliet/Skill_Passive_More_Ammo.png" alt="대구경탄" data-alt-ko="대구경탄" data-alt-en="Large Chambers" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="대구경탄" data-en="Large Chambers">대구경탄</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="최대 탄약이 2 증가합니다.
+소모한 탄약 1발당 공격 및 파워 능력의 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|3.5|4|4.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;4.5&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Maximum amount of AMMO is increased by 2
+ATTACK and POWER damage are increased by &lt;span class=&quot;rv-group&quot; data-values=&quot;3|3.5|4|4.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;4.5&lt;/span&gt;&lt;/span&gt;% for each missing AMMO">최대 탄약이 2 증가합니다.
+소모한 탄약 1발당 공격 및 파워 능력의 대미지가 <span class="rv-group" data-values="3|3.5|4|4.5"><span class="rv-0">3</span>/<span class="rv-1">3.5</span>/<span class="rv-2">4</span>/<span class="rv-3">4.5</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/juliet/Skill_Special_Heal.png" alt="넘치는 열정" data-alt-ko="넘치는 열정" data-alt-en="Overflowing Passion" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="넘치는 열정" data-en="Overflowing Passion">넘치는 열정</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 1명 이상의 적에게 적중할 때마다 주위 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;6|7.5|9|10.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10.5&lt;/span&gt;&lt;/span&gt; 회복시킵니다." data-html-en="SPECIAL restores &lt;span class=&quot;rv-group&quot; data-values=&quot;6|7.5|9|10.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10.5&lt;/span&gt;&lt;/span&gt; Health to all Heroes around whenever it hits at least an enemy">특수 능력이 1명 이상의 적에게 적중할 때마다 주위 모든 영웅의 체력을 <span class="rv-group" data-values="6|7.5|9|10.5"><span class="rv-0">6</span>/<span class="rv-1">7.5</span>/<span class="rv-2">9</span>/<span class="rv-3">10.5</span></span> 회복시킵니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/juliet/Skill_Power_Double_Shot.png" alt="2연발" data-alt-ko="2연발" data-alt-en="Double Tap" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="2연발" data-en="Double Tap">2연발</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 길게 누르면 연속으로 2번 발동합니다.
+두 번째 사격은 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Hold POWER to trigger 2 shots in a row
+The second shot deals &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;% damage">파워 능력을 길게 누르면 연속으로 2번 발동합니다.
+두 번째 사격은 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/juliet/Skill_Attack_Rose_AOE.png" alt="휘몰아치는 장미" data-alt-ko="휘몰아치는 장미" data-alt-en="Swirling Rose" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="휘몰아치는 장미" data-en="Swirling Rose">휘몰아치는 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격이 로미오의 장미에 적중하면 장미가 회전하며 주위 모든 적에게 줄리엣 공격 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|100|115&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;115&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="ATTACKS hitting Romeo&amp;#x27;s Roses make them spin, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|100|115&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;115&lt;/span&gt;&lt;/span&gt;% of Juliet&amp;#x27;s ATTACK damage all around">공격이 로미오의 장미에 적중하면 장미가 회전하며 주위 모든 적에게 줄리엣 공격 대미지의 <span class="rv-group" data-values="60|75|100|115"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">100</span>/<span class="rv-3">115</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/juliet/Skill_Special_Projectile.png" alt="사랑의 불꽃" data-alt-ko="사랑의 불꽃" data-alt-en="Love Sparks" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="사랑의 불꽃" data-en="Love Sparks">사랑의 불꽃</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 사용 시 주위 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;발의 유도 투사체를 발사하여 각각 18의 대미지를 입힙니다." data-html-en="SPECIAL fires &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; homing projectiles towards nearby enemies, each one dealing 18 damage">특수 능력 사용 시 주위 적에게 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>발의 유도 투사체를 발사하여 각각 18의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/juliet/Skill_Attack_Close_Combat.png" alt="녹아웃" data-alt-ko="녹아웃" data-alt-en="Knockout" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="녹아웃" data-en="Knockout">녹아웃</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="줄리엣이 적과 매우 근접한 상태로 공격 시 권총으로 가격하여, 근거리에 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다. 이때 탄약을 소모하지 않습니다. (재사용 대기 시간 4초)" data-html-en="When Juliet is very close to an enemy, ATTACK turns into a strike using her pistol&amp;#x27;s butt dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% damage at close range without consuming AMMO (4 seconds cooldown)">줄리엣이 적과 매우 근접한 상태로 공격 시 권총으로 가격하여, 근거리에 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%의 대미지를 입힙니다. 이때 탄약을 소모하지 않습니다. (재사용 대기 시간 4초)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/juliet/Skill_Dash_Shield.png" alt="편안한 존재감" data-alt-ko="편안한 존재감" data-alt-en="Comforting Presence" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="편안한 존재감" data-en="Comforting Presence">편안한 존재감</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진으로 영웅을 통과하면 줄리엣과 통과한 모든 영웅에게 6초 동안 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 보호막을 부여합니다." data-html-en="Crossing through a Hero using DASH grants &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; SHIELD for 6 seconds to Juliet and all Heroes crossed">돌진으로 영웅을 통과하면 줄리엣과 통과한 모든 영웅에게 6초 동안 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 보호막을 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/juliet/Skill_Power_Attack_Backstep.png" alt="폭발적인 후퇴" data-alt-ko="폭발적인 후퇴" data-alt-en="Explosive Backstep" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발적인 후퇴" data-en="Explosive Backstep">폭발적인 후퇴</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 누른 상태로 공격 사용 시 줄리엣이 뒤로 물러나 지면에 사격을 가하여, 해당 지역에 파워 능력 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="While holding POWER, using ATTACK makes Juliet step back and shoot to the ground, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;% POWER’s damage in a zone">파워 능력을 누른 상태로 공격 사용 시 줄리엣이 뒤로 물러나 지면에 사격을 가하여, 해당 지역에 파워 능력 대미지의 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/juliet/Skill_Defense_More_Shots.png" alt="눈먼 탄환" data-alt-ko="눈먼 탄환" data-alt-en="Blind Shots" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="눈먼 탄환" data-en="Blind Shots">눈먼 탄환</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 남은 탄약보다 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;발 더 많은 탄환을 발사합니다." data-html-en="DEFENSE fires &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; more shot(s) than the number of AMMO remaining">방어 시 남은 탄약보다 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>발 더 많은 탄환을 발사합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/juliet/Skill_Trait_AOE.png" alt="심장 박동" data-alt-ko="심장 박동" data-alt-en="Heartbeat" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="심장 박동" data-en="Heartbeat">심장 박동</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성을 사용하거나 로미오의 특성 효과를 받으면 음파를 방출해 줄리엣 사방으로 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Using TRAIT or receiving Romeo’s TRAIT triggers a sonic wave dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt; damage all around Juliet">특성을 사용하거나 로미오의 특성 효과를 받으면 음파를 방출해 줄리엣 사방으로 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/juliet/Skill_Power_Cone_Damage.png" alt="유산탄" data-alt-ko="유산탄" data-alt-en="Shrapnel" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="유산탄" data-en="Shrapnel">유산탄</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 시 추가로 유산탄 폭발이 발동해 원뿔 모양 범위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Using POWER also triggers a shrapnel burst dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage in a cone">파워 능력 사용 시 추가로 유산탄 폭발이 발동해 원뿔 모양 범위에 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/juliet/Skill_Attack_Power.png" alt="행운의 사격" data-alt-ko="행운의 사격" data-alt-en="Lucky Shot" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="행운의 사격" data-en="Lucky Shot">행운의 사격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% 확률로 파워 사격이 됩니다." data-html-en="ATTACKS have a &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% chance to turn into a POWER shot">공격 시 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>% 확률로 파워 사격이 됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/juliet/Ability_Juliet_Ultimate_1.png" alt="광란의 왈츠" data-alt-ko="광란의 왈츠" data-alt-en="Wild Waltz" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="광란의 왈츠" data-en="Wild Waltz">광란의 왈츠</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="줄리엣이 로미오 방향으로 질주하며 광역 대미지를 입히는 무형의 춤을 선보입니다." data-html-en="Juliet rushes towards Romeo to perform an INTANGIBLE dance dealing area damage">줄리엣이 로미오 방향으로 질주하며 광역 대미지를 입히는 무형의 춤을 선보입니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/juliet/Ability_Juliet_Ultimate_2.png" alt="독성 플라스크" data-alt-ko="독성 플라스크" data-alt-en="Poison Flask" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="독성 플라스크" data-en="Poison Flask">독성 플라스크</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공중에 독성 플라스크를 던집니다.
+타이밍에 맞춰 궁극기를 다시 발동하면 플라스크를 쏴 폭발시켜 넓은 범위에 대미지를 입힙니다." data-html-en="Throw a poison flask in the air
+Trigger ULTIMATE again at the right time to shoot the flask and make it explode, dealing damage in a wide area">공중에 독성 플라스크를 던집니다.
+타이밍에 맞춰 궁극기를 다시 발동하면 플라스크를 쏴 폭발시켜 넓은 범위에 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/juliet/Skill_Ultimate_1_Heal.png" alt="열정의 춤" data-alt-ko="열정의 춤" data-alt-en="Passion Dance" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="열정의 춤" data-en="Passion Dance">열정의 춤</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 춤이 지속되는 동안 1초마다 주위 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;에서 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;만큼 치유합니다. (춤 이동 속도에 비례)" data-html-en="Restore between &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; and &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; Health per seconds to all Heroes nearby during ULTIMATE’s dance (depending on dance movement speed)">궁극기 춤이 지속되는 동안 1초마다 주위 모든 영웅의 체력을 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>에서 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>만큼 치유합니다. (춤 이동 속도에 비례)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/juliet/Skill_Ultimate_1_End_AOE.png" alt="화려한 마무리" data-alt-ko="화려한 마무리" data-alt-en="Flashy Ending" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화려한 마무리" data-en="Flashy Ending">화려한 마무리</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 지속시간 동안 로미오와 줄리엣의 움직임이 일치하는 정도에 따라 춤 게이지가 차오릅니다.
+춤이 끝날 때 폭발을 일으켜 &lt;span class=&quot;rv-group&quot; data-values=&quot;270|337|405|472&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;270&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;337&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;405&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;472&lt;/span&gt;&lt;/span&gt;에서 &lt;span class=&quot;rv-group&quot; data-values=&quot;540|675|810|945&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;540&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;675&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;810&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;945&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다. (춤 게이지 레벨에 비례)" data-html-en="Dancing gauge can be filled up according to the synchronization of Romeo and Juliet&amp;#x27;s movements during ULTIMATE
+Trigger an explosion at the end of the dance dealing from &lt;span class=&quot;rv-group&quot; data-values=&quot;270|337|405|472&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;270&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;337&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;405&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;472&lt;/span&gt;&lt;/span&gt; to &lt;span class=&quot;rv-group&quot; data-values=&quot;540|675|810|945&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;540&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;675&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;810&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;945&lt;/span&gt;&lt;/span&gt; area damage (based on dancing gauge level)">궁극기 지속시간 동안 로미오와 줄리엣의 움직임이 일치하는 정도에 따라 춤 게이지가 차오릅니다.
+춤이 끝날 때 폭발을 일으켜 <span class="rv-group" data-values="270|337|405|472"><span class="rv-0">270</span>/<span class="rv-1">337</span>/<span class="rv-2">405</span>/<span class="rv-3">472</span></span>에서 <span class="rv-group" data-values="540|675|810|945"><span class="rv-0">540</span>/<span class="rv-1">675</span>/<span class="rv-2">810</span>/<span class="rv-3">945</span></span>의 광역 대미지를 입힙니다. (춤 게이지 레벨에 비례)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/juliet/Skill_Ultimate_2_Marked.png" alt="역병 플라스크" data-alt-ko="역병 플라스크" data-alt-en="Plague Flask" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="역병 플라스크" data-en="Plague Flask">역병 플라스크</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 폭발에 휘말린 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 동안 표식을 남깁니다." data-html-en="ULTIMATE’s explosion applies MARKED to hit enemies for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; second(s)">궁극기 폭발에 휘말린 적에게 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 동안 표식을 남깁니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash,ultimate">
+            <img src="/assets/juliet/Skill_Ultimate_2_Dash_AOE.png" alt="불안정한 혼합물" data-alt-ko="불안정한 혼합물" data-alt-en="Unstable Concoction" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불안정한 혼합물" data-en="Unstable Concoction">불안정한 혼합물</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 시 줄리엣이 지면에 독성 플라스크를 떨어뜨려 해당 지역에 &lt;span class=&quot;rv-group&quot; data-values=&quot;30|40|50|60&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;60&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Using DASH makes Juliet drop a flask of poison to the ground, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;30|40|50|60&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;60&lt;/span&gt;&lt;/span&gt; damage in a zone">돌진 시 줄리엣이 지면에 독성 플라스크를 떨어뜨려 해당 지역에 <span class="rv-group" data-values="30|40|50|60"><span class="rv-0">30</span>/<span class="rv-1">40</span>/<span class="rv-2">50</span>/<span class="rv-3">60</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

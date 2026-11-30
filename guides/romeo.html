@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="로미오 특성 도감 | Ravenswatcher" data-title-en="Romeo Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>로미오 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 로미오 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/romeo.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="로미오 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 로미오 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/romeo.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="로미오" data-en="Romeo">로미오</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/romeo/portrait.webp" alt="로미오" data-alt-ko="로미오" data-alt-en="Romeo" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="로미오" data-en="Romeo">로미오</h1>
+            <a class="fancy-link" href="/characters/romeo">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="로미오 빌더" data-en="Romeo Builder">로미오 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack,defense,dash">
+            <img src="/assets/romeo/Skill_Attack_Panache.png" alt="위풍당당" data-alt-ko="위풍당당" data-alt-en="Panache" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="위풍당당" data-en="Panache">위풍당당</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 공격이나 방어의 받아치기 등 추가 공격을 적에게 적중시키면 위풍당당 중첩이 하나 부여됩니다(최대 3).
+위풍당당 중첩 하나당 공격 대미지가 20% 증가하고 공격 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% 증가합니다. 로미오가 적중당하면 위풍당당 중첩을 모두 잃습니다." data-html-en="Hitting an enemy with any additional ATTACK move, such as DASH attack or DEFENSE&amp;#x27;s Ripost, grants one Panache token (up to 3)
+Each Panache token increases ATTACK damage by 20% and grants +&lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% ATTACK SPEED, all Panache tokens are lost when Romeo is hit">돌진 공격이나 방어의 받아치기 등 추가 공격을 적에게 적중시키면 위풍당당 중첩이 하나 부여됩니다(최대 3).
+위풍당당 중첩 하나당 공격 대미지가 20% 증가하고 공격 속도가 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>% 증가합니다. 로미오가 적중당하면 위풍당당 중첩을 모두 잃습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/romeo/Skill_Special_Quest_Dream_Shard.png" alt="신부에게 입맞춤을" data-alt-ko="신부에게 입맞춤을" data-alt-en="Kiss the Bride" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="신부에게 입맞춤을" data-en="Kiss the Bride">신부에게 입맞춤을</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x20): 특수 능력을 1명 이상의 적에게 적중시키면 치명타 확률이 +0.5 증가합니다.
+완료: 특수 능력에 적중당한 적 하나당 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 확률로 로미오(이)가 꿈의 파편 2개를 얻습니다." data-html-en="Quest (x20): Hitting at least one enemy with SPECIAL grants +0.5 Crit Chance
+Complete: Any enemy hit by SPECIAL has a &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% chance to grant Romeo 2 Dream Shard(s)">퀘스트 (x20): 특수 능력을 1명 이상의 적에게 적중시키면 치명타 확률이 +0.5 증가합니다.
+완료: 특수 능력에 적중당한 적 하나당 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 확률로 로미오(이)가 꿈의 파편 2개를 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/romeo/Skill_Defense_Quest.png" alt="비밀 무기" data-alt-ko="비밀 무기" data-alt-en="Secret Weapon" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="비밀 무기" data-en="Secret Weapon">비밀 무기</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x20): 방어 중 공격을 1회 이상 막으면 대미지가 +0.5 증가합니다.
+완료: 막기 성공 1회당 방어 후에 가하는 받이치기 공격의 대미지가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다. (최대 4번 중첩)" data-html-en="Quest(x20): Blocking at least once during DEFENSE grants +0.5 DMG
+Complete: Ripost ATTACK after DEFENSE deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage per successful block (up to 4 times)">퀘스트 (x20): 방어 중 공격을 1회 이상 막으면 대미지가 +0.5 증가합니다.
+완료: 막기 성공 1회당 방어 후에 가하는 받이치기 공격의 대미지가 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다. (최대 4번 중첩)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/romeo/Skill_Power_Chilled.png" alt="얼음 장미" data-alt-ko="얼음 장미" data-alt-en="Ice Rose" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음 장미" data-en="Ice Rose">얼음 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 사용 시 얼음 장미를 던져 적중당한 적에게 빙결 효과를 부여합니다.
+파워가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="POWER now throws ice Roses, applying CHILLED to hit enemies
+POWER deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;% damage">파워 사용 시 얼음 장미를 던져 적중당한 적에게 빙결 효과를 부여합니다.
+파워가 +<span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/romeo/Skill_Power_Heal.png" alt="치유의 장미" data-alt-ko="치유의 장미" data-alt-en="Healing Rose" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="치유의 장미" data-en="Healing Rose">치유의 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 장미가 적에게 2회 적중할 때마다 주위 모든 영웅을 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|2.5|3|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt;만큼 치유합니다." data-html-en="Every 2 times the POWER Rose hits an enemy, it restores &lt;span class=&quot;rv-group&quot; data-values=&quot;2|2.5|3|3.5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2.5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;3.5&lt;/span&gt;&lt;/span&gt; Health to all Heroes around">파워 장미가 적에게 2회 적중할 때마다 주위 모든 영웅을 <span class="rv-group" data-values="2|2.5|3|3.5"><span class="rv-0">2</span>/<span class="rv-1">2.5</span>/<span class="rv-2">3</span>/<span class="rv-3">3.5</span></span>만큼 치유합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/romeo/Skill_Attack_Kick.png" alt="발차기" data-alt-ko="발차기" data-alt-en="Kick" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="발차기" data-en="Kick">발차기</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 콤보에 발차기가 추가되어 &lt;span class=&quot;rv-group&quot; data-values=&quot;48|60|72|84&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;72&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;84&lt;/span&gt;&lt;/span&gt;의 대미지를 주며, 가벼운 적은 뒤로 밀쳐냅니다." data-html-en="Adds a kick to ATTACK combo, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;48|60|72|84&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;72&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;84&lt;/span&gt;&lt;/span&gt; damage and pushing light enemies back">공격 콤보에 발차기가 추가되어 <span class="rv-group" data-values="48|60|72|84"><span class="rv-0">48</span>/<span class="rv-1">60</span>/<span class="rv-2">72</span>/<span class="rv-3">84</span></span>의 대미지를 주며, 가벼운 적은 뒤로 밀쳐냅니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power,defense">
+            <img src="/assets/romeo/Skill_Attack_Power_Ripost.png" alt="맹공" data-alt-ko="맹공" data-alt-en="Relentless Assaults" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="맹공" data-en="Relentless Assaults">맹공</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 사용 직후 공격 시 방어의 받아치기가 발동해 연속 공격으로 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;64|80|96|112&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;64&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;96&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;112&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="ATTACK used right after POWER triggers DEFENSE&amp;#x27;s Ripost launching a flurry of attacks, dealing up to &lt;span class=&quot;rv-group&quot; data-values=&quot;64|80|96|112&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;64&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;96&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;112&lt;/span&gt;&lt;/span&gt; damage">파워 사용 직후 공격 시 방어의 받아치기가 발동해 연속 공격으로 최대 <span class="rv-group" data-values="64|80|96|112"><span class="rv-0">64</span>/<span class="rv-1">80</span>/<span class="rv-2">96</span>/<span class="rv-3">112</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/romeo/Skill_Special_Buff_Attack.png" alt="용기의 쇄도" data-alt-ko="용기의 쇄도" data-alt-en="Surge of bravery" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="용기의 쇄도" data-en="Surge of bravery">용기의 쇄도</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 입맞춤 후, 다음 &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt;회의 공격 범위가 +30%, 대미지는 +30% 증가합니다." data-html-en="After SPECIAL&amp;#x27;s kiss, next &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt; ATTACKS gain +30% range and deal +30% damage">특수 입맞춤 후, 다음 <span class="rv-group" data-values="6|8|10|12"><span class="rv-0">6</span>/<span class="rv-1">8</span>/<span class="rv-2">10</span>/<span class="rv-3">12</span></span>회의 공격 범위가 +30%, 대미지는 +30% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/romeo/Skill_Power_Trail.png" alt="가시 장미" data-alt-ko="가시 장미" data-alt-en="Thorny Rose" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="가시 장미" data-en="Thorny Rose">가시 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 장미가 개화하면 가시의 길 5개가 뻗어나가며 접촉하는 적에게 1초마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;13|16|20|23&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;13&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;23&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="When POWER Rose blooms, 5 paths of thorns spread around, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;13|16|20|23&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;13&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;23&lt;/span&gt;&lt;/span&gt; damage per second to enemies crossing through">파워 장미가 개화하면 가시의 길 5개가 뻗어나가며 접촉하는 적에게 1초마다 <span class="rv-group" data-values="13|16|20|23"><span class="rv-0">13</span>/<span class="rv-1">16</span>/<span class="rv-2">20</span>/<span class="rv-3">23</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,defense">
+            <img src="/assets/romeo/Skill_Defense_Power.png" alt="흐드러지는 회피" data-alt-ko="흐드러지는 회피" data-alt-en="Floral Dodge" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="흐드러지는 회피" data-en="Floral Dodge">흐드러지는 회피</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 파워 장미를 생성하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="DEFENSE now creates a POWER Rose dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">방어 시 파워 장미를 생성하여 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/romeo/Skill_Special_Ignite.png" alt="불타는 입맞춤" data-alt-ko="불타는 입맞춤" data-alt-en="Burning Kiss" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불타는 입맞춤" data-en="Burning Kiss">불타는 입맞춤</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력의 유효 영역이 +25% 넓어집니다. 적중당한 적에게 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히고 점화 효과를 부여합니다." data-html-en="SPECIAL&amp;#x27;s area of effect gains +25% range, +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage and applies IGNITE to hit enemies">특수 능력의 유효 영역이 +25% 넓어집니다. 적중당한 적에게 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입히고 점화 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/romeo/Skill_Trait_AOE.png" alt="가시의 오라" data-alt-ko="가시의 오라" data-alt-en="Thorns Aura" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="가시의 오라" data-en="Thorns Aura">가시의 오라</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성을 사용하거나 줄리엣의 특성 효과를 받으면 로미오 주위로 가시의 오라가 형성되어 6초 동안 1초마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="After using TRAIT or receiving Juliet&amp;#x27;s TRAIT, an aura of thorns appears around Romeo, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; area damage per second for 6 seconds">특성을 사용하거나 줄리엣의 특성 효과를 받으면 로미오 주위로 가시의 오라가 형성되어 6초 동안 1초마다 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/romeo/Skill_Trait_Beam.png" alt="사랑의 인연" data-alt-ko="사랑의 인연" data-alt-en="Love Thread" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="사랑의 인연" data-en="Love Thread">사랑의 인연</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시 6초 동안 줄리엣 방향으로 광선을 방출해 접촉하는 적에게 1초마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;44|55|65|76&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;44&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;65&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;76&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Using TRAIT casts a beam towards Juliet for 6 second(s), dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;44|55|65|76&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;44&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;65&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;76&lt;/span&gt;&lt;/span&gt; damage per second to crossed enemies">특성 사용 시 6초 동안 줄리엣 방향으로 광선을 방출해 접촉하는 적에게 1초마다 <span class="rv-group" data-values="44|55|65|76"><span class="rv-0">44</span>/<span class="rv-1">55</span>/<span class="rv-2">65</span>/<span class="rv-3">76</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/romeo/Skill_Dash_Attack_Return.png" alt="번뜩이는 칼날" data-alt-ko="번뜩이는 칼날" data-alt-en="Flash of Steel" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="번뜩이는 칼날" data-en="Flash of Steel">번뜩이는 칼날</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 공격 중 돌진을 길게 누르면 로미오가 시작점으로 돌진해 경로상의 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Holding DASH during a dash attack makes Romeo rush back towards his starting location, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;% damage on its path">돌진 공격 중 돌진을 길게 누르면 로미오가 시작점으로 돌진해 경로상의 적에게 <span class="rv-group" data-values="120|150|180|210"><span class="rv-0">120</span>/<span class="rv-1">150</span>/<span class="rv-2">180</span>/<span class="rv-3">210</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/romeo/Skill_Defense_Shield.png" alt="헌신적인 수호자" data-alt-ko="헌신적인 수호자" data-alt-en="Selfless Defender" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="헌신적인 수호자" data-en="Selfless Defender">헌신적인 수호자</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 중 공격을 1회 이상 막으면 주위 모든 영웅에게 8초 동안 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;의 보호막을 부여합니다." data-html-en="Blocking at least one attack during DEFENSE grants &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; SHIELD for 8 second(s) to all Heroes around">방어 중 공격을 1회 이상 막으면 주위 모든 영웅에게 8초 동안 <span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span>의 보호막을 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/romeo/Skill_Attack_Rose_Seed.png" alt="치명적인 가시덤불" data-alt-ko="치명적인 가시덤불" data-alt-en="Deadly Brambles" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="치명적인 가시덤불" data-en="Deadly Brambles">치명적인 가시덤불</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 콤보의 4번째 공격이 적에게 가시덤불을 심어 5초에 걸쳐 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다.
+로미오가 영향을 받는 적에게 다시 가시덤불을 심거나 해당 적이 사망하면 가시덤불이 폭발해 &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;%의 광역 대미지를 입힙니다." data-html-en="4th strike of ATTACK combo implants brambles on enemies, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage over 5 seconds
+Brambles explode when Romeo implants again on affected enemy or on enemy death, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;% area damage">공격 콤보의 4번째 공격이 적에게 가시덤불을 심어 5초에 걸쳐 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 대미지를 입힙니다.
+로미오가 영향을 받는 적에게 다시 가시덤불을 심거나 해당 적이 사망하면 가시덤불이 폭발해 <span class="rv-group" data-values="200|250|300|350"><span class="rv-0">200</span>/<span class="rv-1">250</span>/<span class="rv-2">300</span>/<span class="rv-3">350</span></span>%의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/romeo/Skill_Attack_Block.png" alt="검객의 반사신경" data-alt-ko="검객의 반사신경" data-alt-en="Fencing Reflex" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="검객의 반사신경" data-en="Fencing Reflex">검객의 반사신경</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="로미오가 적중당하면 기본 공격이 막기가 됩니다. (최대 5초마다 발동)
+공격을 막으면 4초 동안 로미오의 치명타 확률이 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Basic ATTACKS can turn into a block when Romeo gets hit (every 5 seconds max)
+After it blocks, Romeo gains +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% Crit Chance for 4 second(s)">로미오가 적중당하면 기본 공격이 막기가 됩니다. (최대 5초마다 발동)
+공격을 막으면 4초 동안 로미오의 치명타 확률이 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/romeo/Skill_Power_Cone_Attack.png" alt="꽃잎의 향연" data-alt-ko="꽃잎의 향연" data-alt-en="Swarm of Petals" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="꽃잎의 향연" data-en="Swarm of Petals">꽃잎의 향연</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 사용 시 원뿔 모양 범위에 무수한 꽃잎을 방출해 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히고 가벼운 적은 뒤로 밀쳐냅니다." data-html-en="Using POWER also launches a swarm of petals in a cone, pushing back light enemies and dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">파워 사용 시 원뿔 모양 범위에 무수한 꽃잎을 방출해 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입히고 가벼운 적은 뒤로 밀쳐냅니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/romeo/Skill_Defense_AOE.png" alt="소용돌이치는 바람" data-alt-ko="소용돌이치는 바람" data-alt-en="Wind Spiral" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="소용돌이치는 바람" data-en="Wind Spiral">소용돌이치는 바람</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 로미오 주위로 소용돌이치는 바람을 생성하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="DEFENSE creates a wind spiral around Romeo dealing up to &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; area damage">방어 시 로미오 주위로 소용돌이치는 바람을 생성하여 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,dash">
+            <img src="/assets/romeo/Skill_Dash_AOE_Attack.png" alt="광역 타격" data-alt-ko="광역 타격" data-alt-en="Broad Stroke" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="광역 타격" data-en="Broad Stroke">광역 타격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 직후에 공격 사용 시 광역 타격이 발동해 사방에 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="ATTACK used right after DASH triggers a broad stroke, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% damage all around">돌진 직후에 공격 사용 시 광역 타격이 발동해 사방에 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/romeo/Skill_Special_Invulnerable.png" alt="사랑의 방패" data-alt-ko="사랑의 방패" data-alt-en="Love Shield" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="사랑의 방패" data-en="Love Shield">사랑의 방패</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 입맞춤 후, 로미오와 줄리엣이 사랑의 보호막으로 감싸여 4초 동안 무적 상태가 됩니다. (최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;14|12|10|8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8&lt;/span&gt;&lt;/span&gt;초마다 발동)" data-html-en="After SPECIAL&amp;#x27;s kiss, Romeo and Juliet are surrounded by a Love Shield, making them INVINCIBLE for 4 seconds (every &lt;span class=&quot;rv-group&quot; data-values=&quot;14|12|10|8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8&lt;/span&gt;&lt;/span&gt; seconds max)">특수 입맞춤 후, 로미오와 줄리엣이 사랑의 보호막으로 감싸여 4초 동안 무적 상태가 됩니다. (최대 <span class="rv-group" data-values="14|12|10|8"><span class="rv-0">14</span>/<span class="rv-1">12</span>/<span class="rv-2">10</span>/<span class="rv-3">8</span></span>초마다 발동)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/romeo/Skill_Power_Burst.png" alt="폭발하는 만개" data-alt-ko="폭발하는 만개" data-alt-en="Bursting Bloom" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발하는 만개" data-en="Bursting Bloom">폭발하는 만개</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 장미가 개화하면 꽃잎이 폭발하며 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 광역 대미지를 입힙니다." data-html-en="When POWER Rose blooms, trigger a burst of petals dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% area damage">파워 장미가 개화하면 꽃잎이 폭발하며 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/romeo/Ability_Romeo_Ultimate_1.png" alt="광란의 왈츠" data-alt-ko="광란의 왈츠" data-alt-en="Wild Waltz" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="광란의 왈츠" data-en="Wild Waltz">광란의 왈츠</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="로미오이 줄리엣 방향으로 질주하며 광역 대미지를 입히는 무형의 춤을 선보입니다." data-html-en="Romeo rushes towards Juliet to perform an INTANGIBLE dance dealing area damage">로미오이 줄리엣 방향으로 질주하며 광역 대미지를 입히는 무형의 춤을 선보입니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/romeo/Ability_Romeo_Ultimate_2.png" alt="검은 장미" data-alt-ko="검은 장미" data-alt-en="Black Roses" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="검은 장미" data-en="Black Roses">검은 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="적을 관통하는 검은 장미 여러 송이를 보냅니다." data-html-en="Send a swarm of black Roses piercing through enemies">적을 관통하는 검은 장미 여러 송이를 보냅니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/romeo/Skill_Ultimate_1_Ignite.png" alt="타오르는 춤" data-alt-ko="타오르는 춤" data-alt-en="Burning Dance" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="타오르는 춤" data-en="Burning Dance">타오르는 춤</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 적중당한 적에게 점화 효과를 부여하고 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="ULTIMATE applies IGNITE to hit enemies and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">궁극기가 적중당한 적에게 점화 효과를 부여하고 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/romeo/Skill_Ultimate_1_Projectile.png" alt="폭발적인 공연" data-alt-ko="폭발적인 공연" data-alt-en="Explosive Performance" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발적인 공연" data-en="Explosive Performance">폭발적인 공연</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 춤이 지속되는 동안 사방으로 &lt;span class=&quot;rv-group&quot; data-values=&quot;24|30|36|42&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;42&lt;/span&gt;&lt;/span&gt;개의 폭죽을 발사합니다. 폭죽은 접촉 시 폭발해 각각 17의 대미지를 입힙니다." data-html-en="During ULTIMATE&amp;#x27;s dance, launch &lt;span class=&quot;rv-group&quot; data-values=&quot;24|30|36|42&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;42&lt;/span&gt;&lt;/span&gt; firework rockets all around, exploding on impact and dealing 17 damage each">궁극기 춤이 지속되는 동안 사방으로 <span class="rv-group" data-values="24|30|36|42"><span class="rv-0">24</span>/<span class="rv-1">30</span>/<span class="rv-2">36</span>/<span class="rv-3">42</span></span>개의 폭죽을 발사합니다. 폭죽은 접촉 시 폭발해 각각 17의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,ultimate">
+            <img src="/assets/romeo/Skill_Ultimate_2_Attack_Rose.png" alt="근조 화환" data-alt-ko="근조 화환" data-alt-en="Funeral Bouquet" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="근조 화환" data-en="Funeral Bouquet">근조 화환</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 시 궁극기의 검은 장미를 던져 각각 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|3.8|4.5|5.2&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3.8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4.5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5.2&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="ATTACKS throw ULTIMATE&amp;#x27;s Black Roses, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;3|3.8|4.5|5.2&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3.8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4.5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5.2&lt;/span&gt;&lt;/span&gt; damage each">공격 시 궁극기의 검은 장미를 던져 각각 <span class="rv-group" data-values="3|3.8|4.5|5.2"><span class="rv-0">3</span>/<span class="rv-1">3.8</span>/<span class="rv-2">4.5</span>/<span class="rv-3">5.2</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/romeo/Skill_Ultimate_2_Wide_And_AOE.png" alt="매혹의 장미" data-alt-ko="매혹의 장미" data-alt-en="Tempestuous Roses" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="매혹의 장미" data-en="Tempestuous Roses">매혹의 장미</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="로미오가 넓은 원뿔 모양 범위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;56|64|72|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;56&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;64&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;72&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;송이의 검은 장미를 던져 각각 13의 대미지를 입힌 다음, 소용돌이에 둘러싸여 1초마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="Romeo throws &lt;span class=&quot;rv-group&quot; data-values=&quot;56|64|72|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;56&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;64&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;72&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt; Black Roses in a wide cone dealing 13 damage each and is now surrounded by a tempest dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt; area damage per second">로미오가 넓은 원뿔 모양 범위에 <span class="rv-group" data-values="56|64|72|80"><span class="rv-0">56</span>/<span class="rv-1">64</span>/<span class="rv-2">72</span>/<span class="rv-3">80</span></span>송이의 검은 장미를 던져 각각 13의 대미지를 입힌 다음, 소용돌이에 둘러싸여 1초마다 <span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

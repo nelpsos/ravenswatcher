@@ -271,7 +271,9 @@ function applyLanguage(lang) {
     }
   });
 
-
+  document.querySelectorAll("[data-ko][data-en]").forEach((el) => {
+    el.textContent = lang === "en" ? el.dataset.en : el.dataset.ko;
+  });
 }
 
 function rarityFilterClickHandler(event) {
@@ -323,6 +325,15 @@ function DOMContentLoadedHandler() {
   applyColorTheme(savedColorTheme);
   applyLanguage(currentLang);
 }
+
+window.addEventListener("pageshow", () => {
+  applyColorTheme(getUserColorTheme());
+  const nextLang = getUserLanguage();
+  if (nextLang !== currentLang) {
+    currentLang = nextLang;
+    applyLanguage(currentLang);
+  }
+});
 
 function darkModeToggleClickHandler() {
   const currentColorTheme =
@@ -459,18 +470,55 @@ function createCharacterImage(character) {
   img.setAttribute("data-character", character.id);
   img.setAttribute("src", `/assets/${character.id}/portrait.webp`);
   img.setAttribute("alt", getLocalizedName(character));
-  characterButtonsContainer.insertBefore(img, characterButtonsContainer.lastElementChild);
+  characterButtonsContainer.appendChild(img);
+}
+
+function setRobotsMeta(content) {
+  let meta = document.querySelector('meta[name="robots"]');
+  if (!content) {
+    if (meta) meta.remove();
+    return;
+  }
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "robots";
+    document.head.appendChild(meta);
+  }
+  meta.content = content;
+}
+
+function updatePageSeo(title, description) {
+  document.title = title;
+  const descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta && description) {
+    descMeta.setAttribute("content", description);
+  }
 }
 
 function showPage(pageId, characterId) {
+  const notFoundPage = document.getElementById("not-found-page");
+  if (notFoundPage) {
+    notFoundPage.hidden = true;
+    notFoundPage.innerHTML = "";
+  }
+  setRobotsMeta(null);
+
   if (pageId === "main") {
     mainPage.style.display = "block";
     detailPage.style.display = "none";
-
+    updatePageSeo(
+      "Ravenswatcher | Ravenswatch 빌더 & 특성 도감",
+      "Ravenswatch 13명 영웅의 특성, 궁극기, 멜로디, 마법 물체 빌드를 설계하고 저장·공유할 수 있는 빌더 및 도감입니다."
+    );
     refreshPublicBuilds();
-
-
   } else if (pageId === "detail") {
+    const character = characters.find((char) => char.id === characterId);
+    if (character) {
+      updatePageSeo(
+        `${getLocalizedName(character)} 빌더 | Ravenswatcher`,
+        `Ravenswatch ${character.name}의 시작 특성, 일반 특성, 궁극기, 멜로디, 마법 물체 빌드를 조합하고 공유하세요.`
+      );
+    }
     showCharacterPage(characterId, routeVersion);
     mainPage.style.display = "none";
     detailPage.style.display = "block";
@@ -478,12 +526,27 @@ function showPage(pageId, characterId) {
 }
 
 function show404Page() {
-  // 404 페이지 표시 로직
-  fetch("/404.html")
-    .then((response) => response.text())
-    .then((html) => {
-      document.getElementById("app").innerHTML = html;
-    });
+  mainPage.style.display = "none";
+  detailPage.style.display = "none";
+  setRobotsMeta("noindex, nofollow");
+  updatePageSeo(
+    "페이지를 찾을 수 없습니다 | Ravenswatcher",
+    "요청하신 페이지를 찾을 수 없습니다."
+  );
+
+  const notFoundPage = document.getElementById("not-found-page");
+  if (!notFoundPage) return;
+  notFoundPage.hidden = false;
+  notFoundPage.innerHTML = `
+    <section class="not-found-box" role="alert">
+      <h2>페이지를 찾을 수 없습니다 (404)</h2>
+      <p>요청하신 영웅이나 페이지 주소가 올바르지 않거나 삭제되었습니다.<br />아래 버튼을 통해 빌더 또는 특성 도감으로 이동해 주세요.</p>
+      <div class="not-found-actions">
+        <a class="fancy-link" href="/"><fancy-button background-color="blue"><span slot="text">빌더 홈으로</span></fancy-button></a>
+        <a class="fancy-link" href="/guides/"><fancy-button><span slot="text">도감 보기</span></fancy-button></a>
+      </div>
+    </section>
+  `;
 }
 
 function handleRouteChange() {

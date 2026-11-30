@@ -3,9 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ravenswatcher</title>
+    <title>Ravenswatcher | Ravenswatch 빌더 &amp; 특성 도감</title>
+    <meta
+      name="description"
+      content="Ravenswatch 13명 영웅의 특성, 궁극기, 멜로디, 마법 물체 빌드를 설계하고 저장·공유할 수 있는 빌더 및 도감입니다." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ravenswatcher | Ravenswatch 빌더 &amp; 특성 도감" />
+    <meta
+      property="og:description"
+      content="Ravenswatch 영웅별 특성과 마법 물체 세트 효과를 조합해 나만의 빌드를 만들고 공유하세요." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/" />
 
     <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
     <link rel="icon" href="/assets/favicon.ico" />
 
     <!-- Google AdSense -->
@@ -82,13 +93,16 @@
         </h1>
       </header>
 
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" aria-current="page" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <div id="not-found-page" hidden></div>
+
       <div id="main-page">
-        <div id="character-buttons">
-          <div class="builder-help">
-            <button type="button" data-msg-aria="help" aria-label="빌더 사용법" aria-describedby="builder-help-text">?</button>
-            <p id="builder-help-text" role="tooltip" data-msg="guide">캐릭터를 고르고 특성과 마법 물체를 눌러 빌드를 만들어 보세요. 완성한 빌드는 메모와 함께 저장하고 공유할 수 있습니다.</p>
-          </div>
-        </div>
+        <div id="character-buttons"></div>
         <section class="public-builds" data-msg-aria="buildList" aria-label="빌드 목록">
           <div class="public-builds-header">
 
@@ -217,6 +231,15 @@
           </fancy-button>
         </div>
       </div>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
     </div>
     <div id="build-toast" role="status" aria-live="polite"></div>
     <dialog id="delete-build-dialog" aria-labelledby="delete-build-question">

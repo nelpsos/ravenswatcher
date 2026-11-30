@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="도감 | Ravenswatcher" data-title-en="Compendium | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 13명 영웅의 특성 도감, 마법 물체 도감, 멜로디 도감." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 13명 영웅의 특성 도감, 마법 물체 도감, 멜로디 도감." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <div class="page-header">
+          <h1 data-ko="도감" data-en="Compendium">도감</h1>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="영웅 (13)" data-en="Heroes (13)">영웅 (13)</h2>
+          <div class="hero-grid">
+          <a class="hero-grid-card" href="/guides/scarlet.html">
+            <img src="/assets/scarlet/portrait.webp" alt="스칼렛" data-alt-ko="스칼렛" data-alt-en="Scarlet" loading="lazy" width="72" height="72" />
+            <strong data-ko="스칼렛" data-en="Scarlet">스칼렛</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/the_piped_piper.html">
+            <img src="/assets/the_piped_piper/portrait.webp" alt="피리 부는 사나이" data-alt-ko="피리 부는 사나이" data-alt-en="The Pied Piper" loading="lazy" width="72" height="72" />
+            <strong data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/beowulf.html">
+            <img src="/assets/beowulf/portrait.webp" alt="베오울프" data-alt-ko="베오울프" data-alt-en="Beowulf" loading="lazy" width="72" height="72" />
+            <strong data-ko="베오울프" data-en="Beowulf">베오울프</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/the_snow_queen.html">
+            <img src="/assets/the_snow_queen/portrait.webp" alt="눈의 여왕" data-alt-ko="눈의 여왕" data-alt-en="The Snow Queen" loading="lazy" width="72" height="72" />
+            <strong data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/aladdin.html">
+            <img src="/assets/aladdin/portrait.webp" alt="알라딘" data-alt-ko="알라딘" data-alt-en="Aladdin" loading="lazy" width="72" height="72" />
+            <strong data-ko="알라딘" data-en="Aladdin">알라딘</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/melusine.html">
+            <img src="/assets/melusine/portrait.webp" alt="멜루신" data-alt-ko="멜루신" data-alt-en="Melusine" loading="lazy" width="72" height="72" />
+            <strong data-ko="멜루신" data-en="Melusine">멜루신</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/geppetto.html">
+            <img src="/assets/geppetto/portrait.webp" alt="제페토" data-alt-ko="제페토" data-alt-en="Geppetto" loading="lazy" width="72" height="72" />
+            <strong data-ko="제페토" data-en="Geppetto">제페토</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/wukong.html">
+            <img src="/assets/wukong/portrait.webp" alt="손오공" data-alt-ko="손오공" data-alt-en="Sun Wukong" loading="lazy" width="72" height="72" />
+            <strong data-ko="손오공" data-en="Sun Wukong">손오공</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/carmilla.html">
+            <img src="/assets/carmilla/portrait.webp" alt="카르밀라" data-alt-ko="카르밀라" data-alt-en="Carmilla" loading="lazy" width="72" height="72" />
+            <strong data-ko="카르밀라" data-en="Carmilla">카르밀라</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/romeo.html">
+            <img src="/assets/romeo/portrait.webp" alt="로미오" data-alt-ko="로미오" data-alt-en="Romeo" loading="lazy" width="72" height="72" />
+            <strong data-ko="로미오" data-en="Romeo">로미오</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/juliet.html">
+            <img src="/assets/juliet/portrait.webp" alt="줄리엣" data-alt-ko="줄리엣" data-alt-en="Juliet" loading="lazy" width="72" height="72" />
+            <strong data-ko="줄리엣" data-en="Juliet">줄리엣</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/merlin.html">
+            <img src="/assets/merlin/portrait.webp" alt="멀린" data-alt-ko="멀린" data-alt-en="Merlin" loading="lazy" width="72" height="72" />
+            <strong data-ko="멀린" data-en="Merlin">멀린</strong>
+          </a>
+          <a class="hero-grid-card" href="/guides/kintaro.html">
+            <img src="/assets/kintaro/portrait.webp" alt="킨타로" data-alt-ko="킨타로" data-alt-en="Kintarō" loading="lazy" width="72" height="72" />
+            <strong data-ko="킨타로" data-en="Kintarō">킨타로</strong>
+          </a>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <div class="compendium-shortcut-grid">
+            <a class="compendium-shortcut-card" href="/guides/magical-objects.html">
+              <img src="/assets/magical_objects/Icon_Object_Tamatebako.png" alt="마법 물체 도감" data-alt-ko="마법 물체 도감" data-alt-en="Magical Objects" width="56" height="56" />
+              <strong data-ko="마법 물체 도감 (58)" data-en="Magical Objects (58)">마법 물체 도감 (58)</strong>
+            </a>
+            <a class="compendium-shortcut-card" href="/guides/melodies.html">
+              <img src="/assets/melodies/hansel_and_gretel.png" alt="멜로디 도감" data-alt-ko="멜로디 도감" data-alt-en="Melodies" width="56" height="56" />
+              <strong data-ko="멜로디 도감 (12)" data-en="Melodies (12)">멜로디 도감 (12)</strong>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

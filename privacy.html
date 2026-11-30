@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="개인정보처리방침 | Ravenswatcher" data-title-en="Privacy Policy | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>개인정보처리방침 | Ravenswatcher</title>
+    <meta
+      name="description"
+      content="Ravenswatcher의 개인정보처리방침입니다. 공개 빌드 저장 쿠키, IP 해시 처리 및 Google AdSense 광고 쿠키 사용 안내를 확인하세요." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/privacy.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="개인정보처리방침 | Ravenswatcher" />
+    <meta
+      property="og:description"
+      content="Ravenswatcher 개인정보처리방침 및 쿠키·광고 정책 안내" />
+    <meta property="og:url" content="https://build.ravenswatcher.click/privacy.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <div data-lang-block="ko">
+          <div class="page-header">
+            <h1>개인정보처리방침</h1>
+            <p class="page-subtitle">최종 수정일: 2026년 11월 30일</p>
+          </div>
+
+          <section class="content-card">
+            <h2>1. 수집하는 정보 및 이용 목적</h2>
+            <p>
+              Ravenswatcher(이하 "본 사이트")는 회원가입 없이 이용할 수 있으며, 이름·이메일 등 직접적인 개인식별정보를 수집하지 않습니다.
+              공개 빌드 작성·수정·삭제 및 어뷰징 방지를 위해 아래의 최소한의 기술 정보만 처리합니다.
+            </p>
+            <ul>
+              <li><strong>브라우저 로컬 저장소(localStorage)</strong>: 화면 테마(다크/라이트) 및 언어 설정(한국어/영어)을 브라우저에 저장합니다.</li>
+              <li><strong>작성자 인증 쿠키(HttpOnly Cookie)</strong>: 공개 빌드 저장 시 해당 브라우저에서 본인이 작성한 빌드를 수정·삭제할 수 있도록 익명 토큰 쿠키를 발급합니다.</li>
+              <li><strong>비식별 IP 해시</strong>: 일일 빌드 등록 한도 및 중복 추천 방지를 위해 접속 IP는 원문 대신 서버 전용 키로 해시한 값만 저장합니다.</li>
+            </ul>
+          </section>
+
+          <section class="content-card">
+            <h2>2. Google AdSense 및 제3자 광고 쿠키</h2>
+            <p>
+              본 사이트는 서비스 운영을 위해 <strong>Google AdSense</strong>를 통해 광고를 게재할 수 있습니다.
+              Google을 포함한 제3자 광고 공급업체는 사용자의 본 사이트 및 기타 웹사이트 방문 기록을 바탕으로 맞춤형 광고를 제공하기 위해 쿠키를 사용합니다.
+            </p>
+            <ul>
+              <li>사용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>에서 맞춤형 광고를 비활성화할 수 있습니다.</li>
+              <li>또는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>에서 제3자 공급업체의 맞춤형 광고 쿠키 사용을 거부할 수 있습니다.</li>
+              <li>자세한 내용은 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 파트너 사이트의 데이터 사용 방식</a>을 참고하세요.</li>
+            </ul>
+          </section>
+
+          <section class="content-card">
+            <h2>3. 공개 빌드 게시물 및 삭제 요청</h2>
+            <p>
+              사용자가 등록한 공개 빌드(빌드 이름, 선택 특성, 메모)는 모든 방문자에게 공개됩니다.
+              작성자는 동일한 브라우저에서 언제든지 삭제할 수 있으며, 별도 삭제 요청이나 문의는
+              <a href="https://github.com/nelpsos/ravenswatcher/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>에 남겨주세요.
+            </p>
+          </section>
+        </div>
+
+        <div data-lang-block="en" hidden>
+          <div class="page-header">
+            <h1>Privacy Policy</h1>
+            <p class="page-subtitle">Last updated: November 30, 2026</p>
+          </div>
+
+          <section class="content-card">
+            <h2>1. Information We Process</h2>
+            <p>
+              Ravenswatcher does not require registration and does not collect directly identifiable personal information such as names or email addresses.
+              Only minimal technical data is used to support public builds and prevent abuse:
+            </p>
+            <ul>
+              <li><strong>Browser localStorage</strong>: Stores your theme (dark/light) and language (KO/EN) preference locally.</li>
+              <li><strong>Author Cookie (HttpOnly)</strong>: Issued when you publish a build so you can edit or delete it from the same browser.</li>
+              <li><strong>Keyed IP Hash</strong>: To enforce daily publishing limits and prevent duplicate upvotes, IP addresses are stored only as keyed one-way hashes, never in plain text.</li>
+            </ul>
+          </section>
+
+          <section class="content-card">
+            <h2>2. Google AdSense &amp; Third-Party Cookies</h2>
+            <p>
+              This site may display advertisements via <strong>Google AdSense</strong>.
+              Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.
+            </p>
+            <ul>
+              <li>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</li>
+              <li>You may also opt out of third-party vendor cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+              <li>Learn more at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
+            </ul>
+          </section>
+
+          <section class="content-card">
+            <h2>3. Public Builds &amp; Removal Requests</h2>
+            <p>
+              Public builds (title, selected items, and notes) are visible to all visitors.
+              You can delete your build from the same browser, or request removal via
+              <a href="https://github.com/nelpsos/ravenswatcher/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

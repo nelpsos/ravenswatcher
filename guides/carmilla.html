@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="카르밀라 특성 도감 | Ravenswatcher" data-title-en="Carmilla Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>카르밀라 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 카르밀라 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/carmilla.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="카르밀라 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 카르밀라 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/carmilla.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="카르밀라" data-en="Carmilla">카르밀라</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/carmilla/portrait.webp" alt="카르밀라" data-alt-ko="카르밀라" data-alt-en="Carmilla" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="카르밀라" data-en="Carmilla">카르밀라</h1>
+            <a class="fancy-link" href="/characters/carmilla">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="카르밀라 빌더" data-en="Carmilla Builder">카르밀라 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/carmilla/Skill_Defense_Master.png" alt="박쥐의 지배자" data-alt-ko="박쥐의 지배자" data-alt-en="Bat Master" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="박쥐의 지배자" data-en="Bat Master">박쥐의 지배자</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="전투 중이지 않을 때 방어가 은신을 부여하며 피를 소모하지 않고 유지할 수 있습니다.
+방어가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="When not in combat, DEFENSE grants STEALTH and can be held without consuming BLOOD
+DEFENSE deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage
+STEALTH make Carmilla undetectable by enemies">전투 중이지 않을 때 방어가 은신을 부여하며 피를 소모하지 않고 유지할 수 있습니다.
+방어가 +<span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/carmilla/Skill_Special_Quest.png" alt="생명의 정수" data-alt-ko="생명의 정수" data-alt-en="Life Essence" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="생명의 정수" data-en="Life Essence">생명의 정수</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x30): 특수 능력의 물기로 적을 처치하면 활력이 +1 증가합니다.
+완료: 이 행동을 반복하면 카르밀라의 체력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; 회복됩니다." data-html-en="Quest (x30): Killing an enemy with SPECIAL&amp;#x27;s bite earns VITALITY +1
+Complete: Repeating this action restores &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; health to Carmilla">퀘스트 (x30): 특수 능력의 물기로 적을 처치하면 활력이 +1 증가합니다.
+완료: 이 행동을 반복하면 카르밀라의 체력이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span> 회복됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/carmilla/Skill_Power_Quest.png" alt="핏빛 분노" data-alt-ko="핏빛 분노" data-alt-en="Blood Rage" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="핏빛 분노" data-en="Blood Rage">핏빛 분노</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x20): 적에게 파워 능력을 1초 이상 적중시키면 대미지가 +0.5 증가합니다.
+완료: 이 행동을 반복하면 파워 능력의 폭발 대미지가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Quest(x20): Hitting an enemy with the POWER held for at least 1 second to gain +0.5 DMG
+Complete: Repeating this action increases POWER explosion damage by +&lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;%">퀘스트(x20): 적에게 파워 능력을 1초 이상 적중시키면 대미지가 +0.5 증가합니다.
+완료: 이 행동을 반복하면 파워 능력의 폭발 대미지가 +<span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/carmilla/Skill_Trait_Life_Tap.png" alt="생명력 전환" data-alt-ko="생명력 전환" data-alt-en="Life Tap" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="생명력 전환" data-en="Life Tap">생명력 전환</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="날개 형상일 때 특성을 다시 활성화하면 최대 체력의 15%에 해당하는 체력을 소모하여 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 피를 회복합니다.
+이 능력은 현재 체력이 비용 미만일 때 사용할 수 없으며 10초의 재사용 대기 시간이 적용됩니다." data-html-en="In Winged Form, activating TRAIT again consumes health equivalent to 15% of max health to recover up to &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; BLOOD points
+This ability cannot be used when below health cost and has a 10-second cooldown">날개 형상일 때 특성을 다시 활성화하면 최대 체력의 15%에 해당하는 체력을 소모하여 최대 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 피를 회복합니다.
+이 능력은 현재 체력이 비용 미만일 때 사용할 수 없으며 10초의 재사용 대기 시간이 적용됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/carmilla/Skill_Attack_Bleed.png" alt="서슬 발톱" data-alt-ko="서슬 발톱" data-alt-en="Razor Claws" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="서슬 발톱" data-en="Razor Claws">서슬 발톱</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 시 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 출혈 대미지를 입힙니다." data-html-en="ATTACK deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage as BLEED">공격 시 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 출혈 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait,dash">
+            <img src="/assets/carmilla/Skill_Dash_Blood.png" alt="관통" data-alt-ko="관통" data-alt-en="Puncture" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="관통" data-en="Puncture">관통</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진으로 통과한 적 하나당 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;의 피를 얻습니다." data-html-en="Each enemy passed through while using DASH earns &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; BLOOD">돌진으로 통과한 적 하나당 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>의 피를 얻습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/carmilla/Skill_Defense_Aoe_Bleed.png" alt="분산" data-alt-ko="분산" data-alt-en="Dispersion" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="분산" data-en="Dispersion">분산</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어를 발동한 후 박쥐 떼가 카르밀라 주위를 감싸 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;의 출혈 광역 대미지를 입힙니다." data-html-en="After DEFENSE, bats disperse around Carmilla, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt; area damage as BLEED">방어를 발동한 후 박쥐 떼가 카르밀라 주위를 감싸 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>의 출혈 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/carmilla/Skill_Special_Marked.png" alt="희생양" data-alt-ko="희생양" data-alt-en="Victimization" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="희생양" data-en="Victimization">희생양</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력을 사용하면 &lt;span class=&quot;rv-group&quot; data-values=&quot;4.0|6.0|8.0|10.0&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6.0&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10.0&lt;/span&gt;&lt;/span&gt;초 동안 물린 적에게 표식을 남깁니다.
+표식이 붙은 적은 +25%의 추가 대미지를 받으며, 죽을 때 주변의 다른 적에게 표식을 넘깁니다." data-html-en="SPECIAL applies MARKED to bitten enemy for &lt;span class=&quot;rv-group&quot; data-values=&quot;4.0|6.0|8.0|10.0&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6.0&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10.0&lt;/span&gt;&lt;/span&gt; seconds
+MARKED targets take +25% damage and spread this status to another nearby enemy when they die">특수 능력을 사용하면 <span class="rv-group" data-values="4.0|6.0|8.0|10.0"><span class="rv-0">4.0</span>/<span class="rv-1">6.0</span>/<span class="rv-2">8.0</span>/<span class="rv-3">10.0</span></span>초 동안 물린 적에게 표식을 남깁니다.
+표식이 붙은 적은 +25%의 추가 대미지를 받으며, 죽을 때 주변의 다른 적에게 표식을 넘깁니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/carmilla/Skill_Passive_Critical_Bleed.png" alt="가학성" data-alt-ko="가학성" data-alt-en="Sadism" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="가학성" data-en="Sadism">가학성</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="출혈에 영향을 받는 적에게 입히는 치명타 대미지가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Critical Hits deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% damage on enemies affected by BLEED">출혈에 영향을 받는 적에게 입히는 치명타 대미지가 +<span class="rv-group" data-values="40|60|80|100"><span class="rv-0">40</span>/<span class="rv-1">60</span>/<span class="rv-2">80</span>/<span class="rv-3">100</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/carmilla/Skill_Passive_Life_Use_Regen.png" alt="끓어오르는 피" data-alt-ko="끓어오르는 피" data-alt-en="Boiling Blood" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="끓어오르는 피" data-en="Boiling Blood">끓어오르는 피</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="1초 이상 체력을 소모해 능력을 사용하면 재생이 +&lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; 증가합니다." data-html-en="After consuming Health for at least 1 second(s) to fuel an ability, gain REGENERATION +&lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;">1초 이상 체력을 소모해 능력을 사용하면 재생이 +<span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span> 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/carmilla/Skill_Special_Critical_Distance.png" alt="목을 노려라" data-alt-ko="목을 노려라" data-alt-en="Go for the Throat" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="목을 노려라" data-en="Go for the Throat">목을 노려라</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력으로 물기 전까지 이동한 거리에 따라 대미지와 치명타 확률이 최대 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%까지 증가합니다." data-html-en="Distance covered before SPECIAL&amp;#x27;s bite increases its damage and Crit Chance, up to +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%">특수 능력으로 물기 전까지 이동한 거리에 따라 대미지와 치명타 확률이 최대 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%까지 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,trait">
+            <img src="/assets/carmilla/Skill_Power_Maintained_Damage.png" alt="격노의 폭풍" data-alt-ko="격노의 폭풍" data-alt-en="Furious Tempest" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="격노의 폭풍" data-en="Furious Tempest">격노의 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="피를 파워 능력에 사용하면 점진적으로 대미지가 증가합니다. 3.0초 동안 유지하면 최대 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%까지 증가합니다." data-html-en="Consuming BLOOD to fuel POWER gradually increases its damage, up to +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% after 3.0 seconds of holding">피를 파워 능력에 사용하면 점진적으로 대미지가 증가합니다. 3.0초 동안 유지하면 최대 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%까지 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/carmilla/Skill_Trait_Push_Back.png" alt="돌풍" data-alt-ko="돌풍" data-alt-en="Gust" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="돌풍" data-en="Gust">돌풍</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시 주위의 적을 뒤로 밀쳐내고 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="TRAIT pushes back nearby enemies and deals &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt; area damage">특성 사용 시 주위의 적을 뒤로 밀쳐내고 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/carmilla/Skill_Defense_Projectile.png" alt="공격적인 무리" data-alt-ko="공격적인 무리" data-alt-en="Aggressive Flock" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="공격적인 무리" data-en="Aggressive Flock">공격적인 무리</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어가 활성화된 동안 카르밀라가 &lt;span class=&quot;rv-group&quot; data-values=&quot;0.5|0.35|0.3|0.25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;0.5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;0.35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;0.3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;0.25&lt;/span&gt;&lt;/span&gt;초마다 박쥐를 내보냅니다. 박쥐는 주위의 적을 추적해 관통하여 10의 대미지를 입힙니다." data-html-en="During DEFENSE, Carmilla casts a bat every &lt;span class=&quot;rv-group&quot; data-values=&quot;0.5|0.35|0.3|0.25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;0.5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;0.35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;0.3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;0.25&lt;/span&gt;&lt;/span&gt; second(s) that seeks out nearby enemies and pierces through them, dealing 10 damage">방어가 활성화된 동안 카르밀라가 <span class="rv-group" data-values="0.5|0.35|0.3|0.25"><span class="rv-0">0.5</span>/<span class="rv-1">0.35</span>/<span class="rv-2">0.3</span>/<span class="rv-3">0.25</span></span>초마다 박쥐를 내보냅니다. 박쥐는 주위의 적을 추적해 관통하여 10의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/carmilla/Skill_Passive_Blood_Reserve.png" alt="피 저장소" data-alt-ko="피 저장소" data-alt-en="Blood Reserve" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="피 저장소" data-en="Blood Reserve">피 저장소</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="최대 피 저장량이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Increase maximum BLOOD reserve by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%">최대 피 저장량이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/carmilla/Skill_Attack_Special_Rush.png" alt="맹공" data-alt-ko="맹공" data-alt-en="Onslaught" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="맹공" data-en="Onslaught">맹공</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 사용 후 다음 공격 시 카르밀라가 전방으로 돌진해 통과하는 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;800|1000|1200|1400&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;800&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1000&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;1200&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;1400&lt;/span&gt;&lt;/span&gt;%의 공격 대미지를 입힙니다." data-html-en="After a SPECIAL, the next ATTACK makes Carmilla rush forward, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;800|1000|1200|1400&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;800&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;1000&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;1200&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;1400&lt;/span&gt;&lt;/span&gt;% ATTACK damage to enemies passed through">특수 능력 사용 후 다음 공격 시 카르밀라가 전방으로 돌진해 통과하는 적에게 <span class="rv-group" data-values="800|1000|1200|1400"><span class="rv-0">800</span>/<span class="rv-1">1000</span>/<span class="rv-2">1200</span>/<span class="rv-3">1400</span></span>%의 공격 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/carmilla/Skill_Power_Bleed_Crit.png" alt="살점 찢기" data-alt-ko="살점 찢기" data-alt-en="Flesh Rip" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="살점 찢기" data-en="Flesh Rip">살점 찢기</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="출혈에 영향을 받는 적에 대한 파워 능력의 치명타 확률이 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="POWER has +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% Crit Chance on enemies affected by BLEED">출혈에 영향을 받는 적에 대한 파워 능력의 치명타 확률이 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/carmilla/Skill_Passive_Taunt.png" alt="매혹적인 도발" data-alt-ko="매혹적인 도발" data-alt-en="Seductive Provocation" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="매혹적인 도발" data-en="Seductive Provocation">매혹적인 도발</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="이동 방향을 정하지 않고 돌진을 사용하면 카르밀라가 전방에 있는 우두머리가 아닌 적 최대 4명을 유혹해 &lt;span class=&quot;rv-group&quot; data-values=&quot;6|7|9|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt;초 동안 약화와 취약 효과를 부여합니다." data-html-en="Using DASH without specifying a move direction makes Carmilla seduce up to 4 non-boss enemies in front of her, applying WEAKENED and VULNERABLE to them for &lt;span class=&quot;rv-group&quot; data-values=&quot;6|7|9|10&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;9&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;10&lt;/span&gt;&lt;/span&gt; seconds (every 6 seconds max)">이동 방향을 정하지 않고 돌진을 사용하면 카르밀라가 전방에 있는 우두머리가 아닌 적 최대 4명을 유혹해 <span class="rv-group" data-values="6|7|9|10"><span class="rv-0">6</span>/<span class="rv-1">7</span>/<span class="rv-2">9</span>/<span class="rv-3">10</span></span>초 동안 약화와 취약 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense,dash">
+            <img src="/assets/carmilla/Skill_Attack_Last_Combo_Move.png" alt="잔혹한 일격" data-alt-ko="잔혹한 일격" data-alt-en="Cruel Strike" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="잔혹한 일격" data-en="Cruel Strike">잔혹한 일격</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 또는 방어 발동 후 다음 공격 시 콤보가 마무리 공격으로 시작해 +&lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="After DASH or DEFENSE, the next ATTACK starts with a combo finishing move, dealing +&lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;% damage">돌진 또는 방어 발동 후 다음 공격 시 콤보가 마무리 공격으로 시작해 +<span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/carmilla/Skill_Trait_Heal_Buff.png" alt="천사와 악마" data-alt-ko="천사와 악마" data-alt-en="Angel and Demon" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천사와 악마" data-en="Angel and Demon">천사와 악마</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시:
+낮: 주위 모든 영웅의 체력을 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; 회복시킵니다.
+밤 : 주위 모든 영웅에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;4.0|5.0|6.0|7.0&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5.0&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7.0&lt;/span&gt;&lt;/span&gt;초 동안 힘을 부여합니다." data-html-en="When using TRAIT:
+DAY : restore &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; health to all nearby heroes
+NIGHT : Grants STRENGTH to all nearby heroes for &lt;span class=&quot;rv-group&quot; data-values=&quot;4.0|5.0|6.0|7.0&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4.0&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5.0&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6.0&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7.0&lt;/span&gt;&lt;/span&gt; seconds">특성 사용 시:
+낮: 주위 모든 영웅의 체력을 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span> 회복시킵니다.
+밤 : 주위 모든 영웅에게 <span class="rv-group" data-values="4.0|5.0|6.0|7.0"><span class="rv-0">4.0</span>/<span class="rv-1">5.0</span>/<span class="rv-2">6.0</span>/<span class="rv-3">7.0</span></span>초 동안 힘을 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/carmilla/Skill_Power_Range.png" alt="야성의 심장" data-alt-ko="야성의 심장" data-alt-en="Wild Heart" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="야성의 심장" data-en="Wild Heart">야성의 심장</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력의 구체 이동 속도가 100% 증가합니다.
+파워 능력의 폭발 범위가 +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="POWER&amp;#x27;s orb move speed is increased by 100%
+POWER explosion gains +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% range">파워 능력의 구체 이동 속도가 100% 증가합니다.
+파워 능력의 폭발 범위가 +<span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special">
+            <img src="/assets/carmilla/Skill_Power_Special_Bomb.png" alt="주입" data-alt-ko="주입" data-alt-en="Injection" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="주입" data-en="Injection">주입</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력으로 적을 물면 피의 씨앗을 심습니다. 피의 씨앗은 잠시 후 파워 능력의 폭발을 일으켜 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;%의 광역 대미지를 입힙니다." data-html-en="SPECIAL implants a blood seed into the bitten enemy that shortly after triggers an explosion of POWER, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;% area damage">특수 능력으로 적을 물면 피의 씨앗을 심습니다. 피의 씨앗은 잠시 후 파워 능력의 폭발을 일으켜 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>%의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/carmilla/Ability_Carmilla_Ultimate_1.png" alt="꿰뚫기" data-alt-ko="꿰뚫기" data-alt-en="Impalement" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="꿰뚫기" data-en="Impalement">꿰뚫기</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="모든 피를 소모해 전방으로 피의 쐐기를 연달아 치솟아 오르게 하여 통과한 적에게 대미지를 입힙니다." data-html-en="Consume all BLOOD to launch a series of blood spikes errupting from the ground in front, dealing damage to enemies passed">모든 피를 소모해 전방으로 피의 쐐기를 연달아 치솟아 오르게 하여 통과한 적에게 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,ultimate">
+            <img src="/assets/carmilla/Ability_Carmilla_Ultimate_2.png" alt="피의 채찍" data-alt-ko="피의 채찍" data-alt-en="Blood Lash" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="피의 채찍" data-en="Blood Lash">피의 채찍</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="피의 채찍을 소환해 광역 대미지를 입힙니다.
+다음 12회의 공격 시 채찍으로 넓은 지역을 타격합니다." data-html-en="Summon a whip of blood, dealing area damage
+Next 12 ATTACKS use the whip to strike in large areas">피의 채찍을 소환해 광역 대미지를 입힙니다.
+다음 12회의 공격 시 채찍으로 넓은 지역을 타격합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/carmilla/Skill_Ultimate_1_Return.png" alt="창백한 자의 고문" data-alt-ko="창백한 자의 고문" data-alt-en="Torture of the Pale" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="창백한 자의 고문" data-en="Torture of the Pale">창백한 자의 고문</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기의 이동 경로가 끝에 도달하면 피의 쐐기가 카르밀라 방향으로 되돌아오며 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="At the end of their course, ULTIMATE blood spikes return toward Carmilla, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">궁극기의 이동 경로가 끝에 도달하면 피의 쐐기가 카르밀라 방향으로 되돌아오며 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,ultimate">
+            <img src="/assets/carmilla/Skill_Ultimate_1_Combo_Pike.png" alt="심장 파괴" data-alt-ko="심장 파괴" data-alt-en="Heartbreak" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="심장 파괴" data-en="Heartbreak">심장 파괴</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 콤보에 4번째 공격이 추가되어, 전방의 적을 꿰뚫어 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 궁극기 대미지를 입힙니다." data-html-en="Add a fourth move to ATTACK combo, impaling enemies in front, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% ULTIMATE damage">공격 콤보에 4번째 공격이 추가되어, 전방의 적을 꿰뚫어 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 궁극기 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,ultimate">
+            <img src="/assets/carmilla/Skill_Ultimate_2_Increase_Max_attack.png" alt="고통의 여주인" data-alt-ko="고통의 여주인" data-alt-en="Mistress of Pain" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="고통의 여주인" data-en="Mistress of Pain">고통의 여주인</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기로 변형되는 공격의 최대 수가 &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt; 증가합니다." data-html-en="Increase maximum number of ATTACKS transformed by ULTIMATE by &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt;">궁극기로 변형되는 공격의 최대 수가 <span class="rv-group" data-values="6|8|10|12"><span class="rv-0">6</span>/<span class="rv-1">8</span>/<span class="rv-2">10</span>/<span class="rv-3">12</span></span> 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,ultimate">
+            <img src="/assets/carmilla/Skill_Ultimate_2_Add_Zone_Attack.png" alt="대대적인 응징" data-alt-ko="대대적인 응징" data-alt-en="Mass Punishment" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="대대적인 응징" data-en="Mass Punishment">대대적인 응징</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 콤보에 네 번째 공격이 추가되어 &lt;span class=&quot;rv-group&quot; data-values=&quot;240|300|360|420&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;240&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;360&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;420&lt;/span&gt;&lt;/span&gt;%의 광역 대미지를 입힙니다." data-html-en="Add a fourth ATTACK to ULTIMATE combo, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;240|300|360|420&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;240&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;360&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;420&lt;/span&gt;&lt;/span&gt;% area damage">궁극기 콤보에 네 번째 공격이 추가되어 <span class="rv-group" data-values="240|300|360|420"><span class="rv-0">240</span>/<span class="rv-1">300</span>/<span class="rv-2">360</span>/<span class="rv-3">420</span></span>%의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

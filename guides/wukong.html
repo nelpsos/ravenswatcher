@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="손오공 특성 도감 | Ravenswatcher" data-title-en="Sun Wukong Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>손오공 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 손오공 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/wukong.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="손오공 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 손오공 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/wukong.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="손오공" data-en="Sun Wukong">손오공</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/wukong/portrait.webp" alt="손오공" data-alt-ko="손오공" data-alt-en="Sun Wukong" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="손오공" data-en="Sun Wukong">손오공</h1>
+            <a class="fancy-link" href="/characters/wukong">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="손오공 빌더" data-en="Sun Wukong Builder">손오공 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/wukong/Skill_Defense_Quest.png" alt="돌원숭이" data-alt-ko="돌원숭이" data-alt-en="Stone Monkey" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="돌원숭이" data-en="Stone Monkey">돌원숭이</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x40): 방어에 성공할 때마다 방어력이 0.5 증가합니다.
+완료: 방어에 성공할 때마다, 막은 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;%에 해당하는 광역 대미지를 입히는 공격을 시전합니다." data-html-en="Quest (x40): Each successful DEFENSE grants +0.5 ARMOR
+Complete: Each block triggers an attack dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;% of the blocked damage as area damage">퀘스트(x40): 방어에 성공할 때마다 방어력이 0.5 증가합니다.
+완료: 방어에 성공할 때마다, 막은 대미지의 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>%에 해당하는 광역 대미지를 입히는 공격을 시전합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/wukong/Skill_Passive_Objects_Quest.png" alt="불로불사를 향하여" data-alt-ko="불로불사를 향하여" data-alt-en="Thirst for Immortality" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불로불사를 향하여" data-en="Thirst for Immortality">불로불사를 향하여</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x7): 에픽 등급 이상의 마법 물체를 획득하면 +2 대미지를 추가로 얻습니다.
+완료: 활력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt; 증가하지만 영웅이나 마법 물체를 통해서만 체력을 회복할 수 있습니다." data-html-en="Quest (x7): Obtaining a Magical Object with an Epic quality or better grants +2 DMG
+Complete: Grants +&lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt; VITALITY, but now only Hero or Magical Object heals are effective">퀘스트(x7): 에픽 등급 이상의 마법 물체를 획득하면 +2 대미지를 추가로 얻습니다.
+완료: 활력이 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span> 증가하지만 영웅이나 마법 물체를 통해서만 체력을 회복할 수 있습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/wukong/Skill_Trait_Better_Stances.png" alt="음양의 극단" data-alt-ko="음양의 극단" data-alt-en="Supreme Polarity" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="음양의 극단" data-en="Supreme Polarity">음양의 극단</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="태세 전환 시 7초 동안 전환한 태세의 효과가 강화됩니다.
+음: &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;%의 추가 생명력 흡수
+양: &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 추가 대미지" data-html-en="Switching STANCE increases the power of the new STANCE for 7 seconds:
+YIN: +&lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% LIFE ON HIT
+YANG: deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">태세 전환 시 7초 동안 전환한 태세의 효과가 강화됩니다.
+음: <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>%의 추가 생명력 흡수
+양: <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 추가 대미지</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/wukong/Skill_Trait_Awakened.png" alt="깨달음의 길" data-alt-ko="깨달음의 길" data-alt-en="Way of Awakening" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="깨달음의 길" data-en="Way of Awakening">깨달음의 길</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어에 7번 성공하면 다음 특성이 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt;초 동안 각성 태세를 활성화합니다.
+각성 태세에서는 추가 대미지를 받지 않으면서도 음과 양G의 효과가 모두 부여됩니다." data-html-en="After 7 successful DEFENSE actions, the next TRAIT activates AWAKENED STANCE for &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; seconds
+AWAKENED STANCE grants both YIN and YANG effects, without taking any additional damage">방어에 7번 성공하면 다음 특성이 <span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span>초 동안 각성 태세를 활성화합니다.
+각성 태세에서는 추가 대미지를 받지 않으면서도 음과 양G의 효과가 모두 부여됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/wukong/Skill_Special_Debuff.png" alt="균형의 진언" data-alt-ko="균형의 진언" data-alt-en="Mantra of Balance" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="균형의 진언" data-en="Mantra of Balance">균형의 진언</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 발동될 때, 범위 내의 적들에게 다음 부정적인 상태 효과를 부여합니다.
+음: &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 동안 취약 상태를 부여합니다.
+양: &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt;초 동안 약화 상태를 부여합니다." data-html-en="When SPECIAL is triggered, it applies a negative status effect to enemies within range:
+YIN: VULNERABLE for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; second(s)
+YANG: WEAKENED for &lt;span class=&quot;rv-group&quot; data-values=&quot;6|8|10|12&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;12&lt;/span&gt;&lt;/span&gt; second(s)">특수 능력이 발동될 때, 범위 내의 적들에게 다음 부정적인 상태 효과를 부여합니다.
+음: <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 동안 취약 상태를 부여합니다.
+양: <span class="rv-group" data-values="6|8|10|12"><span class="rv-0">6</span>/<span class="rv-1">8</span>/<span class="rv-2">10</span>/<span class="rv-3">12</span></span>초 동안 약화 상태를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/wukong/Skill_Attack_Finisher.png" alt="천상의 기둥" data-alt-ko="천상의 기둥" data-alt-en="Celestial Pillar" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천상의 기둥" data-en="Celestial Pillar">천상의 기둥</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 콤보에 강력한 일격을 추가하여, 충격 지점 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Adds a crushing blow to the ATTACK combo, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt; damage around the point of impact">공격 콤보에 강력한 일격을 추가하여, 충격 지점 주변에 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,dash">
+            <img src="/assets/wukong/Skill_Dash_Attack.png" alt="회오리봉" data-alt-ko="회오리봉" data-alt-en="Stick Twirl" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="회오리봉" data-en="Stick Twirl">회오리봉</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 이후에 공격을 시전하면 5 차례의 연속 공격이 시작되며, 각 공격은 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;%의 광역 대미지를 입힙니다." data-html-en="ATTACK triggered after a DASH launches a rapid series of 5 strikes, each dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;% area damage">돌진 이후에 공격을 시전하면 5 차례의 연속 공격이 시작되며, 각 공격은 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>%의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/wukong/Skill_Dash_Sprint.png" alt="질주" data-alt-ko="질주" data-alt-en="Sprint" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="질주" data-en="Sprint">질주</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="이동 속도가 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% 증가합니다.
+돌진을 길게 눌러 최대 3초 동안 고속으로 달릴 수 있습니다." data-html-en="Bestows +&lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% Move Speed
+DASH can be held for up to 3 seconds to sprint at high speed">이동 속도가 <span class="rv-group" data-values="10|12|14|16"><span class="rv-0">10</span>/<span class="rv-1">12</span>/<span class="rv-2">14</span>/<span class="rv-3">16</span></span>% 증가합니다.
+돌진을 길게 눌러 최대 3초 동안 고속으로 달릴 수 있습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/wukong/Skill_Special_Attack_AOE.png" alt="염주의 울림" data-alt-ko="염주의 울림" data-alt-en="Ringing Beads" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="염주의 울림" data-en="Ringing Beads">염주의 울림</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 활성화되어 있는 동안, 공격할 때 구슬이 울리며 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;30|35|40|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;%의 공격 대미지를 입힙니다." data-html-en="While SPECIAL is active, ATTACK makes beads ring, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;30|35|40|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;% ATTACK damage all around">특수 능력이 활성화되어 있는 동안, 공격할 때 구슬이 울리며 주변에 <span class="rv-group" data-values="30|35|40|45"><span class="rv-0">30</span>/<span class="rv-1">35</span>/<span class="rv-2">40</span>/<span class="rv-3">45</span></span>%의 공격 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,trait">
+            <img src="/assets/wukong/Skill_Special_Triggers_Stance.png" alt="공명" data-alt-ko="공명" data-alt-en="Resonance" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="공명" data-en="Resonance">공명</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력의 효과가 끝나면 현재 태세의 모든 활성화 효과가 재시작됩니다.
+특수 능력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 추가 대미지를 입힙니다." data-html-en="When the SPECIAL effect expires, all the activation effects of the current STANCE are restarted
+SPECIAL deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">특수 능력의 효과가 끝나면 현재 태세의 모든 활성화 효과가 재시작됩니다.
+특수 능력이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/wukong/Skill_Power_Extra_Targets.png" alt="공기술사" data-alt-ko="공기술사" data-alt-en="Airbender" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="공기술사" data-en="Airbender">공기술사</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력의 공격 횟수가 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;1|2|3|4&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;4&lt;/span&gt;&lt;/span&gt;회 증가합니다." data-html-en="POWER can strike up to &lt;span class=&quot;rv-group&quot; data-values=&quot;1|2|3|4&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;1&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;4&lt;/span&gt;&lt;/span&gt; more time(s)">파워 능력의 공격 횟수가 최대 <span class="rv-group" data-values="1|2|3|4"><span class="rv-0">1</span>/<span class="rv-1">2</span>/<span class="rv-2">3</span>/<span class="rv-3">4</span></span>회 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/wukong/Skill_Special_Beads_Increase.png" alt="옴" data-alt-ko="옴" data-alt-en="Ōm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="옴" data-en="Ōm">옴</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 활성화 중일 때, 염주의 회전 반경이 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;24|30|36|42&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;42&lt;/span&gt;&lt;/span&gt;%까지 서서히 증가하며 범위 내의 모든 적을 공격합니다." data-html-en="While SPECIAL is active, beads gradually increase their action radius, up to +&lt;span class=&quot;rv-group&quot; data-values=&quot;24|30|36|42&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;42&lt;/span&gt;&lt;/span&gt;%, and hit all enemies present in the area">특수 능력이 활성화 중일 때, 염주의 회전 반경이 최대 <span class="rv-group" data-values="24|30|36|42"><span class="rv-0">24</span>/<span class="rv-1">30</span>/<span class="rv-2">36</span>/<span class="rv-3">42</span></span>%까지 서서히 증가하며 범위 내의 모든 적을 공격합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/wukong/Skill_Power_Lightning.png" alt="뇌운" data-alt-ko="뇌운" data-alt-en="Thundercloud" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="뇌운" data-en="Thundercloud">뇌운</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력에 맞은 적 위로 번개가 떨어져 충격 지점 주변에 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="Enemies hit by POWER are soon afterwards struck by lightning, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage all around the point of impact">파워 능력에 맞은 적 위로 번개가 떨어져 충격 지점 주변에 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/wukong/Skill_Defense_Retaliate.png" alt="촌경" data-alt-ko="촌경" data-alt-en="One-Inch Punch" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="촌경" data-en="One-Inch Punch">촌경</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어에 성공한 후 공격을 시전하면, 적에게 강력한 펀치를 날려 &lt;span class=&quot;rv-group&quot; data-values=&quot;600|750|900|1050&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;750&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;900&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;1050&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="ATTACK triggered after a successful DEFENSE launches a powerful punch, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;600|750|900|1050&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;750&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;900&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;1050&lt;/span&gt;&lt;/span&gt;% damage">방어에 성공한 후 공격을 시전하면, 적에게 강력한 펀치를 날려 <span class="rv-group" data-values="600|750|900|1050"><span class="rv-0">600</span>/<span class="rv-1">750</span>/<span class="rv-2">900</span>/<span class="rv-3">1050</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/wukong/Skill_Trait_Longer_Effects.png" alt="정신의 요새" data-alt-ko="정신의 요새" data-alt-en="Mind Fortress" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="정신의 요새" data-en="Mind Fortress">정신의 요새</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 활성화 시 부여되는 보호막과 힘 효과의 지속시간이 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="SHIELD and STRENGTH effects triggered upon TRAIT activation last &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% longer">특성 활성화 시 부여되는 보호막과 힘 효과의 지속시간이 <span class="rv-group" data-values="60|75|90|100"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">100</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/wukong/Skill_Trait_Fire.png" alt="화룡" data-alt-ko="화룡" data-alt-en="Fiery Dragon" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화룡" data-en="Fiery Dragon">화룡</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="양 태세의 활성화 효과에 화염 폭발을 추가하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;55|68|82|96&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;68&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;82&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;96&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입히고 적에게 점화를 부여합니다." data-html-en="Adds an explosion of fire to the activation effects of YANG STANCE, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;55|68|82|96&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;68&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;82&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;96&lt;/span&gt;&lt;/span&gt; area damage and inflicting enemies with IGNITE">양 태세의 활성화 효과에 화염 폭발을 추가하여 <span class="rv-group" data-values="55|68|82|96"><span class="rv-0">55</span>/<span class="rv-1">68</span>/<span class="rv-2">82</span>/<span class="rv-3">96</span></span>의 광역 대미지를 입히고 적에게 점화를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/wukong/Skill_Trait_Frost.png" alt="빙호" data-alt-ko="빙호" data-alt-en="Frost Tiger" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="빙호" data-en="Frost Tiger">빙호</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="음 태세의 활성화 효과에 서리 폭발을 추가하여 &lt;span class=&quot;rv-group&quot; data-values=&quot;44|55|66|77&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;44&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;66&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;77&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입히고 적에게 빙결을 부여합니다." data-html-en="Adds an explosion of frost to the activation effects of YIN STANCE, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;44|55|66|77&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;44&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;66&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;77&lt;/span&gt;&lt;/span&gt; area damage and inflicting enemies with CHILLED">음 태세의 활성화 효과에 서리 폭발을 추가하여 <span class="rv-group" data-values="44|55|66|77"><span class="rv-0">44</span>/<span class="rv-1">55</span>/<span class="rv-2">66</span>/<span class="rv-3">77</span></span>의 광역 대미지를 입히고 적에게 빙결을 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,trait">
+            <img src="/assets/wukong/Skill_Defense_Perfect.png" alt="여래신장" data-alt-ko="여래신장" data-alt-en="Divine Palm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="여래신장" data-en="Divine Palm">여래신장</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어를 시전한 후 0.2초 이내에 공격을 막아내면 완벽한 방어가 발동됩니다.
+음: 주변 모든 영웅이 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;의 체력을 회복합니다.
+양: &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="Blocking with DEFENSE less than 0.2 second(s) after its activation triggers a perfect block:
+YIN: restores &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; health to all nearby heroes
+YANG: deals &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt; area damage">방어를 시전한 후 0.2초 이내에 공격을 막아내면 완벽한 방어가 발동됩니다.
+음: 주변 모든 영웅이 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>의 체력을 회복합니다.
+양: <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/wukong/Skill_Power_Hold.png" alt="집중타" data-alt-ko="집중타" data-alt-en="Focused Strikes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="집중타" data-en="Focused Strikes">집중타</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 길게 누르면 다음 공격 시 같은 대상에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;%의 추가 대미지를 입힙니다." data-html-en="POWER can be held down to deliver the next strike to the same target and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;% damage">파워 능력을 길게 누르면 다음 공격 시 같은 대상에게 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>%의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/wukong/Skill_Special_Explosion.png" alt="신성한 인장" data-alt-ko="신성한 인장" data-alt-en="Sacred Seal" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="신성한 인장" data-en="Sacred Seal">신성한 인장</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력이 끝나면 염주가 땅으로 가라앉으며 땅에 성스러운 무늬를 그립니다. 이 무늬는 잠시 후 폭발하며 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="When SPECIAL ends, orbs sink into the ground to draw a sacred pattern that explodes after a short time, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt; area damage">특수 능력이 끝나면 염주가 땅으로 가라앉으며 땅에 성스러운 무늬를 그립니다. 이 무늬는 잠시 후 폭발하며 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power">
+            <img src="/assets/wukong/Skill_Attack_Beam.png" alt="기 폭발" data-alt-ko="기 폭발" data-alt-en="Ch&#x27;i Outburst" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="기 폭발" data-en="Ch&#x27;i Outburst">기 폭발</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력이 하나 이상의 적에게 명중한 경우, 다음 공격을 길게 눌러 힘을 모으면 에너지 빔을 발사할 수 있습니다. 에너지 빔은 경로상의 모든 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;220|275|330|385&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;220&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;275&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;330&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;385&lt;/span&gt;&lt;/span&gt;의 파워 대미지를 입힙니다." data-html-en="After POWER hits at least one enemy, the next ATTACK can be held down to store power then released to deliver an energy beam dealing up to &lt;span class=&quot;rv-group&quot; data-values=&quot;220|275|330|385&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;220&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;275&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;330&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;385&lt;/span&gt;&lt;/span&gt;% POWER damage to all enemies it passes through">파워 능력이 하나 이상의 적에게 명중한 경우, 다음 공격을 길게 눌러 힘을 모으면 에너지 빔을 발사할 수 있습니다. 에너지 빔은 경로상의 모든 적에게 <span class="rv-group" data-values="220|275|330|385"><span class="rv-0">220</span>/<span class="rv-1">275</span>/<span class="rv-2">330</span>/<span class="rv-3">385</span></span>의 파워 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/wukong/Skill_Passive_Reveal.png" alt="불타는 황금 눈" data-alt-ko="불타는 황금 눈" data-alt-en="Fiery Golden Eyes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불타는 황금 눈" data-en="Fiery Golden Eyes">불타는 황금 눈</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="낮과 밤이 시작될 때마다 맵상에 관심 지점 2개를 드러냅니다.
+꿈의 파편 획득량이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="At the start of each DAY or NIGHT, reveal 2 point(s) of interest on the map
+Personal Dream Shards gains are increased by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%">낮과 밤이 시작될 때마다 맵상에 관심 지점 2개를 드러냅니다.
+꿈의 파편 획득량이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/wukong/Ability_SunWukong_Ultimate_1.png" alt="원숭이 분신" data-alt-ko="원숭이 분신" data-alt-en="Monkey Clones" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="원숭이 분신" data-en="Monkey Clones">원숭이 분신</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="해당 지역에 분신 6개체를 소환해 주변 적과 싸우고 주의를 끌게 합니다." data-html-en="Summons 6 clones in the area, which will fight nearby enemies and attract their attention">해당 지역에 분신 6개체를 소환해 주변 적과 싸우고 주의를 끌게 합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/wukong/Ability_SunWukong_Ultimate_2.png" alt="둔갑술" data-alt-ko="둔갑술" data-alt-en="Transfiguration" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="둔갑술" data-en="Transfiguration">둔갑술</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="손오공(이)가 다른 무작위 영웅으로 변신합니다. 이때 모든 기본 특성이 에픽 등급으로 활성화됩니다." data-html-en="Sun Wukong transforms into a copy of another random hero, with ALL their standard Talents activated, of Epic quality">손오공(이)가 다른 무작위 영웅으로 변신합니다. 이때 모든 기본 특성이 에픽 등급으로 활성화됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/wukong/Skill_Ultimate_1_More_Monkeys.png" alt="원숭이 군대" data-alt-ko="원숭이 군대" data-alt-en="Army of Monkeys" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="원숭이 군대" data-en="Army of Monkeys">원숭이 군대</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 사용 시 분신을 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;개체 더 소환합니다." data-html-en="ULTIMATE summons &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; additional clones">궁극기 사용 시 분신을 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>개체 더 소환합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special,ultimate">
+            <img src="/assets/wukong/Skill_Ultimate_1_Special_Monkey.png" alt="증식의 진언" data-alt-ko="증식의 진언" data-alt-en="Mantra of Replication" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="증식의 진언" data-en="Mantra of Replication">증식의 진언</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력을 사용할 때마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;초 동안 전투를 돕는 원숭이 3마리를 소환합니다." data-html-en="Whenever SPECIAL is casted, summon 3 Monkey Clone that fight for &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; seconds">특수 능력을 사용할 때마다 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>초 동안 전투를 돕는 원숭이 3마리를 소환합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/wukong/Skill_Ultimate_2_Perfect_Copy.png" alt="완벽한 둔갑" data-alt-ko="완벽한 둔갑" data-alt-en="Perfect Copy" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="완벽한 둔갑" data-en="Perfect Copy">완벽한 둔갑</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기로 변신 중일 때, 손오공이 둔갑한 영웅의 무작위 궁극기 능력을 사용할 수 있게 됩니다.
+둔갑술의 지속 시간이 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 증가합니다." data-html-en="During the ULTIMATE transformation, Sun Wukong can use a random ULTIMATE ability of the Hero copied
+Transfiguration lasts &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; more seconds">궁극기로 변신 중일 때, 손오공이 둔갑한 영웅의 무작위 궁극기 능력을 사용할 수 있게 됩니다.
+둔갑술의 지속 시간이 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,defense,ultimate">
+            <img src="/assets/wukong/Skill_Ultimate_2_Omnipotence.png" alt="천상의 음료" data-alt-ko="천상의 음료" data-alt-en="Divine Beverage" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="천상의 음료" data-en="Divine Beverage">천상의 음료</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 변신 시 주위 모든 영웅에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;초 동안 전능 효과를 부여합니다.
+전능의 지속시간 동안 영웅의 파워, 특수 능력, 방어의 재사용 대기 시간이 0.5초가 됩니다." data-html-en="ULTIMATE transformation grants all heroes around OMNIPOTENCE for &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt; seconds
+During OMNIPOTENCE, Heroes&amp;#x27; POWER, SPECIAL and DEFENSE have a 0.5 second cooldown">궁극기 변신 시 주위 모든 영웅에게 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>초 동안 전능 효과를 부여합니다.
+전능의 지속시간 동안 영웅의 파워, 특수 능력, 방어의 재사용 대기 시간이 0.5초가 됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

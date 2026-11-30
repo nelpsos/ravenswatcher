@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="눈의 여왕 특성 도감 | Ravenswatcher" data-title-en="The Snow Queen Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>눈의 여왕 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 눈의 여왕 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/the_snow_queen.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="눈의 여왕 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 눈의 여왕 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/the_snow_queen.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/the_snow_queen/portrait.webp" alt="눈의 여왕" data-alt-ko="눈의 여왕" data-alt-en="The Snow Queen" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</h1>
+            <a class="fancy-link" href="/characters/the_snow_queen">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="눈의 여왕 빌더" data-en="The Snow Queen Builder">눈의 여왕 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/the_snow_queen/Skill_Defense_Clone.png" alt="얼음 클론" data-alt-ko="얼음 클론" data-alt-en="Ice Clone" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음 클론" data-en="Ice Clone">얼음 클론</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 시 영웅 최대 체력의 40%를 가진 얼음 클론을 남겨 적을 유인합니다.
+얼음 클론이 파괴되거나 10초가 지나면 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입히고 적중당한 적에게 빙결 효과를 부여합니다." data-html-en="DEFENSE leaves an ice clone with 40% of Hero&amp;#x27;s Maximum Health, attracting enemies&amp;#x27; attention
+When destroyed or after 10 seconds have passed, it deals &lt;span class=&quot;rv-group&quot; data-values=&quot;40|60|80|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt; area damage and inflicts CHILLED to enemies hit">방어 사용 시 영웅 최대 체력의 40%를 가진 얼음 클론을 남겨 적을 유인합니다.
+얼음 클론이 파괴되거나 10초가 지나면 <span class="rv-group" data-values="40|60|80|100"><span class="rv-0">40</span>/<span class="rv-1">60</span>/<span class="rv-2">80</span>/<span class="rv-3">100</span></span>의 광역 대미지를 입히고 적중당한 적에게 빙결 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_snow_queen/Skill_Trait_Quest.png" alt="파열" data-alt-ko="파열" data-alt-en="Rupture" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="파열" data-en="Rupture">파열</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x20): 단일 특성으로 2명의 적을 산산조각 내면 대미지가 0.5 증가합니다.
+완료: 산산조각 효과가 적을 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;초 동안 취약 상태로 만듭니다." data-html-en="Quest (x20): SHATTER 2 enemies with a single TRAIT to earn +0.5 DMG
+Complete: SHATTER leaves affected enemies VULNERABLE for &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; seconds">퀘스트 (x20): 단일 특성으로 2명의 적을 산산조각 내면 대미지가 0.5 증가합니다.
+완료: 산산조각 효과가 적을 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>초 동안 취약 상태로 만듭니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/the_snow_queen/Skill_Passive_Better_Frost.png" alt="얼음의 여왕" data-alt-ko="얼음의 여왕" data-alt-en="Frost Queen" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음의 여왕" data-en="Frost Queen">얼음의 여왕</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="능력으로 생성한 서리가 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt;초 동안 지면에 남습니다.
+눈의 여왕에 의해 빙결된 적은 초당 5의 대미지를 받습니다." data-html-en="Frost generated by your abilities remains on the ground for &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt; seconds
+Enemies CHILLED by The Snow Queen suffer 5 damage per second">능력으로 생성한 서리가 <span class="rv-group" data-values="2|3|4|5"><span class="rv-0">2</span>/<span class="rv-1">3</span>/<span class="rv-2">4</span>/<span class="rv-3">5</span></span>초 동안 지면에 남습니다.
+눈의 여왕에 의해 빙결된 적은 초당 5의 대미지를 받습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/the_snow_queen/Skill_Attack_Dual.png" alt="이중 얼음창" data-alt-ko="이중 얼음창" data-alt-en="Dual Lances" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="이중 얼음창" data-en="Dual Lances">이중 얼음창</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격하면 얼음창 두 개가 전면으로 나란히 발사되지만 최대 사거리가 45% 줄어듭니다.
+각 얼음창은 &lt;span class=&quot;rv-group&quot; data-values=&quot;70|80|90|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="ATTACK sends forth two lances side by side but their maximum range is reduced by 45%
+Each lance deals &lt;span class=&quot;rv-group&quot; data-values=&quot;70|80|90|100&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;100&lt;/span&gt;&lt;/span&gt;% damage">공격하면 얼음창 두 개가 전면으로 나란히 발사되지만 최대 사거리가 45% 줄어듭니다.
+각 얼음창은 <span class="rv-group" data-values="70|80|90|100"><span class="rv-0">70</span>/<span class="rv-1">80</span>/<span class="rv-2">90</span>/<span class="rv-3">100</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/the_snow_queen/Skill_Power_Snowball.png" alt="눈덩이" data-alt-ko="눈덩이" data-alt-en="Snowball" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="눈덩이" data-en="Snowball">눈덩이</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 발동 시 눈덩이를 발사합니다. 눈덩이는 경로상의 적에게 초당 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 대미지를 입히고 적중당한 적에게 빙결 효과를 부여합니다.
+적에게 명중할 때마다 눈덩이의 크기와 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|10|8|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;%씩 감소합니다." data-html-en="POWER sends a snowball that deals &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; damage per second to enemies in its path and inflicts them with CHILLED
+Each enemy hit reduces the size and damage of the snowball by &lt;span class=&quot;rv-group&quot; data-values=&quot;12|10|8|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;%">파워 능력 발동 시 눈덩이를 발사합니다. 눈덩이는 경로상의 적에게 초당 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 대미지를 입히고 적중당한 적에게 빙결 효과를 부여합니다.
+적에게 명중할 때마다 눈덩이의 크기와 대미지가 <span class="rv-group" data-values="12|10|8|7"><span class="rv-0">12</span>/<span class="rv-1">10</span>/<span class="rv-2">8</span>/<span class="rv-3">7</span></span>%씩 감소합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/the_snow_queen/Skill_Attack_Seeking.png" alt="강풍의 창" data-alt-ko="강풍의 창" data-alt-en="Windy Lances" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="강풍의 창" data-en="Windy Lances">강풍의 창</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 시 창이 공선을 그리면서 적을 추적하며, 적에게 적중할 때마다 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;회까지 지속 시간이 초기화됩니다." data-html-en="ATTACK&amp;#x27;s lances can curve to seek out targets, and their duration resets whenever they hit an enemy, up to &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; times">공격 시 창이 공선을 그리면서 적을 추적하며, 적에게 적중할 때마다 최대 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>회까지 지속 시간이 초기화됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/the_snow_queen/Skill_Trait_Sends_Attacks.png" alt="창 폭발" data-alt-ko="창 폭발" data-alt-en="Lance Burst" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="창 폭발" data-en="Lance Burst">창 폭발</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시 전방 원뿔 모양 범위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;회의 공격을 가합니다." data-html-en="TRAIT sends &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; ATTACKS forward in a cone-shaped burst">특성 사용 시 전방 원뿔 모양 범위에 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>회의 공격을 가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense,dash">
+            <img src="/assets/the_snow_queen/Skill_Dash_Frost.png" alt="슬라이드" data-alt-ko="슬라이드" data-alt-en="Slide" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="슬라이드" data-en="Slide">슬라이드</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 사용 시 지면에 서리를 생성합니다. 유효 영역 내의 적에게 방어의 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="DASH creates frost underfoot, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;% of DEFENSE damage to enemies passed">돌진 사용 시 지면에 서리를 생성합니다. 유효 영역 내의 적에게 방어의 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/the_snow_queen/Skill_Special_Extra_Waves.png" alt="휘몰아치는 파편" data-alt-ko="휘몰아치는 파편" data-alt-en="Flurry of Shards" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="휘몰아치는 파편" data-en="Flurry of Shards">휘몰아치는 파편</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력을 길게 눌러 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt;회 추가로 사격할 수 있습니다." data-html-en="SPECIAL can be held to hit up to &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt; more time(s)">특수 능력을 길게 눌러 최대 <span class="rv-group" data-values="2|3|4|5"><span class="rv-0">2</span>/<span class="rv-1">3</span>/<span class="rv-2">4</span>/<span class="rv-3">5</span></span>회 추가로 사격할 수 있습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/the_snow_queen/Skill_Power_Ice_Waves.png" alt="우박 폭풍" data-alt-ko="우박 폭풍" data-alt-en="Hailstorm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="우박 폭풍" data-en="Hailstorm">우박 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 사용하면 &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt;번의 얼음 폭풍이 특정 영역을 강타하며, 각각 20의 대미지를 입힙니다." data-html-en="After using POWER, &lt;span class=&quot;rv-group&quot; data-values=&quot;3|4|5|6&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;6&lt;/span&gt;&lt;/span&gt; waves of ice strike the area and deal 20 damage each">파워 능력을 사용하면 <span class="rv-group" data-values="3|4|5|6"><span class="rv-0">3</span>/<span class="rv-1">4</span>/<span class="rv-2">5</span>/<span class="rv-3">6</span></span>번의 얼음 폭풍이 특정 영역을 강타하며, 각각 20의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/the_snow_queen/Skill_Power_Hold.png" alt="치밀어오르는 한기" data-alt-ko="치밀어오르는 한기" data-alt-en="Frost Surge" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="치밀어오르는 한기" data-en="Frost Surge">치밀어오르는 한기</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 길게 눌러 최대 3단계까지 충전할 수 있습니다.
+충전 단계당 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%, 유효 영역이 10% 증가합니다." data-html-en="POWER can be held to store up to 3 levels of charge before being released
+Each charge level increases damage dealt by &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% and the effect radius by 10%">파워 능력을 길게 눌러 최대 3단계까지 충전할 수 있습니다.
+충전 단계당 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%, 유효 영역이 10% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/the_snow_queen/Skill_Passive_Chilled_Crit.png" alt="차디찬 심장" data-alt-ko="차디찬 심장" data-alt-en="Cold Heart" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="차디찬 심장" data-en="Cold Heart">차디찬 심장</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="주위에 있는 빙결 상태의 적 하나당 치명타 확률이 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% 증가합니다(최대 5회까지 중첩)." data-html-en="Gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;% Crit Chance for each CHILLED enemy nearby (can stack up to 5 times)">주위에 있는 빙결 상태의 적 하나당 치명타 확률이 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>% 증가합니다(최대 5회까지 중첩).</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_snow_queen/Skill_Trait_Charge.png" alt="광휘의 왕관" data-alt-ko="광휘의 왕관" data-alt-en="Radiant Crown" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="광휘의 왕관" data-en="Radiant Crown">광휘의 왕관</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성이 1 충전됩니다.
+산산조각 효과가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;%의 추가 대미지를 입힙니다." data-html-en="Gain +1 TRAIT charge
+Any Shatter effect deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">특성이 1 충전됩니다.
+산산조각 효과가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>%의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/the_snow_queen/Skill_Defense_Sends_Attacks.png" alt="급습" data-alt-ko="급습" data-alt-en="Strafe" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="급습" data-en="Strafe">급습</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 시 주위의 적에게 최대 &lt;span class=&quot;rv-group&quot; data-values=&quot;5|6|7|8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8&lt;/span&gt;&lt;/span&gt;회의 공격을 연속으로 가합니다." data-html-en="DEFENSE sends up to &lt;span class=&quot;rv-group&quot; data-values=&quot;5|6|7|8&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;7&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;8&lt;/span&gt;&lt;/span&gt; successive ATTACKS to nearby enemies">방어 사용 시 주위의 적에게 최대 <span class="rv-group" data-values="5|6|7|8"><span class="rv-0">5</span>/<span class="rv-1">6</span>/<span class="rv-2">7</span>/<span class="rv-3">8</span></span>회의 공격을 연속으로 가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/the_snow_queen/Skill_Special_Double.png" alt="얼음 분사" data-alt-ko="얼음 분사" data-alt-en="Ice Spray" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음 분사" data-en="Ice Spray">얼음 분사</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 사용 시 반대 방향으로 얼음 파편을 두 번 분사하여 빙결 효과가 부여된 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;%의 추가 대미지를 입힙니다." data-html-en="SPECIAL sprays two bursts of ice shards in opposite directions, dealing +&lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;% damage to CHILLED enemies.">특수 능력 사용 시 반대 방향으로 얼음 파편을 두 번 분사하여 빙결 효과가 부여된 적에게 <span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>%의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/the_snow_queen/Skill_Defense_Shield.png" alt="얼음 보호막" data-alt-ko="얼음 보호막" data-alt-en="Ice Shield" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음 보호막" data-en="Ice Shield">얼음 보호막</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 시 눈의 여왕 및 유효 영역 내 모든 영웅에게 6초 동안 &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;의 보호막을 부여합니다." data-html-en="DEFENSE grants a &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt; SHIELD to The Snow Queen and all Heroes passed for 6 seconds">방어 사용 시 눈의 여왕 및 유효 영역 내 모든 영웅에게 6초 동안 <span class="rv-group" data-values="16|20|24|28"><span class="rv-0">16</span>/<span class="rv-1">20</span>/<span class="rv-2">24</span>/<span class="rv-3">28</span></span>의 보호막을 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/the_snow_queen/Skill_Power_Shatter.png" alt="산산조각 작렬" data-alt-ko="산산조각 작렬" data-alt-en="Shattering Blast" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="산산조각 작렬" data-en="Shattering Blast">산산조각 작렬</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력을 사용하면 이미 빙결된 적에게 산산조각 효과가 발동합니다.
+모든 산산조각 효과의 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="POWER triggers SHATTER when hitting enemies that are already CHILLED
+Each SHATTER deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% damage">파워 능력을 사용하면 이미 빙결된 적에게 산산조각 효과가 발동합니다.
+모든 산산조각 효과의 대미지가 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash">
+            <img src="/assets/the_snow_queen/Skill_Dash_Freeze_Trap.png" alt="혹한의 별" data-alt-ko="혹한의 별" data-alt-en="Freezing Stars" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="혹한의 별" data-en="Freezing Stars">혹한의 별</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 사용 시 얼음의 별을 남깁니다. 이 얼음의 별은 산산조각 효과를 받거나 생성 후 10초가 지나면 폭발합니다.
+얼음의 별은 폭발 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입히고 적중당한 적에게 빙결 효과를 부여합니다." data-html-en="DASH leaves behind an ice star that explodes due to a Shattering effect or after 10 seconds
+The ice star&amp;#x27;s explosion deals &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt; area damage and inflicts CHILLED to enemies hit">돌진 사용 시 얼음의 별을 남깁니다. 이 얼음의 별은 산산조각 효과를 받거나 생성 후 10초가 지나면 폭발합니다.
+얼음의 별은 폭발 시 <span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>의 광역 대미지를 입히고 적중당한 적에게 빙결 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/the_snow_queen/Skill_Trait_Shield.png" alt="방어용 왕관" data-alt-ko="방어용 왕관" data-alt-en="Protective Crown" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="방어용 왕관" data-en="Protective Crown">방어용 왕관</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성 사용 시 주변의 영웅들이 공격받을 때마다 6초 동안 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;의 보호막을 부여합니다(최대 4회)." data-html-en="TRAIT grants &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; SHIELD for 6 seconds to all Heroes around for each enemy hit (up to 4 times)">특성 사용 시 주변의 영웅들이 공격받을 때마다 6초 동안 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>의 보호막을 부여합니다(최대 4회).</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,power,special">
+            <img src="/assets/the_snow_queen/Skill_Special_Icicles.png" alt="얼음 핵" data-alt-ko="얼음 핵" data-alt-en="Ice Cores" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음 핵" data-en="Ice Cores">얼음 핵</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력에 적중당한 적이 2개의 얼음 핵을 소환합니다(최대 6).
+특수 능력이 얼음 핵을 소비해 &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히는 공격을 발동합니다." data-html-en="Each enemy hit by POWER summons 2 cores of ice (up to 6)
+The SPECIAL consumes each core to fire an ATTACK dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;80|100|120|140&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;80&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;140&lt;/span&gt;&lt;/span&gt;% damage">파워 능력에 적중당한 적이 2개의 얼음 핵을 소환합니다(최대 6).
+특수 능력이 얼음 핵을 소비해 <span class="rv-group" data-values="80|100|120|140"><span class="rv-0">80</span>/<span class="rv-1">100</span>/<span class="rv-2">120</span>/<span class="rv-3">140</span></span>%의 대미지를 입히는 공격을 발동합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/the_snow_queen/Skill_Defense_Final.png" alt="피루엣" data-alt-ko="피루엣" data-alt-en="Pirouette" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="피루엣" data-en="Pirouette">피루엣</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="사용 중인 방어를 다시 시전하면 회전 공격이 발동합니다. &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입히고, 빙결 상태의 적에게 50% 추가 대미지를 입힙니다." data-html-en="Retriggering DEFENSE while it is in progress triggers a spin dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; area damage, +50% to CHILLED enemies">사용 중인 방어를 다시 시전하면 회전 공격이 발동합니다. <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 광역 대미지를 입히고, 빙결 상태의 적에게 50% 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/the_snow_queen/Skill_Passive_Damage_To_Chilled.png" alt="동상" data-alt-ko="동상" data-alt-en="Frostbite" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="동상" data-en="Frostbite">동상</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="빙결 상태의 적에게 추가 대미지를 입히는 모든 능력이 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% 의 추가 대미지를 입힙니다." data-html-en="All abilities that deal extra damage to CHILLED enemies deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;% extra damage">빙결 상태의 적에게 추가 대미지를 입히는 모든 능력이 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>% 의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/the_snow_queen/Ability_Snow_Queen_Ultimate_1.png" alt="냉기 광선" data-alt-ko="냉기 광선" data-alt-en="Frost Ray" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="냉기 광선" data-en="Frost Ray">냉기 광선</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="땅에 냉기 광선을 발사하여 지속 대미지를 입히며 공격 영역에 냉기 효과를 유발합니다" data-html-en="Channel a frost ray to the ground that deals damage over time and creates FROST in a targetable area">땅에 냉기 광선을 발사하여 지속 대미지를 입히며 공격 영역에 냉기 효과를 유발합니다</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/the_snow_queen/Ability_Snow_Queen_Ultimate_2.png" alt="눈폭풍" data-alt-ko="눈폭풍" data-alt-en="Snowstorm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="눈폭풍" data-en="Snowstorm">눈폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="눈폭풍을 소환하여 유효 영역 내의 적에게 1초마다 의 대미지를 입히고 빙결 효과를 부여합니다." data-html-en="Summon a snow storm that deals damage over time, inflicting all enemies within range with CHILLED">눈폭풍을 소환하여 유효 영역 내의 적에게 1초마다 의 대미지를 입히고 빙결 효과를 부여합니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="trait,ultimate">
+            <img src="/assets/the_snow_queen/Skill_Ultimate_1_Casts_Trait.png" alt="고귀한 광선" data-alt-ko="고귀한 광선" data-alt-en="Royal Ray" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="고귀한 광선" data-en="Royal Ray">고귀한 광선</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 시전 시 시작 시점에 특성이 발동합니다. 산산이 조각난 적 하나마다 &lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;% 피해를 줍니다. (최대 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%)" data-html-en="ULTIMATE triggers TRAIT at its start and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;8|10|12|14&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;8&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;14&lt;/span&gt;&lt;/span&gt;% damage for each shattered enemy (up to +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%)">궁극기 시전 시 시작 시점에 특성이 발동합니다. 산산이 조각난 적 하나마다 <span class="rv-group" data-values="8|10|12|14"><span class="rv-0">8</span>/<span class="rv-1">10</span>/<span class="rv-2">12</span>/<span class="rv-3">14</span></span>% 피해를 줍니다. (최대 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%)</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/the_snow_queen/Skill_Ultimate_1_Ice_Beam.png" alt="얼음 광선" data-alt-ko="얼음 광선" data-alt-en="Ice Beam" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="얼음 광선" data-en="Ice Beam">얼음 광선</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 사용 시 얼음 광선을 집중해 &lt;span class=&quot;rv-group&quot; data-values=&quot;180|225|270|315&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;225&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;270&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;315&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다. 처음으로 적중하는 적은 빙결 상태로 만듭니다." data-html-en="ULTIMATE now channels an ice beam, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;180|225|270|315&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;225&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;270&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;315&lt;/span&gt;&lt;/span&gt;% damage and inflicting CHILLED to first enemy hit">궁극기 사용 시 얼음 광선을 집중해 <span class="rv-group" data-values="180|225|270|315"><span class="rv-0">180</span>/<span class="rv-1">225</span>/<span class="rv-2">270</span>/<span class="rv-3">315</span></span>%의 대미지를 입힙니다. 처음으로 적중하는 적은 빙결 상태로 만듭니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power,special,trait,ultimate">
+            <img src="/assets/the_snow_queen/Skill_Ultimate_2_Ability_Blast.png" alt="찢어발기는 폭풍" data-alt-ko="찢어발기는 폭풍" data-alt-en="Rending Storm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="찢어발기는 폭풍" data-en="Rending Storm">찢어발기는 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="눈의 여왕이 특성이나 파워, 특수 능력을 궁극기 구역 내에서 발동할 때마다 폭풍이 크게 폭발해 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="Each time The Snow Queen casts TRAIT, POWER or SPECIAL within the ULTIMATE zone, the storm unleashes a burst dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; damage">눈의 여왕이 특성이나 파워, 특수 능력을 궁극기 구역 내에서 발동할 때마다 폭풍이 크게 폭발해 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/the_snow_queen/Skill_Ultimate_2_Shatter.png" alt="분쇄의 폭풍" data-alt-ko="분쇄의 폭풍" data-alt-en="Shattering Storm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="분쇄의 폭풍" data-en="Shattering Storm">분쇄의 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기 효과가 끝날 때 해당 지역에 폭발이 일어나 그 안의 모든 적을 산산조각내 &lt;span class=&quot;rv-group&quot; data-values=&quot;72|90|108|126&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;72&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;108&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;126&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다." data-html-en="When ULTIMATE effect ends, zone explodes and SHATTERS all enemies insides, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;72|90|108|126&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;72&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;108&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;126&lt;/span&gt;&lt;/span&gt; damage">궁극기 효과가 끝날 때 해당 지역에 폭발이 일어나 그 안의 모든 적을 산산조각내 <span class="rv-group" data-values="72|90|108|126"><span class="rv-0">72</span>/<span class="rv-1">90</span>/<span class="rv-2">108</span>/<span class="rv-3">126</span></span>의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/beowulf.html" data-ko="베오울프" data-en="Beowulf">베오울프</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>

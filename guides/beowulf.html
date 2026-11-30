@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko" color-theme="dark" data-title-ko="베오울프 특성 도감 | Ravenswatcher" data-title-en="Beowulf Talents | Ravenswatcher">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>베오울프 특성 도감 | Ravenswatcher</title>
+    <meta name="description" content="Ravenswatch 베오울프 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <link rel="canonical" href="https://build.ravenswatcher.click/guides/beowulf.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="베오울프 특성 도감 | Ravenswatcher" />
+    <meta property="og:description" content="Ravenswatch 베오울프 시작 특성, 일반 특성, 궁극기, 궁극기 특성 목록." />
+    <meta property="og:url" content="https://build.ravenswatcher.click/guides/beowulf.html" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <link rel="icon" href="/assets/favicon.ico" />
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2832402680512876" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2832402680512876"
+      crossorigin="anonymous"></script>
+    <script src="/js/IconButton.js"></script>
+    <script src="/js/FancyButton.js"></script>
+    <script src="/js/static-page.js" defer></script>
+  </head>
+  <body>
+    <template id="icon-button">
+      <button class="icon-button">
+        <span class="icon-container">
+          <slot name="icon"></slot>
+        </span>
+        <span class="icon-background"></span>
+      </button>
+    </template>
+    <template id="fancy-button">
+      <button class="fancy-button">
+        <span class="fancy-button-shadow"></span>
+        <span class="fancy-button-edge"></span>
+        <span class="fancy-button-front fancy-button-text">
+          <slot name="text"></slot>
+        </span>
+      </button>
+    </template>
+
+    <div id="app">
+      <header>
+        <div class="icon-buttons">
+          <icon-button id="dark-mode-toggle" aria-label="Toggle Dark Mode">
+            <span id="dark-mode-toggle-icon" slot="icon"> ☾ </span>
+          </icon-button>
+          <icon-button id="lang-toggle" aria-label="Toggle Language">
+            <span id="lang-toggle-icon" slot="icon" style="font-size: 0.6em; font-weight: bold;">KO</span>
+          </icon-button>
+          <icon-button>
+            <a
+              slot="icon"
+              aria-label="Go to GitHub"
+              href="https://github.com/nelpsos/ravenswatcher"
+              target="_blank"
+              rel="noopener noreferrer">
+              <img
+                src="/assets/github-mark-white.svg"
+                alt="GitHub"
+                class="github-icon" />
+            </a>
+          </icon-button>
+        </div>
+        <h1 class="header">
+          <a href="/" id="header-logo" data-text="Ravenswatcher">Ravenswatcher</a>
+        </h1>
+      </header>
+
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="/" data-ko="빌더" data-en="Builder">빌더</a>
+        <a href="/guides/" aria-current="page" data-ko="도감" data-en="Compendium">도감</a>
+        <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+      </nav>
+
+      <main class="page-container">
+        <nav class="breadcrumb" aria-label="경로">
+          <a href="/" data-ko="홈" data-en="Home">홈</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <a href="/guides/" data-ko="도감" data-en="Compendium">도감</a>
+          <span class="breadcrumb-sep">&rsaquo;</span>
+          <span class="breadcrumb-current" data-ko="베오울프" data-en="Beowulf">베오울프</span>
+        </nav>
+
+        <section class="hero-banner">
+          <img src="/assets/beowulf/portrait.webp" alt="베오울프" data-alt-ko="베오울프" data-alt-en="Beowulf" width="76" height="76" />
+          <div class="hero-banner-info">
+            <h1 data-ko="베오울프" data-en="Beowulf">베오울프</h1>
+            <a class="fancy-link" href="/characters/beowulf">
+              <fancy-button background-color="blue">
+                <span slot="text" data-ko="베오울프 빌더" data-en="Beowulf Builder">베오울프 빌더</span>
+              </fancy-button>
+            </a>
+          </div>
+        </section>
+
+        <div id="filter-toolbar">
+          <div class="filter-group" id="rarity-filter-group">
+            <span class="filter-label" id="rarity-filter-label" data-ko="등급 수치" data-en="Rarity Values">등급 수치</span>
+            <div class="filter-buttons" id="rarity-filter-buttons">
+              <button type="button" class="filter-btn rarity-btn active" data-rarity-idx="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-btn rarity-btn rarity-common" data-rarity-idx="0" data-ko="일반" data-en="Common">일반</button>
+              <button type="button" class="filter-btn rarity-btn rarity-rare" data-rarity-idx="1" data-ko="희귀" data-en="Rare">희귀</button>
+              <button type="button" class="filter-btn rarity-btn rarity-epic" data-rarity-idx="2" data-ko="서사" data-en="Epic">서사</button>
+              <button type="button" class="filter-btn rarity-btn rarity-legendary" data-rarity-idx="3" data-ko="전설" data-en="Legendary">전설</button>
+            </div>
+          </div>
+          <div class="filter-group" id="ability-filter-group">
+            <span class="filter-label" id="ability-filter-label" data-ko="능력 하이라이트" data-en="Highlight">능력 하이라이트</span>
+            <div class="filter-buttons" id="ability-filter-buttons">
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="attack" data-ko="공격" data-en="Attack">공격</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="power" data-ko="파워" data-en="Power">파워</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="special" data-ko="특수" data-en="Special">특수</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="defense" data-ko="방어" data-en="Defense">방어</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="trait" data-ko="고유 능력" data-en="Trait">고유 능력</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="dash" data-ko="돌진" data-en="Dash">돌진</button>
+              <button type="button" class="filter-btn ability-btn" data-ability-tag="ultimate" data-ko="궁극기" data-en="Ultimate">궁극기</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="content-card">
+          <h2 data-ko="시작 특성 (4)" data-en="Starting Talents (4)">시작 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/beowulf/Skill_Defense_Dash.png" alt="방패 돌진" data-alt-ko="방패 돌진" data-alt-en="Shield Charge" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="방패 돌진" data-en="Shield Charge">방패 돌진</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 시 베오울프의 전방 돌진이 발동하며, 경로에 추가로 &lt;span class=&quot;rv-group&quot; data-values=&quot;150|187|225|262&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;187&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;225&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;262&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="DEFENSE makes Beowulf dash forward and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;150|187|225|262&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;187&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;225&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;262&lt;/span&gt;&lt;/span&gt;% damage along the path">방어 시 베오울프의 전방 돌진이 발동하며, 경로에 추가로 <span class="rv-group" data-values="150|187|225|262"><span class="rv-0">150</span>/<span class="rv-1">187</span>/<span class="rv-2">225</span>/<span class="rv-3">262</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/beowulf/Skill_Crimson_Fire.png" alt="폭발적인 화염" data-alt-ko="폭발적인 화염" data-alt-en="Explosive Fire" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭발적인 화염" data-en="Explosive Fire">폭발적인 화염</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="점화 상태의 적이 사망 시 폭발하면서 근처의 모든 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt;의 대미지를 입히고 점화 효과를 퍼뜨립니다." data-html-en="IGNITED enemies explode when they die, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;20|25|30|35&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;35&lt;/span&gt;&lt;/span&gt; damage and applying IGNITE to all nearby enemies">점화 상태의 적이 사망 시 폭발하면서 근처의 모든 적에게 <span class="rv-group" data-values="20|25|30|35"><span class="rv-0">20</span>/<span class="rv-1">25</span>/<span class="rv-2">30</span>/<span class="rv-3">35</span></span>의 대미지를 입히고 점화 효과를 퍼뜨립니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/beowulf/Skill_Defense_Quest.png" alt="성벽" data-alt-ko="성벽" data-alt-en="Rampart" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="성벽" data-en="Rampart">성벽</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트 (x20): 방어 중에 공격을 최소 1회 이상 막으면 +1.5의 방어력이 추가로 부여됩니다.
+완료: 소룡 방어 시 더 넓은 반경 내에서 치유량이 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="Quest (x20): Blocking at least one attack during DEFENSE grants +1.5 ARMOR
+Complete: Wyrm DEFENSE heals &lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% more in a larger radius">퀘스트 (x20): 방어 중에 공격을 최소 1회 이상 막으면 +1.5의 방어력이 추가로 부여됩니다.
+완료: 소룡 방어 시 더 넓은 반경 내에서 치유량이 <span class="rv-group" data-values="50|60|70|80"><span class="rv-0">50</span>/<span class="rv-1">60</span>/<span class="rv-2">70</span>/<span class="rv-3">80</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/beowulf/Skill_Trait_Quest.png" alt="용의 결속" data-alt-ko="용의 결속" data-alt-en="Draconic Binds" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="용의 결속" data-en="Draconic Binds">용의 결속</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="퀘스트(x20): 하나의 소룡 능력으로 2명의 적을 공격하면 0.5 대미지가 추가로 부여됩니다.
+완료: 특성 재사용 대기 시간이 25% 단축되고 소룡 능력의 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% 추가됩니다." data-html-en="Quest (x20): Hitting 2 enemies with a single Wyrm ability grants +0.5 DMG
+Complete: TRAIT cooldown -25%, Wyrm abilities deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;10|15|20|25&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;25&lt;/span&gt;&lt;/span&gt;% damage">퀘스트(x20): 하나의 소룡 능력으로 2명의 적을 공격하면 0.5 대미지가 추가로 부여됩니다.
+완료: 특성 재사용 대기 시간이 25% 단축되고 소룡 능력의 대미지가 <span class="rv-group" data-values="10|15|20|25"><span class="rv-0">10</span>/<span class="rv-1">15</span>/<span class="rv-2">20</span>/<span class="rv-3">25</span></span>% 추가됩니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="일반 특성 (18)" data-en="Talents (18)">일반 특성 (18)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/beowulf/Skill_Power_End_AOE.png" alt="분화" data-alt-ko="분화" data-alt-en="Eruption" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="분화" data-en="Eruption">분화</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력의 충격파가 마지막에 폭발하면서 주위에 전체적으로 &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;%의 추가 대미지를 입힙니다." data-html-en="POWER&amp;#x27;s shockwaves explode at the end and deal &lt;span class=&quot;rv-group&quot; data-values=&quot;60|75|90|105&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;75&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;90&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;105&lt;/span&gt;&lt;/span&gt;% additional damage all around">파워 능력의 충격파가 마지막에 폭발하면서 주위에 전체적으로 <span class="rv-group" data-values="60|75|90|105"><span class="rv-0">60</span>/<span class="rv-1">75</span>/<span class="rv-2">90</span>/<span class="rv-3">105</span></span>%의 추가 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/beowulf/Skill_Attack_Fire_Cone.png" alt="화염 숨결" data-alt-ko="화염 숨결" data-alt-en="Breath of Fire" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화염 숨결" data-en="Breath of Fire">화염 숨결</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격 마무리 시 소룡이 원뿔형의 화염을 뿜어 &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;%의 대미지를 입혀 적중한 모든 적에게 점화 효과를 부여합니다." data-html-en="Wyrm breathes a cone of fire during ATTACK finisher, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;200|250|300|350&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;200&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;250&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;300&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;350&lt;/span&gt;&lt;/span&gt;% damage and applying IGNITE to enemies hit">공격 마무리 시 소룡이 원뿔형의 화염을 뿜어 <span class="rv-group" data-values="200|250|300|350"><span class="rv-0">200</span>/<span class="rv-1">250</span>/<span class="rv-2">300</span>/<span class="rv-3">350</span></span>%의 대미지를 입혀 적중한 모든 적에게 점화 효과를 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/beowulf/Skill_Special_Multi_Shock.png" alt="불타는 지진" data-alt-ko="불타는 지진" data-alt-en="Fiery Seismo" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불타는 지진" data-en="Fiery Seismo">불타는 지진</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="소룡 특수 능력의 마무리 공격이 3회 타격하고 각 공격은 &lt;span class=&quot;rv-group&quot; data-values=&quot;45|50|55|60&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;60&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히며, 반경이 점점 증가합니다." data-html-en="Wyrm SPECIAL&amp;#x27;s finisher strikes 3 times with a growing radius for &lt;span class=&quot;rv-group&quot; data-values=&quot;45|50|55|60&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;45&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;55&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;60&lt;/span&gt;&lt;/span&gt;% damage each">소룡 특수 능력의 마무리 공격이 3회 타격하고 각 공격은 <span class="rv-group" data-values="45|50|55|60"><span class="rv-0">45</span>/<span class="rv-1">50</span>/<span class="rv-2">55</span>/<span class="rv-3">60</span></span>%의 대미지를 입히며, 반경이 점점 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,trait">
+            <img src="/assets/beowulf/Skill_Attack_Speed.png" alt="칼날의 대가" data-alt-ko="칼날의 대가" data-alt-en="Blademaster" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="칼날의 대가" data-en="Blademaster">칼날의 대가</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성을 활성화할 때마다 다음 3회 공격 시 치명타 확률이 100% 증가합니다.
+공격 속도가 영구적으로 &lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="After each TRAIT activation, next 3 ATTACKS gain +100% Crit Chance
+Permanently gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;10|12|14|16&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;10&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;14&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;16&lt;/span&gt;&lt;/span&gt;% ATTACK speed">특성을 활성화할 때마다 다음 3회 공격 시 치명타 확률이 100% 증가합니다.
+공격 속도가 영구적으로 <span class="rv-group" data-values="10|12|14|16"><span class="rv-0">10</span>/<span class="rv-1">12</span>/<span class="rv-2">14</span>/<span class="rv-3">16</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack">
+            <img src="/assets/beowulf/Skill_Attack_Wide.png" alt="강타" data-alt-ko="강타" data-alt-en="Heavy Strikes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="강타" data-en="Heavy Strikes">강타</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="공격이 느려지지만 더 넓은 영역을 공격하며 대미지가 &lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% 추가됩니다." data-html-en="ATTACK is slower but cleaves across a wide area and deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;50|60|70|80&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;70&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;80&lt;/span&gt;&lt;/span&gt;% damage">공격이 느려지지만 더 넓은 영역을 공격하며 대미지가 <span class="rv-group" data-values="50|60|70|80"><span class="rv-0">50</span>/<span class="rv-1">60</span>/<span class="rv-2">70</span>/<span class="rv-3">80</span></span>% 추가됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/beowulf/Skill_Special_Loop.png" alt="칼날 폭풍" data-alt-ko="칼날 폭풍" data-alt-en="Bladestorm" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="칼날 폭풍" data-en="Bladestorm">칼날 폭풍</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력 사용 시 &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt;회 추가로 회전하며, 회전당 100%의 대미지를 줍니다.
+베오울프는 추가 스핀 동안 무형으로 유지됩니다." data-html-en="SPECIAL spins &lt;span class=&quot;rv-group&quot; data-values=&quot;2|3|4|5&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;2&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;3&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;5&lt;/span&gt;&lt;/span&gt; more time(s) for 100% damage each
+Beowulf remains INTANGIBLE throughout additional spins">특수 능력 사용 시 <span class="rv-group" data-values="2|3|4|5"><span class="rv-0">2</span>/<span class="rv-1">3</span>/<span class="rv-2">4</span>/<span class="rv-3">5</span></span>회 추가로 회전하며, 회전당 100%의 대미지를 줍니다.
+베오울프는 추가 스핀 동안 무형으로 유지됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/beowulf/Skill_Power_Double.png" alt="이중 충격" data-alt-ko="이중 충격" data-alt-en="Double Shock" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="이중 충격" data-en="Double Shock">이중 충격</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="파워 능력 사용 시 2회의 충격파가 연속으로 발사되며, 각각 -&lt;span class=&quot;rv-group&quot; data-values=&quot;30|25|20|15&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;15&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="POWER sends out two successive shockwaves, each one dealing -&lt;span class=&quot;rv-group&quot; data-values=&quot;30|25|20|15&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;25&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;15&lt;/span&gt;&lt;/span&gt;% damage">파워 능력 사용 시 2회의 충격파가 연속으로 발사되며, 각각 -<span class="rv-group" data-values="30|25|20|15"><span class="rv-0">30</span>/<span class="rv-1">25</span>/<span class="rv-2">20</span>/<span class="rv-3">15</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="">
+            <img src="/assets/beowulf/Skill_Passive_Better_Ignite.png" alt="용광로" data-alt-ko="용광로" data-alt-en="Furnace" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="용광로" data-en="Furnace">용광로</h3>
+                
+              </div>
+              <p class="compendium-card-desc" data-html-ko="점화 효과의 지속 시간이 2초 길어지고 &lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;%의 대미지가 추가됩니다." data-html-en="IGNITE effects last 2 more seconds and deal +&lt;span class=&quot;rv-group&quot; data-values=&quot;32|40|48|56&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;32&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;48&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;56&lt;/span&gt;&lt;/span&gt;% damage">점화 효과의 지속 시간이 2초 길어지고 <span class="rv-group" data-values="32|40|48|56"><span class="rv-0">32</span>/<span class="rv-1">40</span>/<span class="rv-2">48</span>/<span class="rv-3">56</span></span>%의 대미지가 추가됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/beowulf/Skill_Attack_Special_Crit.png" alt="불타는 룬" data-alt-ko="불타는 룬" data-alt-en="Blazing Runes" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불타는 룬" data-en="Blazing Runes">불타는 룬</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="점화 상태의 적에 대한 공격 및 특수 능력의 치명타 확률이 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% 증가합니다." data-html-en="ATTACK and SPECIAL gain +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% Crit Chance against IGNITED enemies">점화 상태의 적에 대한 공격 및 특수 능력의 치명타 확률이 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>% 증가합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="power">
+            <img src="/assets/beowulf/Skill_Power_Trail.png" alt="초토화" data-alt-ko="초토화" data-alt-en="Scorched Earth" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="초토화" data-en="Scorched Earth">초토화</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="소룡 파워 능력 사용 시 불길이 추가되며, 불길 위의 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 지속 대미지를 입힙니다." data-html-en="Wyrm POWER leaves a trail of fire that deals &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage over time to enemies standing on it">소룡 파워 능력 사용 시 불길이 추가되며, 불길 위의 적에게 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 지속 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/beowulf/Skill_Trait_AOE.png" alt="불의 날개" data-alt-ko="불의 날개" data-alt-en="Fire Wings" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불의 날개" data-en="Fire Wings">불의 날개</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성을 활성화하면 주위에 &lt;span class=&quot;rv-group&quot; data-values=&quot;30|35|40|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt;의 대미지를 입히며, 적중한 모든 적에게 점화 효과가 적용됩니다." data-html-en="Activating TRAIT deals &lt;span class=&quot;rv-group&quot; data-values=&quot;30|35|40|45&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;35&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;45&lt;/span&gt;&lt;/span&gt; damage all around and applies IGNITE to all enemies hit">특성을 활성화하면 주위에 <span class="rv-group" data-values="30|35|40|45"><span class="rv-0">30</span>/<span class="rv-1">35</span>/<span class="rv-2">40</span>/<span class="rv-3">45</span></span>의 대미지를 입히며, 적중한 모든 적에게 점화 효과가 적용됩니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/beowulf/Skill_Defense_Block_Deals_Damage.png" alt="빛나는 방패" data-alt-ko="빛나는 방패" data-alt-en="Sparkling Shield" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="빛나는 방패" data-en="Sparkling Shield">빛나는 방패</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어의 지속시간 동안 공격을 막아낼 때마다 베오울프 전방에 막은 대미지의 &lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;%에 해당하는 대미지를 입힙니다." data-html-en="Each attack blocked during DEFENSE inflicts &lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;% of blocked damage to what is in front of Beowulf.">방어의 지속시간 동안 공격을 막아낼 때마다 베오울프 전방에 막은 대미지의 <span class="rv-group" data-values="120|150|180|210"><span class="rv-0">120</span>/<span class="rv-1">150</span>/<span class="rv-2">180</span>/<span class="rv-3">210</span></span>%에 해당하는 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,defense">
+            <img src="/assets/beowulf/Skill_Attack_Flurry.png" alt="응징" data-alt-ko="응징" data-alt-en="Retaliation" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="응징" data-en="Retaliation">응징</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어 사용 후 2초 이내로 사용하는 다음 공격이 두 번 가격하는 응징을 발동시켜, 각각 &lt;span class=&quot;rv-group&quot; data-values=&quot;360|450|540|630&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;360&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;450&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;540&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;630&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="After using DEFENSE, the next ATTACK within 2 seconds triggers a two-strike retaliation, with each one dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;360|450|540|630&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;360&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;450&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;540&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;630&lt;/span&gt;&lt;/span&gt;% damage">방어 사용 후 2초 이내로 사용하는 다음 공격이 두 번 가격하는 응징을 발동시켜, 각각 <span class="rv-group" data-values="360|450|540|630"><span class="rv-0">360</span>/<span class="rv-1">450</span>/<span class="rv-2">540</span>/<span class="rv-3">630</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,dash">
+            <img src="/assets/beowulf/Skill_Dash_Attack.png" alt="불타는 베기" data-alt-ko="불타는 베기" data-alt-en="Fiery Slash" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="불타는 베기" data-en="Fiery Slash">불타는 베기</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="돌진 직후 공격이 발동하여, 적을 가격해 점화 효과를 걸고 &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다.." data-html-en="ATTACK triggered right after DASH deals &lt;span class=&quot;rv-group&quot; data-values=&quot;400|500|600|700&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;400&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;500&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;600&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;700&lt;/span&gt;&lt;/span&gt;% damage and applies IGNITE to enemies">돌진 직후 공격이 발동하여, 적을 가격해 점화 효과를 걸고 <span class="rv-group" data-values="400|500|600|700"><span class="rv-0">400</span>/<span class="rv-1">500</span>/<span class="rv-2">600</span>/<span class="rv-3">700</span></span>%의 대미지를 입힙니다..</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="special">
+            <img src="/assets/beowulf/Skill_Special_Finisher_More_Damage.png" alt="폭풍 속으로" data-alt-ko="폭풍 속으로" data-alt-en="Maelstrom" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="폭풍 속으로" data-en="Maelstrom">폭풍 속으로</h3>
+                <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력의 마지막 공격이 이미 적중한 서로 다른 적에게 각각 +&lt;span class=&quot;rv-group&quot; data-values=&quot;24|30|36|42&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;42&lt;/span&gt;&lt;/span&gt;%의 대미지를 줍니다(최대 +&lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;%)." data-html-en="SPECIAL&amp;#x27;s final hit deals +&lt;span class=&quot;rv-group&quot; data-values=&quot;24|30|36|42&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;30&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;36&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;42&lt;/span&gt;&lt;/span&gt;% damage for each different enemy already hit (up to +&lt;span class=&quot;rv-group&quot; data-values=&quot;120|150|180|210&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;120&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;180&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;210&lt;/span&gt;&lt;/span&gt;%)">특수 능력의 마지막 공격이 이미 적중한 서로 다른 적에게 각각 +<span class="rv-group" data-values="24|30|36|42"><span class="rv-0">24</span>/<span class="rv-1">30</span>/<span class="rv-2">36</span>/<span class="rv-3">42</span></span>%의 대미지를 줍니다(최대 +<span class="rv-group" data-values="120|150|180|210"><span class="rv-0">120</span>/<span class="rv-1">150</span>/<span class="rv-2">180</span>/<span class="rv-3">210</span></span>%).</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="trait">
+            <img src="/assets/beowulf/Skill_Trait_Battlecry.png" alt="전투의 함성" data-alt-ko="전투의 함성" data-alt-en="Battle Cry" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="전투의 함성" data-en="Battle Cry">전투의 함성</h3>
+                <span class="tooltip-tag-badge" data-ko="고유 능력" data-en="Trait">고유 능력</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특성은 이동 속도를 15%만큼 증가시키고 &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; 보호막을 해당 지역의 모든 영웅에게 6초 동안 부여합니다." data-html-en="TRAIT increases Move Speed by 15% and grants &lt;span class=&quot;rv-group&quot; data-values=&quot;12|15|18|21&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;12&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;15&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;18&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;21&lt;/span&gt;&lt;/span&gt; SHIELD to all Heroes in the area for 6 seconds">특성은 이동 속도를 15%만큼 증가시키고 <span class="rv-group" data-values="12|15|18|21"><span class="rv-0">12</span>/<span class="rv-1">15</span>/<span class="rv-2">18</span>/<span class="rv-3">21</span></span> 보호막을 해당 지역의 모든 영웅에게 6초 동안 부여합니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="attack,special">
+            <img src="/assets/beowulf/Skill_Attack_After_Special.png" alt="분노의 힘" data-alt-ko="분노의 힘" data-alt-en="Furious Blows" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="분노의 힘" data-en="Furious Blows">분노의 힘</h3>
+                <span class="tooltip-tag-badge" data-ko="공격" data-en="Attack">공격</span> <span class="tooltip-tag-badge" data-ko="특수" data-en="Special">특수</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="특수 능력을 사용한 후 다음 공격 시 각각 &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;%의 대미지를 입히는 연속 공격이 3회 발동됩니다.
+소룡으로 특수 능력을 강화한 경우, 공격 시 적에게 점화 상태를 부여하고 50% 대미지를 입힙니다." data-html-en="After a SPECIAL, the next ATTACK triggers a series of 3 strikes dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;100|125|150|175&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;100&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;125&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;150&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;175&lt;/span&gt;&lt;/span&gt;% damage each
+If the SPECIAL was reinforced by the Wyrm, the attacks apply an IGNITE status to enemies and inflict +50% damage">특수 능력을 사용한 후 다음 공격 시 각각 <span class="rv-group" data-values="100|125|150|175"><span class="rv-0">100</span>/<span class="rv-1">125</span>/<span class="rv-2">150</span>/<span class="rv-3">175</span></span>%의 대미지를 입히는 연속 공격이 3회 발동됩니다.
+소룡으로 특수 능력을 강화한 경우, 공격 시 적에게 점화 상태를 부여하고 50% 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="defense">
+            <img src="/assets/beowulf/Skill_Defense_Damage_Aura.png" alt="전쟁의 룬" data-alt-ko="전쟁의 룬" data-alt-en="Runes of War" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="전쟁의 룬" data-en="Runes of War">전쟁의 룬</h3>
+                <span class="tooltip-tag-badge" data-ko="방어" data-en="Defense">방어</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="방어로 적을 적중시키면 베오울프 주위에 룬이 생성됩니다. 이 룬은 5초 동안 초당 &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="After hitting an enemy with DEFENSE, runes appear around Beowulf dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;16|20|24|28&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;16&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;20&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;24&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;28&lt;/span&gt;&lt;/span&gt; area damage per second for 5 seconds">방어로 적을 적중시키면 베오울프 주위에 룬이 생성됩니다. 이 룬은 5초 동안 초당 <span class="rv-group" data-values="16|20|24|28"><span class="rv-0">16</span>/<span class="rv-1">20</span>/<span class="rv-2">24</span>/<span class="rv-3">28</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 (2)" data-en="Ultimates (2)">궁극기 (2)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/beowulf/Ability_Beowulf_Ultimate_1.png" alt="드래곤 비행" data-alt-ko="드래곤 비행" data-alt-en="Dragon Flight" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="드래곤 비행" data-en="Dragon Flight">드래곤 비행</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="소룡이 공중으로 도약하여 주위를 날면서 지속적으로 화염을 뿜습니다.
+대미지를 입히면서 적중하는 모든 적에게 점화 효과가 적용됩니다. 베오울프 역시 동시에 행동할 수 있습니다." data-html-en="Wyrm takes off and flies around, continuously breathing fire
+Deals damage and applies IGNITE to all enemies hit. Beowulf can act at the same time">소룡이 공중으로 도약하여 주위를 날면서 지속적으로 화염을 뿜습니다.
+대미지를 입히면서 적중하는 모든 적에게 점화 효과가 적용됩니다. 베오울프 역시 동시에 행동할 수 있습니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/beowulf/Ability_Beowulf_Ultimate_2.png" alt="격렬한 연쇄 공격" data-alt-ko="격렬한 연쇄 공격" data-alt-en="Raging Chain" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="격렬한 연쇄 공격" data-en="Raging Chain">격렬한 연쇄 공격</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="전방으로 강하게 돌진하면서 검과 소룡으로 여러 차례 연쇄 공격을 가합니다" data-html-en="Rush forward, then chain together a series of attacks with the sword and Wyrm">전방으로 강하게 돌진하면서 검과 소룡으로 여러 차례 연쇄 공격을 가합니다</p>
+            </div>
+          </article>
+        </div>
+        </section>
+        <section class="content-card">
+          <h2 data-ko="궁극기 특성 (4)" data-en="Ultimate Talents (4)">궁극기 특성 (4)</h2>
+        <div class="item-grid">
+          <article class="compendium-card" data-tags="power,ultimate">
+            <img src="/assets/beowulf/Skill_Ultimate_1_Immolation.png" alt="제물" data-alt-ko="제물" data-alt-en="Immolation" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="제물" data-en="Immolation">제물</h3>
+                <span class="tooltip-tag-badge" data-ko="파워" data-en="Power">파워</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 활성화된 동안, 베오울프가 주변의 적에게 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 대미지를 입힙니다. 모든 능력이 소룡 강화와 같은 효과를 냅니다." data-html-en="During ULTIMATE, Beowulf deals &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; damage per second to nearby enemies, and all abilities function as if they were Wyrm Empowered">궁극기가 활성화된 동안, 베오울프가 주변의 적에게 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 대미지를 입힙니다. 모든 능력이 소룡 강화와 같은 효과를 냅니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/beowulf/Skill_Ultimate_1_Big_Wyrm.png" alt="급속 성장" data-alt-ko="급속 성장" data-alt-en="Sudden Growth" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="급속 성장" data-en="Sudden Growth">급속 성장</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기가 활성화된 동안 소룡이 성장해 넓은 지역에 불을 내뿜어 +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;%의 대미지를 입힙니다." data-html-en="During ULTIMATE, the Wyrm grows and breathes fire in a wider zone, dealing +&lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;% damage">궁극기가 활성화된 동안 소룡이 성장해 넓은 지역에 불을 내뿜어 +<span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="ultimate">
+            <img src="/assets/beowulf/Skill_Ultimate_2_Volcanic.png" alt="화산 같은 분노" data-alt-ko="화산 같은 분노" data-alt-en="Volcanic Rage" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화산 같은 분노" data-en="Volcanic Rage">화산 같은 분노</h3>
+                <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="궁극기로 발사한 각각의 화염구에서 불타는 돌 &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt;개가 주변 지역으로 터져 나가, 각각 50%의 대미지를 입힙니다." data-html-en="Each ULTIMATE fireball throws &lt;span class=&quot;rv-group&quot; data-values=&quot;4|5|6|7&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;4&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;5&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;6&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;7&lt;/span&gt;&lt;/span&gt; fiery rocks into the surrounding area, dealing 50% damage each">궁극기로 발사한 각각의 화염구에서 불타는 돌 <span class="rv-group" data-values="4|5|6|7"><span class="rv-0">4</span>/<span class="rv-1">5</span>/<span class="rv-2">6</span>/<span class="rv-3">7</span></span>개가 주변 지역으로 터져 나가, 각각 50%의 대미지를 입힙니다.</p>
+            </div>
+          </article>
+          <article class="compendium-card" data-tags="dash,ultimate">
+            <img src="/assets/beowulf/Skill_Ultimate_2_Fireball_Dash.png" alt="화염구" data-alt-ko="화염구" data-alt-en="Fireball" loading="lazy" width="50" height="50" />
+            <div class="compendium-card-body">
+              <div class="compendium-card-header">
+                <h3 class="compendium-card-title" data-ko="화염구" data-en="Fireball">화염구</h3>
+                <span class="tooltip-tag-badge" data-ko="돌진" data-en="Dash">돌진</span> <span class="tooltip-tag-badge" data-ko="궁극기" data-en="Ultimate">궁극기</span>
+              </div>
+              <p class="compendium-card-desc" data-html-ko="전투 중 돌진 사용 시 소룡이 주변 적에게 화염구를 방출해 &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt;의 광역 대미지를 입힙니다." data-html-en="In Combat, DASH makes the Wyrm throw a Fireball towards a close enemy, dealing &lt;span class=&quot;rv-group&quot; data-values=&quot;40|50|60|70&quot;&gt;&lt;span class=&quot;rv-0&quot;&gt;40&lt;/span&gt;/&lt;span class=&quot;rv-1&quot;&gt;50&lt;/span&gt;/&lt;span class=&quot;rv-2&quot;&gt;60&lt;/span&gt;/&lt;span class=&quot;rv-3&quot;&gt;70&lt;/span&gt;&lt;/span&gt; area damage">전투 중 돌진 사용 시 소룡이 주변 적에게 화염구를 방출해 <span class="rv-group" data-values="40|50|60|70"><span class="rv-0">40</span>/<span class="rv-1">50</span>/<span class="rv-2">60</span>/<span class="rv-3">70</span></span>의 광역 대미지를 입힙니다.</p>
+            </div>
+          </article>
+        </div>
+        </section>
+
+        <section class="content-card">
+          <h2 data-ko="다른 영웅" data-en="Other Heroes">다른 영웅</h2>
+          <div class="chip-group left">
+          <a class="chip-link" href="/guides/scarlet.html" data-ko="스칼렛" data-en="Scarlet">스칼렛</a>
+          <a class="chip-link" href="/guides/the_piped_piper.html" data-ko="피리 부는 사나이" data-en="The Pied Piper">피리 부는 사나이</a>
+          <a class="chip-link" href="/guides/the_snow_queen.html" data-ko="눈의 여왕" data-en="The Snow Queen">눈의 여왕</a>
+          <a class="chip-link" href="/guides/aladdin.html" data-ko="알라딘" data-en="Aladdin">알라딘</a>
+          <a class="chip-link" href="/guides/melusine.html" data-ko="멜루신" data-en="Melusine">멜루신</a>
+          <a class="chip-link" href="/guides/geppetto.html" data-ko="제페토" data-en="Geppetto">제페토</a>
+          <a class="chip-link" href="/guides/wukong.html" data-ko="손오공" data-en="Sun Wukong">손오공</a>
+          <a class="chip-link" href="/guides/carmilla.html" data-ko="카르밀라" data-en="Carmilla">카르밀라</a>
+          <a class="chip-link" href="/guides/romeo.html" data-ko="로미오" data-en="Romeo">로미오</a>
+          <a class="chip-link" href="/guides/juliet.html" data-ko="줄리엣" data-en="Juliet">줄리엣</a>
+          <a class="chip-link" href="/guides/merlin.html" data-ko="멀린" data-en="Merlin">멀린</a>
+          <a class="chip-link" href="/guides/kintaro.html" data-ko="킨타로" data-en="Kintarō">킨타로</a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-links">
+          <a href="/about.html" data-ko="소개" data-en="About">소개</a>
+          <a href="/privacy.html" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a>
+          <a href="https://github.com/nelpsos/ravenswatcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="site-footer-note" data-ko="문의는 Github에 남겨주세요." data-en="For inquiries, please leave an issue on GitHub.">문의는 Github에 남겨주세요.</p>
+      </footer>
+    </div>
+  </body>
+</html>
