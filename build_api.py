@@ -19,6 +19,7 @@ API_ONLY = os.environ.get("RAVENSWATCHER_API_ONLY") == "1"
 IP_KEY = os.environ.get("RAVENSWATCHER_IP_KEY")
 BODY_LIMIT = 16384
 BUILD_LIMIT = 10000
+PAGE_SIZE = 10
 DAILY_LIMIT = 30
 IP_LIMIT = 1000
 KST = timezone(timedelta(hours=9))
@@ -159,15 +160,35 @@ def identify(handler, conn):
     return hmac.new(key, address.packed, hashlib.sha256).hexdigest()
 
 
-def listing(conn, sort, day, ip, catalog, character):
+def listing(conn, sort, day, ip, catalog, character, cursor=""):
     order = "b.votes DESC, b.id DESC" if sort == "popular" else "b.id DESC"
-    where = "WHERE json_extract(b.data, '$.characterId') = ?" if character else ""
-    params = (day, ip, character) if character else (day, ip)
+    conditions = []
+    params = [day, ip]
+    if character:
+        conditions.append("json_extract(b.data, '$.characterId') = ?")
+        params.append(character)
+    if cursor:
+        if sort == "popular":
+            match = re.fullmatch(r"([0-9]{1,18}):([1-9][0-9]{0,17})", cursor)
+            if not match:
+                raise APIError(400, "invalid_cursor")
+            cursor_votes, cursor_id = int(match[1]), int(match[2])
+            conditions.append("(b.votes < ? OR (b.votes = ? AND b.id < ?))")
+            params.extend((cursor_votes, cursor_votes, cursor_id))
+        else:
+            if not re.fullmatch(r"[1-9][0-9]{0,17}", cursor):
+                raise APIError(400, "invalid_cursor")
+            conditions.append("b.id < ?")
+            params.append(int(cursor))
+    where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
+    params.append(PAGE_SIZE + 1)
     rows = conn.execute(f"""
         SELECT b.id, b.name, b.data, b.votes,
             EXISTS(SELECT 1 FROM votes WHERE day = ? AND build_id = b.id AND ip = ?) AS voted
-        FROM builds b {where} ORDER BY {order} LIMIT 10
-    """, params)
+        FROM builds b {where} ORDER BY {order} LIMIT ?
+    """, params).fetchall()
+    has_more = len(rows) > PAGE_SIZE
+    rows = rows[:PAGE_SIZE]
     builds = []
     for row in rows:
         data = json.loads(row["data"])
@@ -181,7 +202,11 @@ def listing(conn, sort, day, ip, catalog, character):
                     talents.append({key: item.get(key) for key in ("icon", "name", "name_en")})
         builds.append({"id": row["id"], "name": row["name"], "characterId": character_id,
                        "talents": talents, "votes": row["votes"], "voted": bool(row["voted"])})
-    return builds
+    next_cursor = None
+    if has_more and rows:
+        last = rows[-1]
+        next_cursor = f"{last['votes']}:{last['id']}" if sort == "popular" else str(last["id"])
+    return {"builds": builds, "nextCursor": next_cursor}
 
 
 def publish(conn, ip, day, validated, owner):
@@ -291,7 +316,7 @@ def serve_api(handler, catalog):
             elif collection:
                 query = parse_qs(url.query)
                 result = listing(conn, query.get("sort", ["recent"])[0], day, identify(handler, conn),
-                                 catalog, query.get("character", [""])[0])
+                                 catalog, query.get("character", [""])[0], query.get("cursor", [""])[0])
             else:
                 row = conn.execute(
                     """SELECT id, name, memo, data, votes, owner = ? AS owned,

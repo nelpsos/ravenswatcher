@@ -22,6 +22,8 @@ const buildMessages = {
   delete: { ko: "삭제", en: "Delete" },
   confirmDelete: { ko: "이 빌드를 삭제할까요?", en: "Delete this build?" },
   loading: { ko: "공개 빌드를 불러오는 중입니다.", en: "Loading builds\u2026" },
+  loadingMore: { ko: "이전 빌드를 불러오는 중입니다.", en: "Loading more builds\u2026" },
+  retry: { ko: "다시 시도", en: "Try again" },
   emptyList: { ko: "아직 공개된 빌드가 없습니다.", en: "No public builds yet." },
   emptyPreview: { ko: "아직 선택한 항목이 없습니다.", en: "No items selected yet." },
   saving: { ko: "저장 중입니다.", en: "Saving\u2026" },
@@ -74,6 +76,10 @@ function setImageName(image, item) {
 const buildOrder = document.getElementById("public-build-order");
 const publicList = document.getElementById("public-build-list");
 const listStatus = document.getElementById("public-build-list-status");
+const listMoreLoader = document.getElementById("public-build-more-loader");
+const listMoreStatus = document.getElementById("public-build-more-status");
+const listRetryButton = document.getElementById("public-build-retry");
+const listSentinel = document.getElementById("public-build-sentinel");
 const publicDialog = document.getElementById("public-build-dialog");
 const publicForm = document.getElementById("public-build-form");
 const publishButton = document.getElementById("open-public-build-dialog");
@@ -122,8 +128,34 @@ function setupBuildFilters() {
 }
 document.addEventListener("DOMContentLoaded", setupBuildFilters);
 let listVersion = 0;
+let nextBuildCursor = null;
+let loadingMoreBuilds = false;
+const loadedBuildIds = new Set();
 let publishing = false;
 let detailReady = false;
+
+const buildListObserver = typeof IntersectionObserver === "function"
+  ? new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    if (!listRetryButton.hidden) return;
+    loadMorePublicBuilds();
+  }, { rootMargin: "200px 0px" })
+  : null;
+
+function observeBuildSentinel() {
+  if (!buildListObserver || !listSentinel) return;
+  buildListObserver.unobserve(listSentinel);
+  if (nextBuildCursor) buildListObserver.observe(listSentinel);
+}
+
+function publicBuildListPath(cursor = "") {
+  const params = new URLSearchParams({
+    sort: buildOrder.value,
+    character: selectedBuildCharacter,
+  });
+  if (cursor) params.set("cursor", cursor);
+  return `/api/builds?${params}`;
+}
 
 async function publicBuildRequest(path, data) {
   const options = data === undefined ? {} : {
@@ -148,50 +180,102 @@ function publicBuildLink(id, characterId) {
   return `/characters/${encodeURIComponent(characterId)}?build=${id}`;
 }
 
+function createPublicBuildRow(build) {
+  const row = document.createElement("li");
+  const link = document.createElement("a");
+  const character = characters.find(({ id }) => id === build.characterId);
+  link.href = publicBuildLink(build.id, build.characterId);
+  const face = document.createElement("img");
+  face.className = "build-face";
+  face.src = "/assets/" + build.characterId + "/icon.png";
+  if (character) setImageName(face, character);
+  else face.alt = build.characterId;
+  const summary = document.createElement("div");
+  const icons = document.createElement("div");
+  icons.className = "build-talent-icons";
+  for (const talent of build.talents ?? []) {
+    const image = document.createElement("img");
+    image.src = "/assets/" + build.characterId + "/" + talent.icon;
+    image.title = getLocalizedName(talent);
+    setImageName(image, talent);
+    icons.append(image);
+  }
+  const title = document.createElement("strong");
+  title.textContent = build.name;
+  summary.append(icons, title);
+  link.append(face, summary);
+  link.addEventListener("click", (event) => {
+    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigateTo(link.pathname + link.search);
+  });
+  row.append(link, createVoteButton(build, listStatus));
+  return row;
+}
+
+function appendPublicBuilds(builds) {
+  for (const build of builds) {
+    if (loadedBuildIds.has(build.id)) continue;
+    loadedBuildIds.add(build.id);
+    publicList.append(createPublicBuildRow(build));
+  }
+}
+
 async function refreshPublicBuilds() {
   const version = ++listVersion;
+  nextBuildCursor = null;
+  loadingMoreBuilds = false;
+  loadedBuildIds.clear();
+  observeBuildSentinel();
+  listMoreLoader.hidden = true;
+  listRetryButton.hidden = true;
+  setBuildMessage(listMoreStatus, "");
   setBuildMessage(listStatus, "loading");
   publicList.replaceChildren();
   try {
-    const builds = await publicBuildRequest(`/api/builds?sort=${buildOrder.value}&character=${encodeURIComponent(selectedBuildCharacter)}`);
+    const result = await publicBuildRequest(publicBuildListPath());
     if (version !== listVersion) return;
+    const builds = result.builds ?? [];
+    nextBuildCursor = result.nextCursor ?? null;
     setBuildMessage(listStatus, builds.length ? "" : "emptyList");
-    for (const build of builds) {
-      const row = document.createElement("li");
-      const link = document.createElement("a");
-      const character = characters.find(({ id }) => id === build.characterId);
-      link.href = publicBuildLink(build.id, build.characterId);
-      const face = document.createElement("img");
-      face.className = "build-face";
-      face.src = "/assets/" + build.characterId + "/icon.png";
-      if (character) setImageName(face, character);
-      else face.alt = build.characterId;
-      const summary = document.createElement("div");
-      const icons = document.createElement("div");
-      icons.className = "build-talent-icons";
-      for (const talent of build.talents ?? []) {
-        const image = document.createElement("img");
-        image.src = "/assets/" + build.characterId + "/" + talent.icon;
-        image.title = getLocalizedName(talent);
-        setImageName(image, talent);
-        icons.append(image);
-      }
-      const title = document.createElement("strong");
-      title.textContent = build.name;
-      summary.append(icons, title);
-      link.append(face, summary);
-      link.addEventListener("click", (event) => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        navigateTo(link.pathname + link.search);
-      });
-      row.append(link, createVoteButton(build, listStatus));
-      publicList.append(row);
-    }
+    appendPublicBuilds(builds);
+    observeBuildSentinel();
   } catch (error) {
     if (version === listVersion) setBuildMessage(listStatus, publicBuildError(error));
   }
 }
+
+async function loadMorePublicBuilds() {
+  if (loadingMoreBuilds || !nextBuildCursor || location.pathname !== "/") return;
+  const version = listVersion;
+  const cursor = nextBuildCursor;
+  loadingMoreBuilds = true;
+  listMoreLoader.hidden = false;
+  listRetryButton.hidden = true;
+  setBuildMessage(listMoreStatus, "");
+  let failed = false;
+  try {
+    const result = await publicBuildRequest(publicBuildListPath(cursor));
+    if (version !== listVersion) return;
+    const builds = result.builds ?? [];
+    nextBuildCursor = result.nextCursor ?? null;
+    appendPublicBuilds(builds);
+  } catch (error) {
+    failed = true;
+    if (version === listVersion) {
+      setBuildMessage(listMoreStatus, publicBuildError(error));
+      listRetryButton.hidden = false;
+    }
+  } finally {
+    if (version === listVersion) {
+      loadingMoreBuilds = false;
+      listMoreLoader.hidden = true;
+      if (!failed) observeBuildSentinel();
+    }
+  }
+}
+
+listRetryButton.addEventListener("click", loadMorePublicBuilds);
 
 function createVoteButton(build, status) {
   const control = document.getElementById("vote-control").content.firstElementChild.cloneNode(true);

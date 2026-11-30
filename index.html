@@ -100,6 +100,14 @@
           </div>
           <p id="public-build-list-status" role="status"></p>
           <ul id="public-build-list"></ul>
+          <div class="public-builds-footer">
+            <div id="public-build-more-loader" class="build-dot-spinner" role="status" data-msg-aria="loadingMore" aria-label="이전 빌드를 불러오는 중입니다." hidden>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p id="public-build-more-status" role="status"></p>
+            <button type="button" id="public-build-retry" data-msg="retry" hidden>다시 시도</button>
+          </div>
+          <div id="public-build-sentinel" aria-hidden="true"></div>
         </section>
       </div>
 
